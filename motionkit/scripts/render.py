@@ -7,10 +7,7 @@ from PIL import Image,ImageDraw
 p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--fps',type=int,default=60);p.add_argument('--seconds',type=float);p.add_argument('--check-only',action='store_true');p.add_argument('--chromium');a=p.parse_args()
 if a.width%8 or a.width<320 or a.fps<=0: p.error('width must be divisible by 8, fps > 0')
 w=a.width;h=w*3//4;a.out.parent.mkdir(parents=True,exist_ok=True)
-for font in ['DejaVu Sans','Noto Serif CJK SC','Noto Sans CJK SC','Noto Color Emoji']:
- if shutil.which('fc-match'):
-  match=subprocess.check_output(['fc-match','-f','%{family}',font],text=True)
-  if font not in match.split(','):sys.exit('Missing exact font: '+font+' (found '+match+')')
+# Text is already outlined at build time. Emoji icons may use platform fonts.
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=a.chromium or shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox','--disable-dev-shm-usage'])
  page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))

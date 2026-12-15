@@ -9,8 +9,8 @@
 | Semantics | Relevant recognizable icons, visual explanation works muted |
 | Motion | Shared objects cross cuts, no needless spring, accidental double images or empty flashes |
 | Timing | Readable hold poses; no redundant outro; intentional stepped typography |
-| Assets | Clean transparency, correct timings, sharp pixel art if applicable, installed fonts |
+| Assets | Clean transparency, correct timings, sharp pixel art if applicable, verified vector serif outlines |
 | Determinism | Frame A → B → A matches PNG hash; no browser errors |
 | Export | ffprobe confirms H.264, native 1920×1440, 60fps and expected frame count |
 
-Review the generated storyboard and inspect ±0.2s and ±0.6s around every chapter boundary, plus first/last frames. Automated samples do not establish full perceptual quality. Pin the browser/font versions for pixel regression. Report reduced-resolution smoke tests as such. A missing font must not be silently substituted.
+Review the generated storyboard and inspect ±0.2s and ±0.6s around every chapter boundary, plus first/last frames. Automated samples do not establish full perceptual quality. Pin the browser/font versions for pixel regression. Report reduced-resolution smoke tests as such. A missing font or glyph must fail, never substitute. Review CN titles, captions, small labels and EN text against actual outline renders; see [typography](typography.md).

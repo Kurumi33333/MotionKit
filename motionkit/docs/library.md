@@ -5,6 +5,7 @@ One deterministic Canvas 2D program. Built HTML has no runtime network dependenc
 | Module | API |
 |---|---|
 | engine.js | S(t,a,b), ep(t,a,b), load(dataURI) |
+| serif.js | serifMetrics(value,size,weight), serifDraw(value,x,y,size,{weight,align,italic}); mandatory outline renderer |
 | draw.js | rect, poly, line, circ, alpha, clip, text, en, small, image(im,x,y,w,h,blur=false) |
 | typography.js | steppedEn(s,x,y,size,col,age,exit), steppedCN(s,x,y,size,age,exit); exit=-1 for non-exit |
 | icons.js | semantic(kind,x,y,size): 0 image, 1 banana, 2 grid, 3 palette, 4 film, 5 light, 6 search, 7 split, 8 check |
@@ -33,3 +34,5 @@ track eases to zero velocity at keys; use a single pathPoint or custom continuou
 
 ## Independent quadrilateral geometry
 See [IQD](geometry.md). `drawQuadPlate` returns the interior text-safe rectangle `[left,top,right,bottom]`. `geometry-plates` uses it for title plates. `angularPlate` is a compatibility wrapper; `cut`/`offset` no longer define geometry. Use the explicit variant API for new work.
+
+All text helpers now use the same outlined Song-style serif. The legacy serif boolean is ignored. For custom text measurements use serifMetrics; do not invoke Canvas fillText/strokeText/measureText. See [typography](typography.md).

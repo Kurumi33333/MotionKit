@@ -27,13 +27,13 @@
 | **Design System** | 统一配色、字体、非对称几何与层级 |
 | **Motion System** | 精准缓动、有限 Spring、连续主体运动 |
 | **Composition** | 大幅波浪形变，随章节改变画面重心 |
-| **Typography** | 12 FPS 离散文字姿态与切角底板 |
+| **Typography** | 全衬线矢量字形、12 FPS 离散文字姿态与切角底板 |
 | **Scene Grammar** | 对比、流程、因果、序列与解构 |
 | **Render Engine** | 确定性时间轴、HTML 预览及 MP4 导出 |
 
 ## 快速开始
 
-安装 Python 3.10+、FFmpeg / ffprobe，以及 DejaVu Sans、Noto Serif CJK SC、Noto Sans CJK SC、Noto Color Emoji 字体（不随仓库分发）。
+安装 Python 3.10+、FFmpeg / ffprobe，以及 Noto Serif CJK SC Regular/Bold、Noto Color Emoji 字体（不随仓库分发）。
 
 **01 / 构建与预览**
 
@@ -104,6 +104,12 @@ MotionKit/
 每层四个顶点、独立形态、独立关键姿势。禁止相同形状的位移复制；算法通过凸性与相似度检查约束变体。三种构成按章节确定性轮换。
 
 [算法规范](motionkit/docs/geometry.md) · [运行库](motionkit/runtime/geometry.js) · [测试](motionkit/scripts/test_geometry.cjs)
+
+## Typography / 全衬线文字系统
+
+**中文、英文、标题、正文、标签统一使用真实宋体衬线轮廓。** 构建时提取所需字形，HTML 使用 Path2D 绘制，彻底绕开系统字体回退。缺字或错误字体直接报错。
+
+[字体规范与跨平台构建方式](motionkit/docs/typography.md)
 
 ## 版本与边界
 

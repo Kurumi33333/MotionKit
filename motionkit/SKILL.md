@@ -1,9 +1,9 @@
 ---
 name: motionkit
 description: Create consistent motion graphics (MG) educational videos, technical explainers, visual concept demonstrations and workflows with the MotionKit visual identity. Use for HTML animation authoring, scene choreography, reusable geometric typography, semantic icons and deterministic HTML-to-MP4 rendering, regardless of subject domain.
-compatibility: Python 3.10+, Playwright Chromium, Pillow, FFmpeg and ffprobe; required fonts installed locally.
+compatibility: Python 3.10+, Playwright Chromium, Pillow, fontTools, FFmpeg and ffprobe; Noto Serif CJK SC Regular/Bold installed or supplied at build time.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "theo"
 ---
 # MotionKit
@@ -24,6 +24,7 @@ Use this skill as an executable production system, not a generic style prompt. T
 7. **Deliver.** Runnable HTML, sources and storyboard; actual MP4 only if requested. Report limitations and asset provenance. Never claim identical style across agents without visual comparison.
 
 ## Hard constraints
+- All Chinese and English text, including headings, captions and numbers, MUST be outlined using Noto Serif CJK SC Regular/Bold via the build-time typography pipeline. Read [typography](docs/typography.md). Never use system-font fallback, direct Canvas text APIs or sans-serif. Emoji icons are the only exception. Use serifMetrics for layout. Add dynamically generated non-ASCII glyphs to job.glyphs and rebuild; missing glyphs are errors, not fallback.
 - Runtime-owned: palette, font hierarchy, geometry, icon conventions, motion primitives, render protocol. Project-owned: facts, narrative, materials, pacing, composed trajectories.
 - One focal idea per beat; visuals explain, text guides. Use semantic icons only where relevant; banana is an emoji identifier, not a verified independent official logo.
 - Avoid redundant bilingual explanations, generic final slides, SaaS cards, excessive spring, decorative technical jargon, placeholder shots, artificial footage and invented data.

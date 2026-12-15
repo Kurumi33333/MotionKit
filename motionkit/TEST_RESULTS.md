@@ -4,3 +4,6 @@ The local V1.0 baseline was tested before publication: a 12-second binary-search
 
 ## IQD 1.1.0
 Algorithm tests executed in JavaScript: 3 families × 4 timing modes × 241 samples = 2,892 sampled compositions; all pass strict convexity and canonical pairwise distance ≥ 0.045. Minimum observed distance 0.04856. Rotated/scaled clone and crossing quad negative tests passed; 723 mapped text-safe region checks passed. Runtime header integration has not yet undergone browser rendering review. The repository includes a repeatable Node test. This is an algorithm-level test, not proof of perceptual or video quality.
+
+## Serif 1.2.0
+V15 established the outline-rendering approach in the subject-specific HTML. This version generalizes it into the build/runtime pipeline. Browser and full video regression of the new generic package are pending; do not claim validation solely from the V15 test.

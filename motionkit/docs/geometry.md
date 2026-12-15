@@ -25,6 +25,6 @@ const safe=drawQuadPlate(50,220,620,150,{
 ## Constraints and limits
 - Presets are authored, not arbitrary random polygons. New families need a reviewed version and lock update.
 - The canonical shape-space audit catches similar copies under translation, rotation, reflection and uniform scale. It is not an affine-invariant classifier, and extreme nonuniform resizing may reduce visible differences. Prefer visually meaningful size/aspect ratios. It is a sampled check, not a mathematical proof between every sample.
-- Keep the accepted V12 profile unchanged; geometry-plates now calls IQD. General wave backgrounds are not subject to the four-vertex restriction.
+- Keep the accepted V12 composition and motion; both profiles now use mandatory serif outlines. geometry-plates calls IQD. General wave backgrounds are not subject to the four-vertex restriction.
 - Never use identical foreground copies as depth. A single flat quadrilateral is acceptable when hierarchy calls for restraint.
 - Validate with `node scripts/test_geometry.cjs` from the skill directory; review [the sample composition sheet](../references/iqd.svg). It is generated directly from the algorithm, not a screenshot of video.

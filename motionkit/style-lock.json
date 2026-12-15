@@ -1,15 +1,17 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "sha256": {
-    "runtime/boot.js": "6facf0910a2b69641b5a852a6dedc38988a1b300a50b6cd36d768bad5fe254d4",
-    "runtime/components.js": "9e2cb90040e48541d57d77f511388c548f61abf70be28b1d9bd4908c76716eb7",
-    "runtime/draw.js": "9cf5cca57d5e7d4b414e6ea8f34872ead88838c45bc802f276923364bbb1d7e7",
+    "runtime/boot.js": "60ba6f80faf3e9c2e4b893f132448e97f4e2e29b0d06386e2aeef826523d2021",
+    "runtime/components.js": "f60b6555dc909eb474a93d22aa2ab3cd7ec8375017b8210dc5441d795174eda6",
+    "runtime/draw.js": "4081f2c405907327515dcd50ef0ccb802d233ba35f04b5d1a2b59834338fc1c7",
     "runtime/engine.js": "e34a9262a4672e77d626ab65ded82f4f0fa6c6ed4142dd50215d318ed660dd2e",
     "runtime/grammar.js": "0e9880a4ba62ff7752953584dabb8c18828135a71877fb95cc8bd33e249d6e85",
     "runtime/icons.js": "978e9212a76babc00b048c25faf5373a86e2e319894bbf9f041c2a1278a59779",
     "runtime/ocean.js": "14c9bfe5abd06ac58256641046634f97f839b9ffdcf730fa24629e4a5b2318f4",
-    "runtime/tokens.json": "ad03d183a1a730e7c73dedb44cf02b295a6e9df1eddb2253e1249e307fcac46b",
-    "runtime/typography.js": "a2b122cfc2aee51a101fc73839978f8e087e2d132cca0926eee62b889e5459bd",
-    "runtime/geometry.js": "ac844639e83031ceddebd2527af28b298a268224667f0a8608d361f83be49c77"
+    "runtime/tokens.json": "a81eff8a7a09c68cd3852baba294305a02274c3e85e5f70e5e520fbaeb80b263",
+    "runtime/typography.js": "e5debe4b4d2477d370775cbafb4dae3e084770c5abb7b164a81ca36cdfc8d59c",
+    "runtime/geometry.js": "ac844639e83031ceddebd2527af28b298a268224667f0a8608d361f83be49c77",
+    "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
+    "scripts/serif_art.py": "18cd4fb6d7cd839f0838c61a6a8ca36e0837b828413b4402375cf414db6bfcd9"
   }
 }
