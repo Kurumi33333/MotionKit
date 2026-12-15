@@ -21,7 +21,7 @@ for name,rel in job.get('assets',{}).items():
  typ=mimetypes.guess_type(path.name)[0] or 'application/octet-stream';assets[name]='data:'+typ+';base64,'+base64.b64encode(path.read_bytes()).decode()
 def dump(v):return json.dumps(v,ensure_ascii=False).replace('</','<\\/')
 parts=['const TOKENS='+dump(tokens)+';','const JOB='+dump(job)+';','const ASSETS='+dump(assets)+';']
-for name in ['engine','draw','typography','icons','ocean','components','grammar']:
+for name in ['engine','draw','typography','icons','ocean','geometry','components','grammar']:
  parts.append((ROOT/f'runtime/{name}.js').read_text(encoding='utf-8'))
 parts.append((a.project/'content.js').read_text(encoding='utf-8'));parts.append((ROOT/'runtime/boot.js').read_text(encoding='utf-8'))
 assert not any('</script' in s.lower() for s in parts), 'Inline script closing tag not allowed'

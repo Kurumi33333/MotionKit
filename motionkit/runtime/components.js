@@ -1,15 +1,21 @@
 // Geometry extension: explicitly opt-in. The approved V12 header remains the default.
-function angularPlate(x,y,w,h,{fill=paper,accent=aqua,cut=18,offset=5,progress=1}={}){
- const p=clamp(progress);if(!p)return;c.save();c.translate(x,y);c.beginPath();c.rect(-3,-8,(w+offset+12)*p,h+offset+16);c.clip();
- poly([[offset,offset],[w+offset,offset],[w+offset-cut,h+offset],[offset,h+offset]],accent);
- poly([[0,0],[w,0],[w-cut,h],[0,h]],fill);c.restore();
+// IQD is the default geometric plate renderer; all visible layers have independent vertices.
+function angularPlate(x,y,w,h,{fill=paper,accent=aqua,cut=18,offset=5,progress=1,variant='editorial'}={}){
+ const p=clamp(progress);if(!p)return;
+ const f=QUAD_GEOMETRY.layout(variant,p,x,y,w,h);
+ if(fill!==accent)for(const layer of f.layers.filter(l=>l.role!=='face'))poly(layer.points,layer.role==='back'?blue:accent);
+ poly(f.layers.find(l=>l.role==='face').points,fill);
 }
 function plateCN(s,x,baseline,size,age,exit=-1){
  const n=Math.floor(age*TOKENS.motion.typeFPS);if(n<0||exit>=4/TOKENS.motion.typeFPS)return;
  c.save();c.font=`700 ${size}px "${TOKENS.fonts.cnSerif}",serif`;
- const w=c.measureText(s).width+45,h=size+18,p=exit>=0?1-clamp(exit*3):[.38,.72,1][Math.min(n,2)];
- angularPlate(x-12,baseline-size-5,w,h,{progress:p});
- clip(x-3,baseline-size-8,(w-18)*p,h+8,()=>{const count=Math.min(s.length,Math.ceil(s.length*(n+1)/4));text(s.slice(0,count),x,baseline,size,ink,700,'left',true)});c.restore();
+ const measured=c.measureText(s).width, w=Math.min(875,Math.max(120,(measured+28)*1.5)),h=76;
+ const key=JOB.chapters.findIndex(ch=>ch.zh===s),family=QUAD_GEOMETRY.choose(JOB.title||'motionkit',Math.max(0,key));
+ const phase=exit>=0?1-clamp(exit*3):clamp(n/5);
+ const [l,top,r,bottom]=drawQuadPlate(x-15,baseline-41,w,h,{variant:family,phase,stepped:true});
+ const fontSize=Math.min(size,(r-l-10)*size/Math.max(1,measured),(bottom-top)*1.08);
+ const count=exit>=0?Math.max(0,Math.ceil(s.length*(1-clamp(exit*3)))):Math.min(s.length,Math.ceil(s.length*(n+1)/4));
+ text(s.slice(0,count),(l+r)/2,(top+bottom)/2+fontSize*.32,fontSize,ink,700,'center',true);c.restore();
 }
 function arrow(x,y,X,Y,col=aqua,width=3){line(x,y,X,Y,col,width);const a=Math.atan2(Y-y,X-x);poly([[X,Y],[X-13*Math.cos(a-.52),Y-13*Math.sin(a-.52)],[X-13*Math.cos(a+.52),Y-13*Math.sin(a+.52)]],col)}
 function grid(x,y,w,h,nx,ny,col='#CEEFFF40'){for(let i=0;i<=nx;i++)line(x+i*w/nx,y,x+i*w/nx,y+h,col,.7);for(let j=0;j<=ny;j++)line(x,y+j*h/ny,x+w,y+j*h/ny,col,.7)}

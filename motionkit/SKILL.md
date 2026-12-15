@@ -3,7 +3,7 @@ name: motionkit
 description: Create consistent motion graphics (MG) educational videos, technical explainers, visual concept demonstrations and workflows with the MotionKit visual identity. Use for HTML animation authoring, scene choreography, reusable geometric typography, semantic icons and deterministic HTML-to-MP4 rendering, regardless of subject domain.
 compatibility: Python 3.10+, Playwright Chromium, Pillow, FFmpeg and ffprobe; required fonts installed locally.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "theo"
 ---
 # MotionKit
@@ -30,7 +30,7 @@ Use this skill as an executable production system, not a generic style prompt. T
 - Use real assets, inspect transparency on light/dark/saturated backgrounds. For pixel assets use nearest-neighbor and integer scaling on closeups. Do not force pixel-specific techniques into unrelated domains.
 - Deterministic time t; no state accumulation, unseeded randomness or real-time timers in render logic.
 - Do not copy game artwork/music. The public reference is a generic visual study; the original subject-specific V12 film is not bundled.
-- v12 is the baseline; geometry-plates is a selectable angular title extension. New core components require review and a versioned lock update, not ad hoc changes.
+- v12 is the unchanged baseline; geometry-plates uses the Independent Quadrilateral Deconstruction (IQD) runtime. Read [IQD specification](docs/geometry.md). Every independent geometric base layer must have exactly four vertices and its own shape; no translated/scaled/rotated clone stacks. Prefer authored families and independent morph tracks, not random noise. Use drawQuadPlate / QUAD_GEOMETRY, not ad hoc copied plates. New core components require review and a versioned lock update, not ad hoc changes.
 
 ## Output
 A playable HTML and its source project. When requested, validated MP4. Prioritize accurate, intuitive visual explanation over ornamental complexity.

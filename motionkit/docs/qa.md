@@ -5,6 +5,7 @@
 | Evidence | Real vs illustration explicit; no placeholder/fabricated result |
 | Style | Compare to reference; locked palette, typography, geometry, profile |
 | Composition | One dominant focus, no clipping or collision; meaningful wave pose differences |
+| Geometry | Every IQD layer is a valid convex quadrilateral; independent shapes and roles, no clone stacks; run node scripts/test_geometry.cjs and visually review |
 | Semantics | Relevant recognizable icons, visual explanation works muted |
 | Motion | Shared objects cross cuts, no needless spring, accidental double images or empty flashes |
 | Timing | Readable hold poses; no redundant outro; intentional stepped typography |

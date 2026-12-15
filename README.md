@@ -95,7 +95,15 @@ MotionKit/
 | Aqua | `#55E5FF` | 重点、底板错层 |
 | Dim | `#91B1D2` | 辅助标注 |
 
-**风格配置：** `v12` 是已认可的基础视觉风格；`geometry-plates` 增加非对称文字底板，是新项目模板默认配置。详细接口见 [Library](motionkit/docs/library.md)。
+**风格配置：** `v12` 是已认可的基础视觉风格；`geometry-plates` 采用独立四边形解构算法（IQD）生成非对称文字底板，是新项目模板默认配置。详细接口见 [Library](motionkit/docs/library.md)。
+
+## IQD / 独立四边形解构
+
+![IQD 算法输出：三种构成及其形态变化](motionkit/references/iqd.svg)
+
+每层四个顶点、独立形态、独立关键姿势。禁止相同形状的位移复制；算法通过凸性与相似度检查约束变体。三种构成按章节确定性轮换。
+
+[算法规范](motionkit/docs/geometry.md) · [运行库](motionkit/runtime/geometry.js) · [测试](motionkit/scripts/test_geometry.cjs)
 
 ## 版本与边界
 

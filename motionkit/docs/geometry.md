@@ -1,0 +1,30 @@
+# IQD — Independent Quadrilateral Deconstruction
+
+**四边形是基础拓扑，不是统一轮廓。** Each independent solid layer has exactly four vertices. The combined silhouette may be more complex. The foreground carries content; the cyan accent is a thin directional insertion; the blue background establishes spatial weight. Each layer must have independent vertices, proportions, orientation and key poses. Merely offsetting, rotating or uniformly resizing a shared plate is not a variant.
+
+## Algorithm
+1. Select a curated composition family: editorial (the user-approved three poses), ribbon (long directional accent), or split (asymmetric local accent). The title seed selects the starting family; successive chapter indices cycle families without adjacent repeats.
+2. Each layer stores its own clockwise four-vertex poses in a 304×130 design space. Morph matching vertices with quintic ease; use independent phase delays (0, 0.09, 0.17). No spring and no random per-frame geometry. Optional phase quantization creates stepped poses; the surrounding scene remains continuous.
+3. Validate each quad: finite points, four strict positive cross products, no degeneracy/self-intersection; validate shape diversity with a similarity-invariant descriptor (normalized edge lengths, successive edge cosines). Compare cyclic/reversed vertex correspondence. The RMS distance threshold of 0.045 is an engineering heuristic, not a proof of aesthetic quality.
+4. Map into the requested rectangle. Paint back → accent → face. Compute a conservative horizontal text-safe rectangle inside the convex face using the intersection of spans at 27% and 73% of its height. Keep text inside that region.
+5. Preserve hierarchy, visible accent edges and readable negative space. Reject excessive deformation or visually redundant compositions during review.
+
+## API
+
+```js
+const family=QUAD_GEOMETRY.choose(JOB.title,chapterIndex);
+const phase=S(t,start,end);
+const safe=drawQuadPlate(50,220,620,150,{
+  variant:family,phase,stagger:true,stepped:false
+});
+// safe = [left, top, right, bottom]
+```
+
+`QUAD_GEOMETRY.frame(family,phase,options)` returns independent role/color/points data. `layout` scales into the specified rectangle. `audit` checks sampled poses. For the discrete look use stepped:true (12 phase intervals across a normalized morph, not automatically 12fps; sample phase from a 12fps clock if desired). Continuous morph is default. The title integration samples age at 12fps.
+
+## Constraints and limits
+- Presets are authored, not arbitrary random polygons. New families need a reviewed version and lock update.
+- The canonical shape-space audit catches similar copies under translation, rotation, reflection and uniform scale. It is not an affine-invariant classifier, and extreme nonuniform resizing may reduce visible differences. Prefer visually meaningful size/aspect ratios. It is a sampled check, not a mathematical proof between every sample.
+- Keep the accepted V12 profile unchanged; geometry-plates now calls IQD. General wave backgrounds are not subject to the four-vertex restriction.
+- Never use identical foreground copies as depth. A single flat quadrilateral is acceptable when hierarchy calls for restraint.
+- Validate with `node scripts/test_geometry.cjs` from the skill directory; review [the sample composition sheet](../references/iqd.svg). It is generated directly from the algorithm, not a screenshot of video.
