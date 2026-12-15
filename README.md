@@ -8,11 +8,15 @@
 
 `Design System` · `Motion Engine` · `Agent Skill` · `HTML → MP4`
 
-[快速开始](#快速开始) · [技能规范](SKILL.md) · [组件手册](docs/library.md) · [质量验收](docs/qa.md)
+[快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
 
 </div>
 
 ---
+
+![MotionKit 视觉构成与几何组件示意](motionkit/references/visual-reference.svg)
+
+> 视觉构成示意：同一套视觉 DNA，不同的知识表达。实际动画请运行下方示例。
 
 ## 为什么需要 MotionKit？
 
@@ -29,14 +33,19 @@
 
 ## 快速开始
 
-安装 Python 3.10+、FFmpeg / ffprobe，以及项目所需字体。
+安装 Python 3.10+、FFmpeg / ffprobe，以及 DejaVu Sans、Noto Serif CJK SC、Noto Sans CJK SC、Noto Color Emoji 字体（不随仓库分发）。
+
+**01 / 构建与预览**
 
 ```bash
+cd motionkit
 pip install -r requirements.txt
 python -m playwright install chromium
 python scripts/build.py examples/concept-demo --out examples/concept-demo/demo.html
 python scripts/render.py examples/concept-demo/demo.html --out examples/concept-demo/demo.mp4 --check-only --width 960
 ```
+
+**02 / 正式导出**
 
 打开 HTML，确认视觉效果后再正式导出：
 
@@ -48,7 +57,7 @@ python scripts/render.py examples/concept-demo/demo.html --out examples/concept-
 
 ## 与 Agent 一起使用
 
-将仓库作为完整的 `motionkit` 技能目录安装到支持 Agent Skills 的客户端，或直接让 Agent 阅读 [SKILL.md](SKILL.md)。
+将仓库内的 `motionkit/` 完整目录安装到支持 [Agent Skills 开放规范](https://agentskills.io/specification) 的客户端，或直接让 Agent 阅读 [SKILL.md](motionkit/SKILL.md)。目录名与 frontmatter 中的 `name` 一致。具体安装路径由客户端决定。
 
 > 调用 MotionKit，制作一期关于「主题」的 MG 教学视频。复用锁定的视觉系统和动效组件，以直观视觉解释概念，先交付 HTML 并进行视觉验收。
 
@@ -64,17 +73,34 @@ python scripts/render.py examples/concept-demo/demo.html --out examples/concept-
 
 ```text
 MotionKit/
-├── SKILL.md
-├── runtime/          # 共享组件和运动原语
-├── templates/        # 新项目模板
-├── examples/         # 跨领域示例
-├── scripts/          # 构建、校验、逐帧导出
-├── references/       # 视觉参考
-└── docs/             # 规范及验收
+├── README.md
+└── motionkit/
+    ├── SKILL.md        # Agent Skills 入口
+    ├── runtime/        # 共享组件和运动原语
+    ├── style-lock.json # 运行库 SHA-256 校验
+    ├── templates/      # 新项目模板
+    ├── examples/       # 跨领域示例
+    ├── scripts/        # 构建、校验、逐帧导出
+    ├── references/     # 视觉参考
+    └── docs/           # 规范及验收
 ```
+
+## Visual system / 视觉资产
+
+| Token | 色值 | 用途 |
+| :--- | :--- | :--- |
+| Ink | `#071326` | 深色基底 |
+| Paper | `#F3F7F5` | 标题与主体 |
+| Electric Blue | `#0753EC` | 主几何色块 |
+| Aqua | `#55E5FF` | 重点、底板错层 |
+| Dim | `#91B1D2` | 辅助标注 |
+
+**风格配置：** `v12` 是已认可的基础视觉风格；`geometry-plates` 增加非对称文字底板，是新项目模板默认配置。详细接口见 [Library](motionkit/docs/library.md)。
 
 ## 版本与边界
 
 核心运行库采用版本锁定。实际内容、素材及叙事由每个项目提供，视觉一致性仍需要参考构图与人工验收。不要将可执行框架误解为无需艺术判断的自动视频生成器。
 
 视觉语言受 P3 Reload 启发，但不包含游戏原版音乐或官方视觉资产；不是 Atlus 官方项目。
+
+[测试记录](motionkit/TEST_RESULTS.md) · 公开版本保留通用运行库，不包含原游戏项目专属素材。

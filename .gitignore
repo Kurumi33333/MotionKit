@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.mp4
+*.storyboard.jpg
+motionkit/examples/**/demo.html
+.env

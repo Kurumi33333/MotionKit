@@ -1,0 +1,10 @@
+{
+ "title":"New concept",
+ "series":"CONCEPT / STUDY 01",
+ "style":"geometry-plates",
+ "duration":8,
+ "chapters":[
+  {"start":0,"en":"INPUT","zh":"输入","icon":0,"wave":[670,350,-12,145,1.12,60,0]},
+  {"start":4,"en":"OUTPUT","zh":"输出","icon":2,"wave":[480,465,83,100,1.15,83,0]}
+ ]
+}

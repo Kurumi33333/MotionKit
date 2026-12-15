@@ -1,0 +1,11 @@
+{
+ "title":"二分查找 / Binary Search",
+ "series":"ALGORITHM / STUDY 01",
+ "style":"geometry-plates",
+ "duration":12,
+ "chapters":[
+  {"start":0,"en":"SEARCH","zh":"在有序序列中查找","icon":6,"wave":[670,350,-12,145,1.12,60,0]},
+  {"start":4,"en":"HALVE","zh":"每次排除一半","icon":7,"wave":[480,465,83,100,1.15,83,0]},
+  {"start":8,"en":"FOUND","zh":"找到目标","icon":8,"wave":[300,365,190,124,1.14,72,0]}
+ ]
+}

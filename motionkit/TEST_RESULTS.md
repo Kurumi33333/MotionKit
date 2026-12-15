@@ -1,0 +1,3 @@
+# Validation record
+
+The local V1.0 baseline was tested before publication: a 12-second binary-search example at 960×720, 30 FPS, 360 frames, H.264; ffprobe verified encoding. Eight sampled frames passed the deterministic-repeat and browser-error checks. The nine published runtime files are byte-identical to that tested baseline (Git blob hashes compared). The public package excludes the original game-specific reference and uses a generic reference instead. The public build scripts specify UTF-8 to improve Windows compatibility. Native full-length 60 FPS generic export and Windows browser/font behavior were not validated by that earlier test. Re-run the commands in the README in the installed environment before production. Visual review remains mandatory.

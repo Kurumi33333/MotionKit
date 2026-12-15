@@ -1,0 +1,15 @@
+# QA / 质量验收
+
+| Gate | Pass criteria |
+|---|---|
+| Evidence | Real vs illustration explicit; no placeholder/fabricated result |
+| Style | Compare to reference; locked palette, typography, geometry, profile |
+| Composition | One dominant focus, no clipping or collision; meaningful wave pose differences |
+| Semantics | Relevant recognizable icons, visual explanation works muted |
+| Motion | Shared objects cross cuts, no needless spring, accidental double images or empty flashes |
+| Timing | Readable hold poses; no redundant outro; intentional stepped typography |
+| Assets | Clean transparency, correct timings, sharp pixel art if applicable, installed fonts |
+| Determinism | Frame A → B → A matches PNG hash; no browser errors |
+| Export | ffprobe confirms H.264, native 1920×1440, 60fps and expected frame count |
+
+Review the generated storyboard and inspect ±0.2s and ±0.6s around every chapter boundary, plus first/last frames. Automated samples do not establish full perceptual quality. Pin the browser/font versions for pixel regression. Report reduced-resolution smoke tests as such. A missing font must not be silently substituted.
