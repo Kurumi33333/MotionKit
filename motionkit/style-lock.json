@@ -12,7 +12,7 @@
     "runtime/typography.js": "e5debe4b4d2477d370775cbafb4dae3e084770c5abb7b164a81ca36cdfc8d59c",
     "runtime/geometry.js": "ac844639e83031ceddebd2527af28b298a268224667f0a8608d361f83be49c77",
     "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
-    "scripts/serif_art.py": "4eb9892ef939bd6e20b70047d125569ba0d398ac2ef94408d35a12a42a7e9372",
+    "scripts/serif_art.py": "e32d95486a0cc945b944a5421891a7f53fcbfdbcdb0369a4a64b0cd3e25d3829",
     "runtime/governance.js": "2d25be507cde62f1ede16702721ee2e93a85edebe40f34f2225fd603084d3326",
     "component-registry.json": "5de6d0ffe97fb4de7446830ced6574aa112ffd548b169c9c6d38d393980b1497",
     "scripts/gate.cjs": "a9c120b862e07e90cbbddf6cfeae313610e2cef778e33bbea3465831622b0cc0",
@@ -21,13 +21,15 @@
     "brand/theoryu.css": "5b2832e5cf509a62e1eb6c8949bab1e57582fe071c2b9106e14b9f70b4d4f988",
     "runtime/tokens.js": "b5e5e2e7bd2c1da5d1038c0537da98ded152aaa9e738b00da179534ba49c7c8e",
     "runtime/brand-backgrounds.js": "70c9af6a2884f513c46d4592bba96d82eb414b0e2120acd0a382493b90d752ea",
-    "scripts/build.py": "744cd6d506556c76634e38d6d6321bebcd7bbcb4c1fe274539937e8e134832e6",
+    "scripts/build.py": "2f1f3cefaa71677d5c2af748bb317dfdd874e099f2ded1249bccf2023d1a63d4",
     "scripts/sync-brand.mjs": "cefb5967cfe335f802744a42cb68937d52d9bbcfaa10f1f0d7d2e8350130cb65",
-    "scripts/fetch_brand_fonts.py": "4a6453e0e72c094c1a5662b693fd9f61b8bd8d78f134341a83b79ab33a4dcdd6",
-    "scripts/test_brand.cjs": "1f12597c8736658cfc451ec63d6bebc156b53bc42c39a5ac270cf8d7a11809bb",
+    "scripts/fetch_brand_fonts.py": "933749fb97c153b5698bc539541514dda190c10830338a9a863db4a0bb7525d2",
+    "scripts/test_brand.cjs": "d3f70e8bc12167b48d99c10741d42d78f6d2e5a47e11d1826e851d4578016a8c",
     "runtime/ascii-art.js": "c95768493865f69b361e64626a5358c788827ff35e80e6def7fe4bdbeefc09d6",
     "scripts/ascii-density-gate.cjs": "54b471ad41cee12c5529204ea5d0b6c719e2dc8ed70f9994d476735b177aee8b",
     "scripts/test_ascii_density.cjs": "eb0b1b8aa03a87c91d4bf712131dcc81c90073d4ccb97856c40bb10bb3f7f22e",
-    "scripts/build_preview.py": "07bb965e3c259bc07d45df09224d7c10003973e9f17830545c7fe9407fc33e74"
+    "scripts/build_preview.py": "07bb965e3c259bc07d45df09224d7c10003973e9f17830545c7fe9407fc33e74",
+    "brand/fallback-fonts.json": "0ab5eed273f7bc10921fa0718b3d236dd853288438e0ffab969b23f243ee22d9",
+    "brand/fallback-fonts/NotoSerifCJK-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
   }
 }

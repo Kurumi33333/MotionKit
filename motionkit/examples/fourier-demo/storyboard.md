@@ -16,7 +16,7 @@
 
 ## 视觉与语义约束
 
-- 使用 MotionKit 1.5.0 的 Theoryu 品牌 Token、字形、IQD 几何、语义图标和背景状态；项目内容不修改 runtime 或 Token。
+- 使用 MotionKit 1.5.1 的 Theoryu 品牌 Token、字形、IQD 几何、语义图标和背景状态；项目内容不修改 runtime 或 Token。
 - 图标只在存在清晰语义时使用：分解用 layers，频谱用 spectrum；其余章节不强行塞图标。
 - 频谱是教学示意数据。横轴为归一化区间中的周期数，纵轴为相对振幅；不得误标成 Hz 或真实测量结果。
 - 每个章节背景由 job.json 显式指定，按概念选择，不依赖默认轮播。

@@ -1,8 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
-const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json');
+const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json'),fallback=json('brand/fallback-fonts.json');
 assert.equal(lock.version,pkg.version);
 assert(read('scripts/sync-brand.mjs').includes('lock.version=pkg.version'));
+assert(manifest.typography.fallback.includes(fallback.family));
+assert.equal(fallback.version,'2.003');
+assert.equal(fallback.assets.regular.weight,400);assert.equal(fallback.assets.bold.weight,700);
+assert.equal(fallback.assets.regular.size_bytes,24543080);assert.equal(fallback.assets.bold.size_bytes,25521460);
+assert(read(fallback.license_path).includes('SIL OPEN FONT LICENSE Version 1.1'));
+assert(lock.sha256['brand/fallback-fonts.json']);assert(lock.sha256[fallback.license_path]);
 assert.deepEqual(Object.keys(manifest.pigments),['cyan','cobalt','ultramarine','frost']);
 assert.deepEqual(manifest.pigments,{cyan:'#42E8FF',cobalt:'#245BCF',ultramarine:'#2409A8',frost:'#EAF7FF'});
 assert.equal(tokens.brand.source.revision,manifest.source.revision);

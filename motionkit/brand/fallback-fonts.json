@@ -1,0 +1,25 @@
+{
+  "family": "Noto Serif CJK SC",
+  "version": "2.003",
+  "source_repository": "https://github.com/notofonts/noto-cjk",
+  "source_release": "Serif2.003",
+  "commit": "9b0f1436e455d902de067a2501422e5dc71ad16b",
+  "license": "SIL Open Font License 1.1",
+  "license_path": "brand/fallback-fonts/NotoSerifCJK-LICENSE.txt",
+  "assets": {
+    "regular": {
+      "path": "Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf",
+      "filename": "noto-serif-cjk-sc-regular.otf",
+      "weight": 400,
+      "size_bytes": 24543080,
+      "git_blob_sha1": "cba8a4783cc38574ac7cda52cae7d9b4241c07a5"
+    },
+    "bold": {
+      "path": "Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf",
+      "filename": "noto-serif-cjk-sc-bold.otf",
+      "weight": 700,
+      "size_bytes": 25521460,
+      "git_blob_sha1": "f1bd9c86c5765f3358815fb84b19003fd5711747"
+    }
+  }
+}

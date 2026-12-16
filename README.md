@@ -33,7 +33,7 @@
 
 ## 快速开始
 
-安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。进入 motionkit 目录后，运行 node scripts/sync-brand.mjs --source ../theoryu-status 同步网站 Token（或在官网更新部署后运行 node scripts/sync-brand.mjs），再运行 python scripts/fetch_brand_fonts.py 获取 Theoryu Editorial 字体。
+安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。进入 motionkit 目录后，运行 node scripts/sync-brand.mjs --source ../theoryu-status 同步网站 Token（或在官网更新部署后运行 node scripts/sync-brand.mjs），再运行 python scripts/fetch_brand_fonts.py --with-fallback 获取 Theoryu Editorial 字体及官网声明的 CJK 后备字形。
 
 **01 / 构建与预览**
 
@@ -105,7 +105,7 @@ MotionKit 直接消费个人网站 `https://status.theoryu.me` 的唯一品牌�
 
 ## Typography / 全衬线文字系统
 
-**中文、英文、标题、正文、标签统一使用真实宋体衬线轮廓。** 构建时提取所需字形，HTML 使用 Path2D 绘制，彻底绕开系统字体回退。缺字或错误字体直接报错。
+**中文、英文、标题、正文、标签统一使用真实衬线矢量轮廓。** Theoryu Editorial 是主字体；缺失的中文字符使用官网已声明、固定版本的 Noto Serif CJK SC 补齐。所有字形都在构建时转成路径并嵌入 HTML，不依赖浏览器或系统字体回退。
 
 [字体规范与跨平台构建方式](motionkit/docs/typography.md)
 

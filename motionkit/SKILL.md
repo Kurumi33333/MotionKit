@@ -14,7 +14,7 @@ Use this as an executable production system, not a generic style prompt. The vis
 ## Start here
 1. Run npm install and npm test.
 2. Run node scripts/sync-brand.mjs. For a local website clone, use --source ../theoryu-status.
-3. Run python scripts/fetch_brand_fonts.py. Exact website fonts are required for production builds.
+3. Run python scripts/fetch_brand_fonts.py --with-fallback. This fetches the exact website fonts plus the pinned, website-approved CJK fallback needed for complete Chinese coverage.
 4. Read component-registry.json and docs/governance.md. Copy job.json, component-plan.json and content.js templates.
 5. Run node scripts/gate.cjs plan PROJECT before authoring, then node scripts/gate.cjs code PROJECT after authoring.
 6. Build and render-check. Inspect the first/last frames and every chapter boundary. Revise project content, not locked brand tokens.
@@ -31,7 +31,7 @@ Use this as an executable production system, not a generic style prompt. The vis
 ## Hard constraints
 - Brand source: theoryu-status public/brand/theoryu.tokens.json. Never hand-edit generated brand tokens or runtime tokens.
 - All other colors are derived from cyan, cobalt, ultramarine and frost.
-- All text is outlined from Theoryu Editorial Regular 400/Bold 700. No system-font fallback in video output; ASCII glyph material is the only monospaced texture exception.
+- Theoryu Editorial Regular 400/Bold 700 is the primary outlined font. For glyphs missing from its canonical subset, use the pinned Noto Serif CJK SC 2.003 fallback declared by the website typography stack; convert those glyphs to vector paths too. No browser/system font fallback at runtime.
 - No raw Canvas text APIs in project content.
 - Final icons are solid semantic glyphs inside IQD plates. Lucide is a planning aid, not the shipped style.
 - Every independently moving solid geometry layer has four vertices and its own shape. No same-shape offset stacks.
