@@ -2,6 +2,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json'),fallback=json('brand/fallback-fonts.json');
 assert.equal(lock.version,pkg.version);
+assert.equal(tokens.version,pkg.version);
+assert.equal(registry.version,pkg.version);
+assert.equal(JSON.parse(read('runtime/tokens.js').replace(/^window\.TOKENS=/,'').trim().replace(/;$/,'')).version,pkg.version);
 assert(read('scripts/sync-brand.mjs').includes('lock.version=pkg.version'));
 assert(manifest.typography.fallback.includes(fallback.family));
 assert.equal(fallback.version,'2.003');

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.5.2",
   "scripts": {
-    "test": "node scripts/test_ascii_density.cjs && node scripts/test_gate.cjs && node scripts/test_geometry.cjs && node scripts/test_brand.cjs",
+    "test": "node scripts/test_ascii_density.cjs && node scripts/test_gate.cjs && node scripts/test_geometry.cjs && node scripts/test_brand.cjs && node scripts/test_icons.cjs",
     "sync:brand": "node scripts/sync-brand.mjs",
     "build:preview": "python scripts/build_preview.py"
   },

@@ -17,3 +17,10 @@ const cases=[
 for(const [name,plan,source,want,j] of cases){const got=check(j||job,source,plan);assert.equal(got.status,want,name+JSON.stringify(got));console.log('PASS '+name)}
 assert.equal(check(job,'',{elements:[{id:'p',role:'text_background',mode:'new',reason:'custom',dependencies:[]}]},'plan').status,'BLOCK');
 console.log('PASS planning alias reuse');
+
+const iconPlan={elements:[{id:'g',role:'semantic_icon',mode:'reuse',api:'semantic'}]};
+assert.equal(check({...job,chapters:[{icon:'nonsense'}]},'',iconPlan,'plan').status,'BLOCK');
+assert.equal(check({...job,chapters:[{icon:'search'}]},'',iconPlan,'plan').status,'PASS');
+assert.equal(check(job,"function drawContent(t){element('g',()=>semantic('wrong',0,0))}",iconPlan).status,'BLOCK');
+assert.equal(check(job,"function drawContent(t){element('g',()=>semantic('search',0,0))}",iconPlan).status,'PASS');
+console.log('PASS icon semantics in plan and code');
