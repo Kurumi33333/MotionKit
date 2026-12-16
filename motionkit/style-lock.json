@@ -27,6 +27,9 @@
     "scripts/ascii-density-gate.cjs": "54b471ad41cee12c5529204ea5d0b6c719e2dc8ed70f9994d476735b177aee8b",
     "scripts/test_ascii_density.cjs": "eb0b1b8aa03a87c91d4bf712131dcc81c90073d4ccb97856c40bb10bb3f7f22e",
     "brand/fallback-fonts.json": "0ab5eed273f7bc10921fa0718b3d236dd853288438e0ffab969b23f243ee22d9",
-    "brand/fallback-fonts/NotoSerifCJK-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    "brand/fallback-fonts/NotoSerifCJK-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "runtime/tokens.json": "7bdd0e251cdd988c0f1e27f81af53c8ab5ffaae24a6295f38321d7a5bf4ff9ad",
+    "scripts/sync-brand.mjs": "511a368961c0f545e64bf4d29273073759ec6ada7141b562389b10a4817120f7",
+    "scripts/build_preview.py": "6a3dfa01cd1ffaf5303f4baf29e748e0c51066bb696f7922562f19532e5f1d7d"
   }
 }
