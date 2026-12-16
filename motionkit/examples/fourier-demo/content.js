@@ -1,3 +1,28 @@
+// Project-specific signal model and lane choreography. The shared runtime supplies
+// the drawing, typography, easing and semantic background APIs.
+const FREQ=[1,3,7],AMP=[1.0,0.58,0.36],WSPD=0.085;
+const WCOL=[aqua,paper,dim];
+function compVal(u,x,t){return AMP[u]*Math.sin(2*Math.PI*FREQ[u]*(x-WSPD*t));}
+function sumPts(x0,x1,yc,g,t,act,step){
+ const pts=[],n=Math.max(2,Math.round((x1-x0)/step));
+ for(let i=0;i<=n;i++){const x=i/n;let v=0;for(let u=0;u<3;u++)v+=act[u]*compVal(u,x,t);pts.push([x0+(x1-x0)*x,yc-v*g]);}
+ return pts;
+}
+function singlePts(u,x0,x1,yc,g,t,step){
+ const pts=[],n=Math.max(2,Math.round((x1-x0)/step));
+ for(let i=0;i<=n;i++){const x=i/n;pts.push([x0+(x1-x0)*x,yc-compVal(u,x,t)*g]);}
+ return pts;
+}
+function laneAt(t,u){
+ const q1=S(t,4.78+u*0.045,6.45+u*0.045),q2=S(t,9.8,10.75);
+ return {
+  x0:mix(mix(76,250,q1),76,q2),
+  x1:mix(884,402,q2),
+  yc:mix(mix(396,[292,402,512][u],q1),[298,393,488][u],q2),
+  g:mix(mix(68,50,q1),30,q2)
+ };
+}
+
 function drawContent(t){
 
  // ── Composite waveform: opening hero reveal, then top reference wave + final rebuild ──
