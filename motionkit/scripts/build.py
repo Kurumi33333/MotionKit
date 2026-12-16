@@ -16,10 +16,12 @@ for rel,expected in lock['sha256'].items():
 job=json.loads((a.project/'job.json').read_text(encoding='utf-8'));tokens=json.loads((ROOT/'runtime/tokens.json').read_text(encoding='utf-8'));ch=job['chapters'];starts=[x['start'] for x in ch]
 assert job['style'] in ('v12','geometry-plates'), 'Unknown style profile'
 assert len(ch)>0 and starts[0]==0 and all(math.isfinite(x) for x in starts+[job['duration']]) and all(y>x for x,y in zip(starts,starts[1:]+[job['duration']])), 'Chapter times invalid'
+icon_registry=json.loads((ROOT/'component-registry.json').read_text(encoding='utf-8'))['semantic_icons']
+icon_ids={item['id'] for item in icon_registry};icon_names={item['name'] for item in icon_registry}
 for x in ch:
  assert len(x['wave'])==7 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in x['wave']) and x['wave'][4]>0, 'Invalid wave pose'
  assert 0<len(x['en'])<=42 and 0<len(x['zh'])<=24, 'Title too long'
- assert x.get('icon') in (None,*range(15)), 'Unknown icon'
+ icon=x.get('icon');assert icon is None or (type(icon) is int and icon in icon_ids) or (isinstance(icon,str) and icon in icon_names), 'Unknown icon'
  assert x.get('background') in (None,'split','spectrum','converge','rebuild','ascii-deconstruct','ascii','ocean'), 'Unknown theoryu background state'
 import base64,mimetypes
 assets={}

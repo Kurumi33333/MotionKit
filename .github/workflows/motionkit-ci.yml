@@ -50,6 +50,7 @@ jobs:
         run: |
           python scripts/build_preview.py
           git diff --exit-code -- preview/index.html
+          python scripts/test_icons_browser.py
       - name: Cache brand fonts
         uses: actions/cache@v4
         with:

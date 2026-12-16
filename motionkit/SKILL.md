@@ -3,7 +3,7 @@ name: motionkit
 description: Create consistent MG educational videos and technical explainers using the theoryu. brand system, reusable components and deterministic HTML-to-MP4 workflow.
 compatibility: Node 18+, npm, Python 3.10+, Playwright Chromium, Pillow, fontTools[woff], FFmpeg and ffprobe; Theoryu Editorial fonts fetched from the public brand source.
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
   author: "theo"
 ---
 # MotionKit
@@ -33,7 +33,7 @@ Use this as an executable production system, not a generic style prompt. The vis
 - All other colors are derived from cyan, cobalt, ultramarine and frost.
 - Theoryu Editorial Regular 400/Bold 700 is the primary outlined font. For glyphs missing from its canonical subset, use the pinned Noto Serif CJK SC 2.003 fallback declared by the website typography stack; convert those glyphs to vector paths too. No browser/system font fallback at runtime.
 - No raw Canvas text APIs in project content.
-- Final icons are solid semantic glyphs inside IQD plates. Lucide is a planning aid, not the shipped style.
+- Final icons are solid semantic glyphs inside IQD plates. Use named keys from component-registry.json (e.g. semantic("search",x,y,size)); legacy integer IDs remain supported. Use generate for generic creation and nano-banana only for that named tool. Use decompose for signal decomposition, not layers. Unknown names/IDs are BLOCK; omit the icon when no registered meaning fits. Lucide is a planning aid, not the shipped style.
 - Every independently moving solid geometry layer has four vertices and its own shape. No same-shape offset stacks.
 - ASCII hard floor: ≥27% overall occupied cells, ≥44% focal coverage, ≥56% densest local window, ≥3.5% largest connected cluster, ≥7 distinct glyphs; sampled motion and silhouette separation/reassembly must pass. Low density is BLOCK.
 - Agent may invent scene-specific silhouettes and neumorphic treatment; keep brand pigments and the ASCII density floor. Do not force every ASCII scene into the sample cube.

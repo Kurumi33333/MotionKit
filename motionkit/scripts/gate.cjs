@@ -5,11 +5,13 @@ const acorn=require('acorn'),walk=require('acorn-walk');
 const {auditRuntime:auditAsciiRuntime}=require('./ascii-density-gate.cjs');
 const root=path.resolve(__dirname,'..');
 const reg=JSON.parse(fs.readFileSync(path.join(root,'component-registry.json'),'utf8'));
+const validIcon=value=>reg.semantic_icons.some(item=>value===item.id||value===item.name);
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 function check(job,source,plan,mode='code'){
  const issues=[],review=[],fail=(code,msg)=>issues.push({code,msg});
  const asciiReport=auditAsciiRuntime();
  for(const item of asciiReport.issues)fail('ASCII_DENSITY_GATE',item.message||item.code);
+ for(const chapter of job.chapters||[])if(chapter.icon!=null&&!validIcon(chapter.icon))fail('ICON_SEMANTIC','Unknown chapter icon: '+String(chapter.icon));
  const canonical=x=>reg.aliases[x]||x;
  if(!plan||!Array.isArray(plan.elements)||!plan.elements.length){fail('PLAN_REQUIRED','Create component-plan.json with elements before writing code');return {status:'BLOCK',issues,review}}
  const ids=new Set(),byId=new Map();
@@ -47,6 +49,7 @@ function check(job,source,plan,mode='code'){
  walk.full(ast,n=>{
   if(n.type==='CallExpression'){
    const f=n.callee;
+   if(f.type==='Identifier'&&f.name==='semantic'){const arg=n.arguments[0];if(arg?.type==='Literal'&&!validIcon(arg.value))fail('ICON_SEMANTIC','Unknown semantic icon: '+String(arg.value));}
    if(f.type==='MemberExpression'&&f.object.type==='Identifier'&&f.object.name==='c'){
     const k=f.computed?f.property.value:f.property.name;
     if(['fillText','strokeText','measureText','fillRect','strokeRect','beginPath','lineTo','bezierCurveTo','arc','fill','stroke'].includes(k))fail('RAW_CANVAS','Use runtime wrappers instead of c.'+k+' at '+n.loc.start.line);
