@@ -1,4 +1,4 @@
-"""Render the actual preview and verify all semantic badges at normal size."""
+"""Check the actual bare glyphs on both surfaces at preview and small sizes."""
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -12,14 +12,17 @@ with sync_playwright() as p:
     page.goto((ROOT/'preview/index.html').as_uri(),wait_until='domcontentloaded')
     cards=page.locator('[data-icon]')
     assert cards.count()==len(catalog)
-    actual=cards.evaluate_all("""nodes => nodes.map(cv => {
-      const data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
-      let painted=0,ink=0;
-      for(let i=0;i<data.length;i+=4){if(data[i+3]>0)painted++;if(data[i+3]>200&&data[i]<80&&data[i+1]<60&&data[i+2]>100)ink++;}
-      return {name:cv.dataset.icon,painted:painted/(cv.width*cv.height),ink:ink/(cv.width*cv.height)};
-    })""")
-    assert [x['name'] for x in actual]==[x['name'] for x in catalog],actual
-    assert all(x['painted']>.2 and x['ink']>.015 for x in actual),actual
+    for surface in ['dark','light']:
+        page.locator('[data-icon-surface="'+surface+'"]').click()
+        actual=cards.evaluate_all("""nodes => nodes.map(cv => {
+          const data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+          let painted=0;for(let i=3;i<data.length;i+=4)if(data[i]>128)painted++;
+          return {name:cv.dataset.icon,coverage:painted/(cv.width*cv.height)};
+        })""")
+        assert [x['name'] for x in actual]==[x['name'] for x in catalog],actual
+        assert all(.07<x['coverage']<.55 for x in actual),actual
+        small=page.evaluate("""surface=>{const previous=c;try{return SEMANTIC_ICON_NAMES.map(name=>{const cv=document.createElement('canvas');cv.width=cv.height=24;c=cv.getContext('2d');semantic(name,0,0,24,{surface});const d=c.getImageData(0,0,24,24).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>128)n++;return n;});}finally{c=previous;}}""",surface)
+        assert all(35<n<350 for n in small),small
     assert not errors,errors
     browser.close()
-print('PASS browser rendering for',len(catalog),'semantic glyphs')
+print('PASS bare semantic glyphs, dark/light surfaces, and 24px rendering')

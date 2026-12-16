@@ -12,6 +12,10 @@ const ctx=vm.createContext({c,TOKENS:tokens});
 vm.runInContext(['draw','geometry','icons'].map(n=>read('runtime/'+n+'.js')).join('\n'),ctx);
 assert.equal(vm.runInContext('JSON.stringify(SEMANTIC_ICON_NAMES)',ctx),JSON.stringify(catalog.map(x=>x.name)));
 function trace(key){ops=[];ctx.key=key;vm.runInContext('semantic(key,0,0,48)',ctx);assert.equal(depth,0);assert(ops.length>15);return JSON.stringify(ops);}
+const shapes=JSON.parse(vm.runInContext('JSON.stringify(SEMANTIC_GLYPHS)',ctx));
+assert.deepEqual(Object.keys(shapes),catalog.map(x=>x.name));
+assert(!read('runtime/icons.js').includes('drawQuadPlate'),'glyph must stand without a plate');
+for(const [name,pieces] of Object.entries(shapes)){assert(pieces.length>=3&&pieces.length<=6,name+' independent pieces');for(const [role,pts] of pieces){assert(['paper','aqua','blue'].includes(role));assert(pts.length>=3&&pts.every(p=>p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=48)),name+' bounds');const area=Math.abs(pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;assert(area>=8,name+' nontrivial piece');}}
 const signatures=[];
 for(const item of catalog){const named=trace(item.name);assert.equal(named,trace(item.id));signatures.push(named);}
 assert.equal(new Set(signatures).size,catalog.length);

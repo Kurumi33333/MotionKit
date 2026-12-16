@@ -91,8 +91,12 @@ button{font:inherit;color:inherit}
 .scene-btn canvas{width:100%;display:block;aspect-ratio:4/3;background:var(--depth);clip-path:var(--shape-tab)}
 .scene-btn span{display:block;padding:8px 0;font-size:var(--text-meta);letter-spacing:.09em}
 .icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.icon-tile{background:color-mix(in srgb,var(--brand-cobalt) 22%,transparent);padding:18px 16px 16px;min-height:170px;clip-path:var(--shape-tab);transition:transform var(--motion-feedback) var(--ease-feedback),background var(--motion-feedback) var(--ease-feedback)}
-.icon-tile:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--brand-cyan) 20%,var(--brand-cobalt))}
+.icon-tile{background:transparent;border-top:1px solid var(--line-depth);padding:18px 16px 16px;min-height:170px;transition:transform var(--motion-feedback) var(--ease-feedback),background var(--motion-feedback) var(--ease-feedback)}
+.icon-tile:hover{transform:translateY(-4px)}
+.icon-grid[data-surface='light']{background:var(--brand-frost);color:var(--brand-ultramarine)}
+.icon-grid[data-surface='light'] .icon-tile{border-color:var(--line)}
+.icon-grid[data-surface='light'] .icon-tile span{color:var(--brand-ultramarine)}
+.icon-controls{display:flex;gap:12px;margin-bottom:24px}.icon-controls button{background:transparent;border:1px solid var(--line-depth);padding:10px 14px;cursor:pointer}.icon-controls button[aria-pressed='true']{background:var(--brand-frost);color:var(--brand-ultramarine)}
 .icon-tile canvas{width:78px;height:78px;display:block;transition:transform var(--motion-refraction) var(--ease-water)}
 .icon-tile:hover canvas{transform:rotate(-3deg) scale(1.04)}
 .icon-tile strong{display:block;margin-top:9px;font-size:var(--text-control);font-weight:700}
@@ -215,8 +219,9 @@ button{font:inherit;color:inherit}
 </section>
 <section class="section section-dark" id="icons">
 <div class="page">
-<div class="section-head"><p class="section-no">06 / SEMANTIC GLYPHS</p><div><h2 class="section-title">Solid Icon System</h2><p class="section-intro">图标承担直觉传达，不是装饰。实心轮廓、IQD 底板、明确语义。通用生成与 Nano Banana 分开，所有图标按语义名称调用。</p></div></div>
-<div class="icon-grid">
+<div class="section-head"><p class="section-no">06 / SEMANTIC GLYPHS</p><div><h2 class="section-title">Deconstructed Icon System</h2><p class="section-intro">图标本体即解构：切片、断裂、错位与负空间直接形成语义。这里展示无底板原形，可切换深浅色检验轮廓。</p></div></div>
+<div class="icon-controls"><button type="button" data-icon-surface="dark" aria-pressed="true">DARK / 深色</button><button type="button" data-icon-surface="light" aria-pressed="false">LIGHT / 浅色</button></div>
+<div class="icon-grid" data-surface="dark">
 <div class="icon-tile"><canvas width="120" height="120" data-icon="image" aria-hidden="true"></canvas><strong>图像</strong><span>IMAGE</span></div>
 <div class="icon-tile"><canvas width="120" height="120" data-icon="nano-banana" aria-hidden="true"></canvas><strong>Nano Banana</strong><span>NANO BANANA</span></div>
 <div class="icon-tile"><canvas width="120" height="120" data-icon="grid" aria-hidden="true"></canvas><strong>网格</strong><span>GRID</span></div>
@@ -253,7 +258,7 @@ button{font:inherit;color:inherit}
 <div class="section-head"><p class="section-no">08 / REUSABLE LIBRARY</p><div><h2 class="section-title">Reusable Components</h2><p class="section-intro">这里展示的不是一次性页面装饰，而是之后网站、视频、封面和项目展示都可以复用的品牌组件。</p></div></div>
 <div class="component-list">
 <div class="component-row"><strong>Editorial Plate</strong><code>drawQuadPlate()</code><p>标题背景、重点文字底板、章节卡片的统一几何容器。</p></div>
-<div class="component-row"><strong>Semantic Badge</strong><code>semantic(name, x, y, size)</code><p>实心语义图标、IQD 底板和轻量微动效。</p></div>
+<div class="component-row"><strong>Semantic Badge</strong><code>semantic(name, x, y, size)</code><p>无底板的独立解构语义构形，支持深浅色。</p></div>
 <div class="component-row"><strong>Background Field</strong><code>brandBackground(t, mode)</code><p>Split、Spectrum、Converge、Rebuild、ASCII Deconstruct、Ocean；场景由概念驱动。</p></div><div class="component-row"><strong>ASCII Deconstruct</strong><code>ASCII_ART.grid() / asciiDeconstructField()</code><p>高密度字符结构、拟态浮雕、切片解构与无缝重组；密度 Gate 不通过即 BLOCK。</p></div>
 <div class="component-row"><strong>Editorial Type</strong><code>text() / en() / small()</code><p>统一字体、字阶、基线、字重和矢量轮廓。</p></div>
 <div class="component-row"><strong>IQD Geometry</strong><code>QUAD_GEOMETRY.layout()</code><p>独立四边形、形态差异、稳定插值与安全文字区域。</p></div>
@@ -278,7 +283,8 @@ button{font:inherit;color:inherit}
  let active="ascii-deconstruct",start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,lastAsciiMetric=-1;
  const modeName={split:"SPLIT / DECOMPOSE",spectrum:"SPECTRUM / MEASURE",converge:"CONVERGE / SYNTHESIZE",rebuild:"REBUILD / RECONSTRUCT","ascii-deconstruct":"ASCII / DECONSTRUCT",ocean:"OCEAN / FLOW"};
  function staticScenes(){ $$(".scene-btn").forEach(btn=>drawTo(btn.querySelector("canvas"),()=>brandBackground(2.4,btn.dataset.scene,0))); }
- function icons(){ document.querySelectorAll("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(cv.dataset.icon,8,8,104),120,120)); }
+ function icons(){ const surface=$(".icon-grid").dataset.surface;document.querySelectorAll("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(cv.dataset.icon,8,8,104,{surface}),120,120)); }
+ document.querySelectorAll("[data-icon-surface]").forEach(btn=>btn.addEventListener("click",()=>{$(".icon-grid").dataset.surface=btn.dataset.iconSurface;$("[data-icon-surface]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));icons()}));
  function geometry(t){drawTo(geo,()=>{rect(0,0,W,H,TOKENS.colors.stage);brandGrid(t,{x:0,y:0,w:W,h:H,cols:16,rows:12,opacity:.12});const phase=.52+.48*Math.sin(t*.7);drawQuadPlate(70,240,800,300,{variant:"editorial",phase,stagger:true,stepped:true});drawQuadPlate(520,90,300,170,{variant:"split",phase:1-phase*.55,stagger:false,stepped:true})})}
  function updateAsciiGate(t){const gate=$("#ascii-gate");if(active!=="ascii-deconstruct"){gate.hidden=true;return;}gate.hidden=false;if(t-lastAsciiMetric<.45)return;lastAsciiMetric=t;const m=ASCII_ART.measure(ASCII_ART.grid(t));const pass=m.coverage>=.27&&m.focalCoverage>=.44&&m.maxWindowCoverage>=.56&&m.largestCluster>=.035&&m.uniqueGlyphs>=7;$("#ascii-gate-status").textContent=pass?"PASS":"BLOCK";$("#ascii-gate-metrics").textContent=(m.coverage*100).toFixed(1)+"% FIELD · "+(m.focalCoverage*100).toFixed(1)+"% FOCAL · "+m.uniqueGlyphs+" GLYPHS";}
  function render(t){
