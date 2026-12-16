@@ -38,7 +38,13 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     extra=job.get("glyphs","")
     if not isinstance(extra,str): raise ValueError("job.glyphs must be a string")
     chars.update(extra);result={}
+    manifest_path=Path(__file__).resolve().parents[1]/"brand/theoryu.tokens.json"
+    manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     for weight,path,idx in [(400,regular,regular_index),(700,bold,bold_index)]:
-        explicit=bool(path);path,idx=resolve_font(weight,path,idx)
-        result[str(weight)]=outlined_face(path,idx,weight,chars,strict_family=not explicit)
+        path,idx=resolve_font(weight,path,idx)
+        face=outlined_face(path,idx,weight,chars,strict_family=True)
+        expected=manifest["typography"]["fontAssets"]["regular" if weight==400 else "bold"]["sha256"]
+        if face["font_sha256"]!=expected:
+            raise ValueError(f"Font asset hash does not match the canonical theoryu. font for weight {weight}")
+        result[str(weight)]=face
     return result

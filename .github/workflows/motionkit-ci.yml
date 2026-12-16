@@ -1,0 +1,45 @@
+name: MotionKit CI
+on:
+  push:
+    paths:
+      - "motionkit/**"
+      - ".github/workflows/motionkit-ci.yml"
+      - "README.md"
+  pull_request:
+    paths:
+      - "motionkit/**"
+      - ".github/workflows/motionkit-ci.yml"
+      - "README.md"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        working-directory: motionkit
+        run: |
+          npm install
+          python -m pip install -r requirements.txt
+      - name: Syntax checks
+        working-directory: motionkit
+        run: |
+          node --check scripts/gate.cjs
+          node --check scripts/test_gate.cjs
+          node --check scripts/test_geometry.cjs
+          node --check scripts/test_brand.cjs
+          node --check scripts/sync-brand.mjs
+          python -m py_compile scripts/build.py scripts/serif_art.py scripts/render.py scripts/fetch_brand_fonts.py scripts/build_preview.py
+      - name: Unit and governance tests
+        working-directory: motionkit
+        run: npm test
+      - name: Rebuild preview
+        working-directory: motionkit
+        run: |
+          python scripts/build_preview.py
+          git diff --exit-code -- preview/index.html
