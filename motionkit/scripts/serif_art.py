@@ -43,7 +43,7 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     raw=json.dumps(job,ensure_ascii=False)+source
     raw=re.sub(r'\\u(?:\{([0-9a-fA-F]{1,6})\}|([0-9a-fA-F]{4}))',lambda m:chr(int(m.group(1) or m.group(2),16)),raw)
     chars=set(chr(i) for i in range(32,127))
-    chars.update(ch for ch in raw if 0x2e80<=ord(ch)<=0x9fff or 0xf900<=ord(ch)<=0xfaff or 0xff00<=ord(ch)<=0xffef or 0x2000<=ord(ch)<=0x206f)
+    chars.update(ch for ch in raw if 0x00a0<=ord(ch)<=0x00ff or 0x2e80<=ord(ch)<=0x9fff or 0xf900<=ord(ch)<=0xfaff or 0xff00<=ord(ch)<=0xffef or 0x2000<=ord(ch)<=0x206f)
     extra=job.get("glyphs","")
     if not isinstance(extra,str): raise ValueError("job.glyphs must be a string")
     chars.update(extra);result={}

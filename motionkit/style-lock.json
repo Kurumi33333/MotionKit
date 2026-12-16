@@ -12,7 +12,7 @@
     "runtime/typography.js": "e5debe4b4d2477d370775cbafb4dae3e084770c5abb7b164a81ca36cdfc8d59c",
     "runtime/geometry.js": "ac844639e83031ceddebd2527af28b298a268224667f0a8608d361f83be49c77",
     "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
-    "scripts/serif_art.py": "ec85ce69f5a35eb01713ca2b1e28c110ca9f4fda38cb9057901f7910630401e7",
+    "scripts/serif_art.py": "4eb9892ef939bd6e20b70047d125569ba0d398ac2ef94408d35a12a42a7e9372",
     "runtime/governance.js": "2d25be507cde62f1ede16702721ee2e93a85edebe40f34f2225fd603084d3326",
     "component-registry.json": "5de6d0ffe97fb4de7446830ced6574aa112ffd548b169c9c6d38d393980b1497",
     "scripts/gate.cjs": "a9c120b862e07e90cbbddf6cfeae313610e2cef778e33bbea3465831622b0cc0",
