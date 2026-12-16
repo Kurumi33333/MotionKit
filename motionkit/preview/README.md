@@ -12,7 +12,7 @@ The page is a single self-contained HTML file. It embeds the real runtime geomet
 
 ## Online preview
 
-Production is built from the `main` branch by the linked Cloudflare Pages project.
+Production is built from the `main` branch by the linked Cloudflare Pages project. The preview is served from the dedicated `motionkit-brand-preview` Pages project.
 
 Open the deployed preview: https://motionkit-brand-preview.pages.dev/preview/ (Cloudflare Pages; deployment runs automatically from the MotionKit main branch after changes to the preview, runtime, brand tokens, or font build scripts).
 
