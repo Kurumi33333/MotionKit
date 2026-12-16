@@ -1,4 +1,5 @@
 {
+  "version": "1.5.1",
   "sha256": {
     "runtime/boot.js": "ae6daa26ddcfd23f055839c66ce561e48f1d1b0c277fe2ed8fefcfd527ed8915",
     "runtime/components.js": "9487aaa5a7ed1fbba2490bec3d90b00a345ccdbccb023df049c2d044d8423415",
