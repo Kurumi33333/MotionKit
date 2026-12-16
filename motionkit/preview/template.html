@@ -265,16 +265,16 @@ button{font:inherit;color:inherit}
 <script>
 (function(){
  const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
- function drawTo(canvas,fn){
+ function drawTo(canvas,fn,logicalWidth=W,logicalHeight=H){
   const ratio=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-  c=canvas.getContext("2d");c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.clearRect(0,0,W,H);fn();
+  c=canvas.getContext("2d");c.setTransform(canvas.width/logicalWidth,0,0,canvas.height/logicalHeight,0,0);c.clearRect(0,0,logicalWidth,logicalHeight);fn();
  }
  const hero=$("#hero-canvas"),main=$("#scene-main"),geo=$("#geometry-canvas");
  let active="blueprint",start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const modeName={blueprint:"BLUEPRINT / ESTABLISH",split:"SPLIT / DECOMPOSE",radial:"RADIAL / FOCUS",spectrum:"SPECTRUM / MEASURE",converge:"CONVERGE / SYNTHESIZE",rebuild:"REBUILD / RECONSTRUCT",ascii:"ASCII FIELD / TEXTURE",ocean:"OCEAN / FLOW"};
  function staticScenes(){ $$(".scene-btn").forEach(btn=>drawTo(btn.querySelector("canvas"),()=>brandBackground(2.4,btn.dataset.scene,0))); }
- function icons(){ $$("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(Number(cv.dataset.icon),8,8,104))); }
+ function icons(){ $("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(Number(cv.dataset.icon),8,8,104,120,120),120,120)); }
  function geometry(t){drawTo(geo,()=>{rect(0,0,W,H,TOKENS.colors.stage);brandGrid(t,{x:0,y:0,w:W,h:H,cols:16,rows:12,opacity:.12});const phase=.52+.48*Math.sin(t*.7);drawQuadPlate(70,240,800,300,{variant:"editorial",phase,stagger:true,stepped:true});drawQuadPlate(520,90,300,170,{variant:"split",phase:1-phase*.55,stagger:false,stepped:true})})}
  function render(t){
   drawTo(hero,()=>brandBackground(t, "blueprint",0));
