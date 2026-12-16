@@ -3,7 +3,7 @@ name: motionkit
 description: Create consistent MG educational videos and technical explainers using the theoryu. brand system, reusable components and deterministic HTML-to-MP4 workflow.
 compatibility: Node 18+, npm, Python 3.10+, Playwright Chromium, Pillow, fontTools[woff], FFmpeg and ffprobe; Theoryu Editorial fonts fetched from the public brand source.
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   author: "theo"
 ---
 # MotionKit

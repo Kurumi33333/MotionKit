@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
-const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json');
+const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json');\nassert.equal(lock.version,pkg.version);\nassert(read('scripts/sync-brand.mjs').includes('lock.version=pkg.version'));
 assert.deepEqual(Object.keys(manifest.pigments),['cyan','cobalt','ultramarine','frost']);
 assert.deepEqual(manifest.pigments,{cyan:'#42E8FF',cobalt:'#245BCF',ultramarine:'#2409A8',frost:'#EAF7FF'});
 assert.equal(tokens.brand.source.revision,manifest.source.revision);

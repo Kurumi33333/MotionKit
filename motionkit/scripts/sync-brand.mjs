@@ -17,7 +17,7 @@ const previous=JSON.parse(readFileSync(join(root,"runtime/tokens.json"),"utf8"))
 const css=["/* Generated from theoryu-status public/brand/theoryu.tokens.json. */",'@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-regular.woff2") format("woff2"),url("https://status.theoryu.me/fonts/theo-editorial-regular.woff2") format("woff2");font-weight:400;font-display:swap}','@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-bold.woff2") format("woff2"),url("https://status.theoryu.me/fonts/theo-editorial-bold.woff2") format("woff2");font-weight:700;font-display:swap}',":root{",...Object.entries(p).map(([k,v])=>"--brand-"+k+":"+v+";"),...Object.entries(manifest.roles).map(([k,v])=>"--"+k+":"+v+";"),"--page:"+manifest.layout.page+";--page-max:1320px;--page-gutter:50px;--mono:var(--type);--sans:var(--type);--heading:var(--display);","}"].join("\n");
 const write=(path,content)=>{const dest=join(root,path);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,content)};
 write("brand/theoryu.tokens.json",JSON.stringify(manifest,null,2)+"\n");write("brand/theoryu.css",css);write("runtime/tokens.json",JSON.stringify(tokens,null,2)+"\n");write("runtime/tokens.js","window.TOKENS="+JSON.stringify(tokens)+";\n");
-const lock=JSON.parse(readFileSync(join(root,"style-lock.json"),"utf8"));
+const lock=JSON.parse(readFileSync(join(root,"style-lock.json"),"utf8")),pkg=JSON.parse(readFileSync(join(root,"package.json"),"utf8"));
 for(const path of ["brand/theoryu.tokens.json","brand/theoryu.css","runtime/tokens.json","runtime/tokens.js"])lock.sha256[path]=createHash("sha256").update(readFileSync(join(root,path))).digest("hex");
-lock.version="1.4.0";write("style-lock.json",JSON.stringify(lock,null,2)+"\n");
+lock.version=pkg.version;write("style-lock.json",JSON.stringify(lock,null,2)+"\n");
 console.log("Synced theoryu brand revision "+manifest.source.revision);

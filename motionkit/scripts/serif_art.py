@@ -15,11 +15,11 @@ def resolve_font(weight, explicit=None, index=None):
     style="Bold" if weight==700 else "Regular"
     path,face=subprocess.check_output(["fc-match","-f","%{file}\n%{index}",FAMILY+":style="+style],text=True).splitlines()
     return Path(path),int(face)
-def outlined_face(path,index,weight,chars,strict_family=True):
+def outlined_face(path,index,weight,chars,strict_family=True,allowed_families=None):
     font=TTFont(path,fontNumber=index,lazy=True)
     try:
         names={n.toUnicode() for n in font["name"].names if n.nameID in (1,16)}
-        if strict_family and FAMILY not in names: raise ValueError(f"Expected {FAMILY}; got {sorted(names)}")
+        expected_names={FAMILY}\n        expected_names.update(allowed_families or [])\n        if strict_family and not names.intersection(expected_names): raise ValueError(f"Expected one of {sorted(expected_names)}; got {sorted(names)}")
         actual=font["OS/2"].usWeightClass
         if actual!=weight: raise ValueError(f"Expected weight {weight}; got {actual}: {path}")
         units=font["head"].unitsPerEm;cmap=font.getBestCmap();gs=font.getGlyphSet();glyphs={}
@@ -42,7 +42,7 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     for weight,path,idx in [(400,regular,regular_index),(700,bold,bold_index)]:
         path,idx=resolve_font(weight,path,idx)
-        face=outlined_face(path,idx,weight,chars,strict_family=True)
+        allowed_names={manifest["typography"]["family"], *manifest["typography"].get("fallback", [])}\n        face=outlined_face(path,idx,weight,chars,strict_family=True,allowed_families=allowed_names)
         expected=manifest["typography"]["fontAssets"]["regular" if weight==400 else "bold"]["sha256"]
         if face["font_sha256"]!=expected:
             raise ValueError(f"Font asset hash does not match the canonical theoryu. font for weight {weight}")

@@ -1,7 +1,7 @@
 {
   "name": "motionkit-gates",
   "private": true,
-  "version": "1.5.0",
+  "version": "1.5.1",
   "scripts": {
     "test": "node scripts/test_ascii_density.cjs && node scripts/test_gate.cjs && node scripts/test_geometry.cjs && node scripts/test_brand.cjs",
     "sync:brand": "node scripts/sync-brand.mjs",
