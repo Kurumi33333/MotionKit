@@ -410,7 +410,7 @@ function semantic(kind,x,y,size=53,{surface='dark'}={}){
  const id=resolveSemanticIcon(kind);
  if(![x,y,size].every(Number.isFinite)||size<=0)throw Error('Invalid semantic icon bounds');
  if(!['dark','light'].includes(surface))throw Error('Unknown icon surface');
- const C=TOKENS.colors,colors=surface==='dark'?{paper:C.paper,aqua:C.aqua,blue:C.blue}:{paper:C.ink,aqua:C.blue,blue:C.cobaltStrong||C.ink};
+ const C=TOKENS.colors,colors=surface==='dark'?{paper:C.paper,aqua:C.aqua,blue:C.oceanMid}:{paper:C.ink,aqua:C.blue,blue:C.cobaltStrong||C.ink};
  c.save();
  try{
   c.translate(x,y);c.scale(size/48,size/48);
