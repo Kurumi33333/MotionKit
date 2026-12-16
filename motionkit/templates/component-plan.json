@@ -1,0 +1,17 @@
+{
+  "elements": [
+    {
+      "id": "subject",
+      "role": "concept_visual",
+      "mode": "new",
+      "reason": "Subject-specific explanatory circle; no existing complete concept component",
+      "dependencies": []
+    },
+    {
+      "id": "label",
+      "role": "text",
+      "mode": "reuse",
+      "api": "text"
+    }
+  ]
+}

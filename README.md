@@ -39,6 +39,8 @@
 
 ```bash
 cd motionkit
+npm install
+npm test
 pip install -r requirements.txt
 python -m playwright install chromium
 python scripts/build.py examples/concept-demo --out examples/concept-demo/demo.html
@@ -110,6 +112,12 @@ MotionKit/
 **中文、英文、标题、正文、标签统一使用真实宋体衬线轮廓。** 构建时提取所需字形，HTML 使用 Path2D 绘制，彻底绕开系统字体回退。缺字或错误字体直接报错。
 
 [字体规范与跨平台构建方式](motionkit/docs/typography.md)
+
+## Agent Consistency / 强制复用 Gate
+
+先规划，再编码，再渲染验收。已有组件必须复用；缺失能力可以创新并标为 REVIEW，而非一律禁止。
+
+[组件注册表](motionkit/component-registry.json) · [Gate 规范](motionkit/docs/governance.md) · [参考优先级](motionkit/references/README.md)
 
 ## 版本与边界
 

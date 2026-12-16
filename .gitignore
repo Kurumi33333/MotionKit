@@ -1,6 +1,8 @@
 __pycache__/
 .venv/
+node_modules/
 *.mp4
 *.storyboard.jpg
+*.gate.json
 motionkit/examples/**/demo.html
 .env

@@ -1,0 +1,84 @@
+{
+  "version": "1.3.0",
+  "components": {
+    "title_plate": [
+      "drawQuadPlate",
+      "plateCN",
+      "angularPlate"
+    ],
+    "text": [
+      "text",
+      "en",
+      "small",
+      "serifDraw",
+      "steppedCN",
+      "steppedEn"
+    ],
+    "wave_background": [
+      "oceanRibbon",
+      "background"
+    ],
+    "semantic_icon": [
+      "semantic"
+    ],
+    "comparison": [
+      "compare"
+    ],
+    "process": [
+      "flowNodes"
+    ],
+    "sprite_sequence": [
+      "spriteFrame"
+    ],
+    "polygon_morph": [
+      "morphPolygon"
+    ],
+    "object_motion": [
+      "track",
+      "sharedPose",
+      "pathPoint"
+    ],
+    "grid": [
+      "grid"
+    ],
+    "arrow": [
+      "arrow"
+    ],
+    "palette": [
+      "swatches"
+    ]
+  },
+  "automatic": [
+    "text",
+    "title_plate",
+    "wave_background",
+    "semantic_icon"
+  ],
+  "aliases": {
+    "text_background": "title_plate",
+    "typography_plate": "title_plate",
+    "normal_text": "text",
+    "wave": "wave_background",
+    "icon": "semantic_icon"
+  },
+  "primitive": [
+    "rect",
+    "poly",
+    "line",
+    "circ",
+    "clip",
+    "alpha",
+    "image",
+    "withPose",
+    "revealRect",
+    "stagger",
+    "limitedSpring",
+    "S",
+    "ep",
+    "ease",
+    "out",
+    "mix",
+    "clamp",
+    "serifMetrics"
+  ]
+}

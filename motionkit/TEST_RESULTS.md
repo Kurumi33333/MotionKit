@@ -7,3 +7,6 @@ Algorithm tests executed in JavaScript: 3 families × 4 timing modes × 241 samp
 
 ## Serif 1.2.0
 V15 established the outline-rendering approach in the subject-specific HTML. This version generalizes it into the build/runtime pipeline. Browser and full video regression of the new generic package are pending; do not claim validation solely from the V15 test.
+
+## Governance 1.3.0
+Added reproducible AST fixtures and sampled execution checks. Full clean-install browser/MP4 regression and blind independent-agent testing remain pending. No numerical style similarity claim.

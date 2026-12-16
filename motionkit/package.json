@@ -1,0 +1,12 @@
+{
+  "name": "motionkit-gates",
+  "private": true,
+  "version": "1.3.0",
+  "scripts": {
+    "test": "node scripts/test_gate.cjs && node scripts/test_geometry.cjs"
+  },
+  "dependencies": {
+    "acorn": "8.14.1",
+    "acorn-walk": "8.3.4"
+  }
+}

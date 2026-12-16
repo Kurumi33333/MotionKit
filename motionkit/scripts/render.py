@@ -16,7 +16,20 @@ with sync_playwright() as pw:
   s=page.evaluate('(t)=>{window.renderAtTime(t);return document.querySelector("canvas").toDataURL("image/png").split(",")[1]}',t)
   if errors:raise RuntimeError(errors)
   return base64.b64decode(s)
- ts=[0.0,.15,d*.17,d*.34,d*.5,d*.67,d*.83,d-.03];f0=frame(ts[3]);frame(ts[-1]);assert hashlib.sha256(f0).digest()==hashlib.sha256(frame(ts[3])).digest(),'Non-deterministic frame'
+ ts=[0.0,.15,d*.17,d*.34,d*.5,d*.67,d*.83,d-.03];
+ boundaries=page.evaluate('JOB.chapters.map(c=>c.start)');audit_times=sorted(set(ts+[max(0,min(d-.00001,b+dt)) for b in boundaries for dt in [-.6,-.2,0,.2,.6]]+[i/12 for i in range(math.ceil(d*12))]));
+ plan=page.evaluate('COMPONENT_PLAN');registry=page.evaluate('COMPONENT_REGISTRY');observed={};
+ for t in audit_times:
+  events=page.evaluate('(t)=>{window.renderAtTime(t);return window.motionkitTrace()}',t)
+  if errors:raise RuntimeError(errors)
+  for e in events:observed.setdefault(e['id'],set()).update(e['apis'])
+ for e in plan['elements']:
+  assert e['id'] in observed,'Never executed: '+e['id']
+  if e['mode']=='reuse':assert e['api'] in observed[e['id']],'Missing executed API: '+e['id']
+  else:
+   for dep in e.get('dependencies',[]):assert observed[e['id']].intersection(registry['components'][registry['aliases'].get(dep,dep)]),'Missing executed dependency: '+e['id']+' '+dep
+ a.out.with_suffix('.gate.json').write_text(json.dumps({'status':'PASS_RUNTIME_TRACE','sample_count':len(audit_times),'observed':{k:sorted(v) for k,v in observed.items()},'visual_review_required':True},indent=2),encoding='utf-8');
+ f0=frame(ts[3]);frame(ts[-1]);assert hashlib.sha256(f0).digest()==hashlib.sha256(frame(ts[3])).digest(),'Non-deterministic frame'
  board=Image.new('RGB',(1280,1040),'#071326');draw=ImageDraw.Draw(board)
  for i,t in enumerate(ts):
   im=Image.open(io.BytesIO(frame(t))).convert('RGB');im.thumbnail((320,240));x=(i%4)*320;y=(i//4)*260;board.paste(im,(x,y));draw.text((x+6,y+242),f'{t:.2f}s',fill='white')

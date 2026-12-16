@@ -1,2 +1,4 @@
 * text=auto
 motionkit/runtime/* text eol=lf
+motionkit/scripts/* text eol=lf
+motionkit/component-registry.json text eol=lf

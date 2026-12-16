@@ -1,20 +1,27 @@
 ---
 name: motionkit
 description: Create consistent motion graphics (MG) educational videos, technical explainers, visual concept demonstrations and workflows with the MotionKit visual identity. Use for HTML animation authoring, scene choreography, reusable geometric typography, semantic icons and deterministic HTML-to-MP4 rendering, regardless of subject domain.
-compatibility: Python 3.10+, Playwright Chromium, Pillow, fontTools, FFmpeg and ffprobe; Noto Serif CJK SC Regular/Bold installed or supplied at build time.
+compatibility: Node 18+, npm, Python 3.10+, Playwright Chromium, Pillow, fontTools, FFmpeg and ffprobe; Noto Serif CJK SC Regular/Bold installed or supplied at build time.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "theo"
 ---
 # MotionKit
 
 ## Contract
-Use this skill as an executable production system, not a generic style prompt. The visual identity is inspired by P3 Reload and extracted from the approved V12 workflow; it is not an official game design system. Read [style](docs/style.md), [library](docs/library.md), and [QA](docs/qa.md). Inspect [the visual reference](references/visual-reference.svg), then build the generic example before authoring new content. Use the existing runtime. Do not reinvent tokens, typography, geometry, icons or motion primitives per video.
+Use this skill as an executable production system, not a generic style prompt. The visual identity is inspired by P3 Reload and extracted from the approved V12 workflow; it is not an official game design system. Read [style](docs/style.md), [library](docs/library.md), and [QA](docs/qa.md). Inspect [the IQD reference](references/iqd.svg) and [reference guide](references/README.md), then build the generic example before authoring new content. Use the existing runtime. Do not reinvent tokens, typography, geometry, icons or motion primitives per video.
+
+## START HERE — mandatory gates
+1. Run `npm install` inside motionkit, then `npm test`.
+2. Read `component-registry.json` and [governance](docs/governance.md). Copy the three template files (job.json, content.js, component-plan.json). Use geometry-plates.
+3. Before writing content.js, run `node scripts/gate.cjs plan PROJECT`. BLOCK means fix; REVIEW means genuinely new capability, allowed for project-local prototype, not approved library component.
+4. Every drawing element uses `element('id',()=>{...})` with a declared plan ID. Existing roles MUST reuse their API inside that callback. A new role may use low-level primitives, but must reuse all applicable registered dependencies. Never rename a known role to escape the gate.
+5. Run `node scripts/gate.cjs code PROJECT`; build.py also runs it automatically. Render check emits .gate.json proving sampled execution. A visual review is still required; do not report REVIEW as APPROVED.
 
 ## Required workflow
 1. **Brief and evidence.** Determine audience, one learning outcome, inputs and actual output. Use supplied materials first. Verify factual claims; use genuine assets, or label conceptual illustrations. Missing assets must not be fabricated. Never call an illustration a measured result.
 2. **Narrative.** Choose 3–6 meaningful beats, one concept each. Start with the problem or a compelling visual, not a logo. Prefer visual cause/effect over explanations. End on the last useful insight, not a generic result slide. Write storyboard.md with timing, focal object, concept, exact visible labels, relevant icon, wave pose, shared transition and evidence status.
-3. **Author.** Copy templates/job.json and templates/content.js into a separate project directory. Set title, series, style, duration, chapter starts, short EN/CN labels, icons or null, distinct wave poses and local assets. Write drawContent(t), optionally initContent(). Coordinates are 960×720. Reuse runtime APIs; do not mutate runtime or style-lock.json to fit a topic.
+3. **Author.** Copy templates/job.json, templates/component-plan.json and templates/content.js into a separate project directory. Set title, series, style, duration, chapter starts, short EN/CN labels, icons or null, distinct wave poses and local assets. Write drawContent(t), optionally initContent(). Coordinates are 960×720. Reuse runtime APIs; do not mutate runtime or style-lock.json to fit a topic.
 4. **Choreograph.** Design hold poses before motion. A meaningful visual object must carry across each transition: crop → grid, data → result, shape → component. Use one continuous trajectory across a boundary when velocity must continue. Background waves should rotate, relocate, expand and change composition substantially. No page wipes/fades as primary transitions. Prefer precise ease and authored paths; spring is limited to local meaningful feedback. Use anticipation, staging, overlapping action and readable holds. Typography is deliberately stepped at 12fps; main motion remains 60fps.
 5. **Build and review.** From this skill directory run:
    `python scripts/build.py PROJECT --out PROJECT/video.html`
