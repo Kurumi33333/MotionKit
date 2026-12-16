@@ -13,5 +13,5 @@ assert(read('runtime/icons.js').includes('drawQuadPlate'));
 assert(!/#[0-9a-f]{3,8}\b/i.test(read('runtime/components.js')));
 assert(!/#[0-9a-f]{3,8}\b/i.test(read('scripts/build.py')));
 for(const [file,hash] of Object.entries(lock.sha256))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),hash,'style lock mismatch: '+file);
-const preview=read('preview/index.html');for(const marker of ['Design Token','Typography','Geometry','Background','Semantic Glyphs','Reusable Components'])assert(preview.includes(marker),'preview missing '+marker);
+const preview=read('preview/index.html').toLowerCase();for(const marker of ['design token','typography','geometry','background','semantic glyphs','reusable components'])assert(preview.includes(marker),'preview missing '+marker);
 console.log('theoryu brand, runtime, component registry, preview and style lock verified');

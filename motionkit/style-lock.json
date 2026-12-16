@@ -24,6 +24,6 @@
     "scripts/build.py": "c1d450c0bb082ef27572f4b5d9cffd4cc04745d66d1cb78bb0e77104163db49c",
     "scripts/sync-brand.mjs": "e5f0953e2580aead5483c285167ad2102aac500d36d78ce02f13a6bcf211551a",
     "scripts/fetch_brand_fonts.py": "4a6453e0e72c094c1a5662b693fd9f61b8bd8d78f134341a83b79ab33a4dcdd6",
-    "scripts/test_brand.cjs": "86c21e36df74002816db3c7a4997805988a7e4211230fac48667ee8c594edc51"
+    "scripts/test_brand.cjs": "1c1b96b92baa34035965cccf5f12fda38fc08ef4e856fbcdaffe6d39c9fe6750"
   }
 }

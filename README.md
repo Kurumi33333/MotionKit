@@ -14,9 +14,9 @@
 
 ---
 
-![MotionKit 视觉构成与几何组件示意](motionkit/references/visual-reference.svg)
+![IQD 独立四边形解构参考](motionkit/references/iqd.svg)
 
-> 视觉构成示意：同一套视觉 DNA，不同的知识表达。实际动画请运行下方示例。
+> 这里展示 IQD 几何算法。品牌视觉以 theoryu. 预览站和同步后的官网 Token 为准。
 
 ## 为什么需要 MotionKit？
 
@@ -33,7 +33,7 @@
 
 ## 快速开始
 
-安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。先运行 node scripts/sync-brand.mjs 同步网站 Token，再运行 python scripts/fetch_brand_fonts.py 获取 Theoryu Editorial 字体。
+安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。进入 motionkit 目录后，运行 node scripts/sync-brand.mjs --source ../theoryu-status 同步网站 Token（或在官网更新部署后运行 node scripts/sync-brand.mjs），再运行 python scripts/fetch_brand_fonts.py 获取 Theoryu Editorial 字体。
 
 **01 / 构建与预览**
 
@@ -119,6 +119,6 @@ MotionKit 直接消费个人网站 `https://status.theoryu.me` 的唯一品牌�
 
 核心运行库采用版本锁定。实际内容、素材及叙事由每个项目提供，视觉一致性仍需要参考构图与人工验收。不要将可执行框架误解为无需艺术判断的自动视频生成器。
 
-视觉语言受 P3 Reload 启发，但不包含游戏原版音乐或官方视觉资产；不是 Atlus 官方项目。
+视觉语言以 theoryu. 个人网站为唯一品牌来源。MotionKit 复用网站的颜色、字体、排版、几何与动效规范，不再维护独立视频主题。
 
 [测试记录](motionkit/TEST_RESULTS.md) · 公开版本保留通用运行库，不包含原游戏项目专属素材。
