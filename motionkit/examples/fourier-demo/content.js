@@ -89,7 +89,7 @@ function drawContent(t){
     c.save();c.lineCap='round';c.lineJoin='round';
     const pts=sumPts(546,896,393,46*S(t,10.6,12.0),t,[1,1,1],3.5);
     for(let i=1;i<pts.length;i++)line(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],ink,7.5);
-    for(let i=1;i<pts.length;i++)line(pts[i-1][0],pts[i][1],pts[i][0],pts[i][1],white,4);
+    for(let i=1;i<pts.length;i++)line(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],white,4);
     c.restore();
    }
   });
