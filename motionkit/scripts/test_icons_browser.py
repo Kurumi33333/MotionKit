@@ -14,6 +14,8 @@ with sync_playwright() as p:
     assert cards.count()==len(catalog)
     for surface in ['dark','light']:
         page.locator('[data-icon-surface="'+surface+'"]').click()
+        assert page.locator(".icon-grid").get_attribute("data-surface")==surface
+        assert page.locator('[data-icon-surface="'+surface+'"]').get_attribute("aria-pressed")=="true"
         actual=cards.evaluate_all("""nodes => nodes.map(cv => {
           const data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
           let painted=0;for(let i=3;i<data.length;i+=4)if(data[i]>128)painted++;

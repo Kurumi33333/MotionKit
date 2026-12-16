@@ -33,6 +33,6 @@
     "scripts/build_preview.py": "6a3dfa01cd1ffaf5303f4baf29e748e0c51066bb696f7922562f19532e5f1d7d",
     "scripts/test_gate.cjs": "cde788baa9d5adc55cf977380c7257619f80536eb28775b3a278ce17217119fd",
     "scripts/test_icons.cjs": "d1ed3b48e027508e302bf19067ae554cf31d18c2d1d698fc90e3ebd5161f493b",
-    "scripts/test_icons_browser.py": "6be7af4a24b3224af699218334ded69af4581a678e0a28999eb5b2f545c328b1"
+    "scripts/test_icons_browser.py": "8190b69ba1cedaa30690aefc949659e02f6e943a803dbff71ad4d111a4436f1b"
   }
 }
