@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.2",
   "components": {
     "title_plate": [
       "drawQuadPlate",
@@ -88,5 +88,109 @@
     "mix",
     "clamp",
     "serifMetrics"
+  ],
+  "semantic_icons": [
+    {
+      "id": 0,
+      "name": "image",
+      "zh": "图像",
+      "en": "IMAGE"
+    },
+    {
+      "id": 1,
+      "name": "nano-banana",
+      "zh": "Nano Banana",
+      "en": "NANO BANANA"
+    },
+    {
+      "id": 2,
+      "name": "grid",
+      "zh": "网格",
+      "en": "GRID"
+    },
+    {
+      "id": 3,
+      "name": "palette",
+      "zh": "色彩",
+      "en": "PALETTE"
+    },
+    {
+      "id": 4,
+      "name": "sequence",
+      "zh": "序列",
+      "en": "SEQUENCE"
+    },
+    {
+      "id": 5,
+      "name": "focus",
+      "zh": "聚焦",
+      "en": "FOCUS"
+    },
+    {
+      "id": 6,
+      "name": "search",
+      "zh": "搜索",
+      "en": "SEARCH"
+    },
+    {
+      "id": 7,
+      "name": "split",
+      "zh": "拆分",
+      "en": "SPLIT"
+    },
+    {
+      "id": 8,
+      "name": "result",
+      "zh": "完成",
+      "en": "RESULT"
+    },
+    {
+      "id": 9,
+      "name": "merge",
+      "zh": "合成",
+      "en": "MERGE"
+    },
+    {
+      "id": 10,
+      "name": "transform",
+      "zh": "变换",
+      "en": "TRANSFORM"
+    },
+    {
+      "id": 11,
+      "name": "spectrum",
+      "zh": "频谱",
+      "en": "SPECTRUM"
+    },
+    {
+      "id": 12,
+      "name": "layers",
+      "zh": "图层",
+      "en": "LAYERS"
+    },
+    {
+      "id": 13,
+      "name": "spatial",
+      "zh": "空间",
+      "en": "SPATIAL"
+    },
+    {
+      "id": 14,
+      "name": "output",
+      "zh": "导出",
+      "en": "EXPORT"
+    },
+    {
+      "id": 15,
+      "name": "generate",
+      "zh": "生成资产",
+      "en": "GENERATE"
+    },
+    {
+      "id": 16,
+      "name": "decompose",
+      "zh": "信号分解",
+      "en": "DECOMPOSE"
+    }
   ]
 }
