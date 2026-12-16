@@ -12,6 +12,9 @@ The page is a single self-contained HTML file. It embeds the real runtime geomet
 
 ## Online preview
 
-Open the rendered HTML preview: https://htmlpreview.github.io/?https://github.com/Kurumi33333/MotionKit/blob/main/motionkit/preview/index.html
+Open the deployed preview: https://kurumi33333.github.io/MotionKit/preview/ (GitHub Pages; deployment runs automatically after changes to the preview, runtime, brand tokens, or font build scripts).
 
 The source of truth is `template.html` + the canonical brand token manifest + MotionKit runtime. `index.html` is the generated, reviewable deliverable.
+
+
+The Pages build fetches the exact Theoryu Editorial WOFF2 files, verifies their SHA-256 hashes, and publishes them beside the preview so the deployed page does not depend on cross-origin font loading.
