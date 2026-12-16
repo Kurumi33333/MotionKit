@@ -6,7 +6,8 @@
 | Typography | Theoryu Editorial outlines; no fallback or missing glyphs |
 | Layout | Website type hierarchy, page rhythm, safe area and 4:3 composition |
 | Geometry | IQD convex quadrilaterals, distinct shapes, no clone stacks |
-| Background | Scene state is concept-driven; no repeated default wave treatment |
+| Background | Only split, spectrum, converge, rebuild, ascii-deconstruct and relevant ocean; no retired blueprint/radial |
+| ASCII density | ≥27% overall, ≥44% focal, ≥56% densest local window, ≥3.5% connected structure, ≥7 glyphs; sampled motion and deconstruction/reassembly must pass or BLOCK |
 | Semantics | Solid glyphs are recognizable and relevant |
 | Motion | Website timing/easing; shared objects cross cuts; no needless spring |
 | Determinism | Frame A → B → A matches PNG hash; no browser errors |

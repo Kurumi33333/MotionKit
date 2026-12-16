@@ -2,11 +2,14 @@
 // Static planning + scoped implementation checks. Acorn parses JS, not regex.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const acorn=require('acorn'),walk=require('acorn-walk');
+const {auditRuntime:auditAsciiRuntime}=require('./ascii-density-gate.cjs');
 const root=path.resolve(__dirname,'..');
 const reg=JSON.parse(fs.readFileSync(path.join(root,'component-registry.json'),'utf8'));
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 function check(job,source,plan,mode='code'){
  const issues=[],review=[],fail=(code,msg)=>issues.push({code,msg});
+ const asciiReport=auditAsciiRuntime();
+ for(const item of asciiReport.issues)fail('ASCII_DENSITY_GATE',item.message||item.code);
  const canonical=x=>reg.aliases[x]||x;
  if(!plan||!Array.isArray(plan.elements)||!plan.elements.length){fail('PLAN_REQUIRED','Create component-plan.json with elements before writing code');return {status:'BLOCK',issues,review}}
  const ids=new Set(),byId=new Map();

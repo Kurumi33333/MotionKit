@@ -93,7 +93,7 @@ MotionKit 直接消费个人网站 `https://status.theoryu.me` 的唯一品牌�
 
 [品牌规范](motionkit/docs/brand-system.md) · [可交互预览站](https://motionkit-brand-preview.pages.dev/preview/) · [Token 快照](motionkit/brand/theoryu.tokens.json) · [组件手册](motionkit/docs/library.md)
 
-背景按内容选择 blueprint / split / radial / spectrum / converge / rebuild / ascii / ocean；图标统一为 IQD 底板中的实心语义字形。
+背景按内容选择 split / spectrum / converge / rebuild / ascii-deconstruct / ocean；旧 blueprint 与 radial 已退役。ASCII 解构背景必须通过密度 Gate，详见 [ASCII Deconstruct 规范](motionkit/docs/ascii-art.md)。
 
 ## IQD / 独立四边形解构
 

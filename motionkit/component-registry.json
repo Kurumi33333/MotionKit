@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "components": {
     "title_plate": [
       "drawQuadPlate",
@@ -50,7 +50,7 @@
     "brand_background": [
       "brandBackground",
       "brandGrid",
-      "brandAsciiField"
+      "asciiDeconstructField"
     ]
   },
   "automatic": [

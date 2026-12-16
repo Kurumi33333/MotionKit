@@ -83,6 +83,7 @@ button{font:inherit;color:inherit}
 .scene-stage{background:var(--depth);clip-path:var(--shape-cut)}
 .scene-stage canvas{display:block;width:100%;aspect-ratio:4/3}
 .scene-info{display:flex;justify-content:space-between;padding:13px 16px;color:var(--on-depth-quiet);font-size:var(--text-meta);letter-spacing:.12em}
+.ascii-gate{margin-top:12px;padding:12px 16px;border-top:1px solid var(--line-depth);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--on-depth-quiet);font-size:var(--text-meta);letter-spacing:.08em}.ascii-gate[hidden]{display:none}.ascii-gate-label{display:flex;align-items:center;gap:12px}.ascii-gate strong{color:var(--brand-cyan);font-weight:700}.ascii-gate-detail{color:var(--brand-frost);opacity:.78;text-align:right}
 .scene-select{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .scene-btn{border:0;background:transparent;text-align:left;padding:0;cursor:pointer;opacity:.66;transition:opacity var(--motion-feedback) var(--ease-feedback),transform var(--motion-feedback) var(--ease-feedback)}
 .scene-btn:hover,.scene-btn[aria-pressed="true"]{opacity:1}.scene-btn:focus-visible{outline:2px solid var(--brand-ultramarine);outline-offset:5px}.section-dark .scene-btn:focus-visible{outline-color:var(--brand-frost)}
@@ -123,7 +124,7 @@ button{font:inherit;color:inherit}
 <body>
 <header class="topbar page">
 <a class="wordmark" href="#top">theoryu.</a>
-<div class="top-meta"><span>BRAND SYSTEM / 01.4</span><a href="#tokens">FOUNDATION</a><a href="#components">LIBRARY</a><a href="https://status.theoryu.me/brand/theoryu.tokens.json" target="_blank" rel="noreferrer">SOURCE ↗</a></div>
+<div class="top-meta"><span>BRAND SYSTEM / 01.5</span><a href="#tokens">FOUNDATION</a><a href="#components">LIBRARY</a><a href="https://status.theoryu.me/brand/theoryu.tokens.json" target="_blank" rel="noreferrer">SOURCE ↗</a></div>
 </header>
 <section class="hero" id="top">
 <div class="page hero-inner">
@@ -135,7 +136,7 @@ button{font:inherit;color:inherit}
 </div>
 <div class="hero-stage">
 <canvas id="hero-canvas" width="960" height="720" role="img" aria-label="theoryu 品牌视觉动态构成预览"></canvas>
-<div class="stage-caption"><span id="hero-mode">01 / BLUEPRINT</span><span>960 × 720 / 4:3</span></div>
+<div class="stage-caption"><span id="hero-mode">01 / ASCII DECONSTRUCT</span><span>960 × 720 / 4:3</span></div>
 </div>
 </div>
 <div class="hero-mark">theoryu.</div>
@@ -198,18 +199,16 @@ button{font:inherit;color:inherit}
 </section>
 <section class="section section-light" id="background">
 <div class="page">
-<div class="section-head"><p class="section-no">05 / SCENE FIELDS</p><div><h2 class="section-title">Background Grammar</h2><p class="section-intro">背景不是一个永远旋转的波浪。它是章节的空间表情。选一个状态，看看同一品牌底色如何形成不同构图。</p></div></div>
+<div class="section-head"><p class="section-no">05 / SCENE FIELDS</p><div><h2 class="section-title">Background Grammar</h2><p class="section-intro">背景不是循环装饰，而是章节的空间表情。ASCII 不是稀疏字符噪声：它必须形成高密度、可识别的结构，并通过切片拆解与重组产生连续变化。</p></div></div>
 <div class="scene-layout">
-<div><div class="scene-stage"><canvas id="scene-main" width="960" height="720" role="img" aria-label="可切换的品牌背景场景预览"></canvas></div><div class="scene-info"><span id="scene-name" aria-live="polite">BLUEPRINT / ESTABLISH</span><span>LIVE FIELD</span></div></div>
+<div><div class="scene-stage"><canvas id="scene-main" width="960" height="720" role="img" aria-label="可切换的品牌背景场景预览"></canvas></div><div class="scene-info"><span id="scene-name" aria-live="polite">ASCII / DECONSTRUCT</span><span>LIVE FIELD</span></div><div class="ascii-gate" id="ascii-gate"><div class="ascii-gate-label"><span>ASCII DENSITY GATE</span><strong id="ascii-gate-status">PASS</strong></div><span class="ascii-gate-detail" id="ascii-gate-metrics">31.5% FIELD · 53.8% FOCAL · 12 GLYPHS</span></div></div>
 <div class="scene-select">
-<button class="scene-btn" data-scene="blueprint" aria-pressed="true"><canvas width="960" height="720"></canvas><span>01 / BLUEPRINT</span></button>
-<button class="scene-btn" data-scene="split" aria-pressed="false"><canvas width="960" height="720"></canvas><span>02 / SPLIT</span></button>
-<button class="scene-btn" data-scene="radial" aria-pressed="false"><canvas width="960" height="720"></canvas><span>03 / RADIAL</span></button>
-<button class="scene-btn" data-scene="spectrum" aria-pressed="false"><canvas width="960" height="720"></canvas><span>04 / SPECTRUM</span></button>
-<button class="scene-btn" data-scene="converge" aria-pressed="false"><canvas width="960" height="720"></canvas><span>05 / CONVERGE</span></button>
-<button class="scene-btn" data-scene="rebuild" aria-pressed="false"><canvas width="960" height="720"></canvas><span>06 / REBUILD</span></button>
-<button class="scene-btn" data-scene="ascii" aria-pressed="false"><canvas width="960" height="720"></canvas><span>07 / ASCII FIELD</span></button>
-<button class="scene-btn" data-scene="ocean" aria-pressed="false"><canvas width="960" height="720"></canvas><span>08 / OCEAN</span></button>
+<button class="scene-btn" data-scene="split" aria-pressed="false"><canvas width="960" height="720"></canvas><span>01 / SPLIT</span></button>
+<button class="scene-btn" data-scene="spectrum" aria-pressed="false"><canvas width="960" height="720"></canvas><span>02 / SPECTRUM</span></button>
+<button class="scene-btn" data-scene="converge" aria-pressed="false"><canvas width="960" height="720"></canvas><span>03 / CONVERGE</span></button>
+<button class="scene-btn" data-scene="rebuild" aria-pressed="false"><canvas width="960" height="720"></canvas><span>04 / REBUILD</span></button>
+<button class="scene-btn" data-scene="ascii-deconstruct" aria-pressed="true"><canvas width="960" height="720"></canvas><span>05 / ASCII DECONSTRUCT</span></button>
+<button class="scene-btn" data-scene="ocean" aria-pressed="false"><canvas width="960" height="720"></canvas><span>06 / OCEAN</span></button>
 </div>
 </div>
 </div>
@@ -250,7 +249,7 @@ button{font:inherit;color:inherit}
 <div class="component-list">
 <div class="component-row"><strong>Editorial Plate</strong><code>drawQuadPlate()</code><p>标题背景、重点文字底板、章节卡片的统一几何容器。</p></div>
 <div class="component-row"><strong>Semantic Badge</strong><code>semantic(kind, x, y, size)</code><p>实心语义图标、IQD 底板和轻量微动效。</p></div>
-<div class="component-row"><strong>Background Field</strong><code>brandBackground(t, mode)</code><p>Blueprint、Split、Radial、Spectrum、Converge、Rebuild、ASCII、Ocean。</p></div>
+<div class="component-row"><strong>Background Field</strong><code>brandBackground(t, mode)</code><p>Split、Spectrum、Converge、Rebuild、ASCII Deconstruct、Ocean；场景由概念驱动。</p></div><div class="component-row"><strong>ASCII Deconstruct</strong><code>ASCII_ART.grid() / asciiDeconstructField()</code><p>高密度字符结构、拟态浮雕、切片解构与无缝重组；密度 Gate 不通过即 BLOCK。</p></div>
 <div class="component-row"><strong>Editorial Type</strong><code>text() / en() / small()</code><p>统一字体、字阶、基线、字重和矢量轮廓。</p></div>
 <div class="component-row"><strong>IQD Geometry</strong><code>QUAD_GEOMETRY.layout()</code><p>独立四边形、形态差异、稳定插值与安全文字区域。</p></div>
 <div class="component-row"><strong>Motion Profile</strong><code>settle / exit / water / spring</code><p>从网站同步的节奏、缓动和反馈边界。</p></div>
@@ -258,7 +257,7 @@ button{font:inherit;color:inherit}
 </div>
 </section>
 </main>
-<footer class="footer"><div class="page footer-inner"><div class="footer-mark">theoryu.</div><div class="footer-note">ONE SOURCE OF TRUTH.<br>One visual language across every medium.<br><br>BRAND SYSTEM / MOTIONKIT 1.4.0</div></div></footer>
+<footer class="footer"><div class="page footer-inner"><div class="footer-mark">theoryu.</div><div class="footer-note">ONE SOURCE OF TRUTH.<br>One visual language across every medium.<br><br>BRAND SYSTEM / MOTIONKIT 1.5.0</div></div></footer>
 <script>
 /* TOKENS_AND_RUNTIME */
 </script>
@@ -271,22 +270,24 @@ button{font:inherit;color:inherit}
   c=canvas.getContext("2d");c.setTransform(canvas.width/logicalWidth,0,0,canvas.height/logicalHeight,0,0);c.clearRect(0,0,logicalWidth,logicalHeight);fn();
  }
  const hero=$("#hero-canvas"),main=$("#scene-main"),geo=$("#geometry-canvas");
- let active="blueprint",start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const modeName={blueprint:"BLUEPRINT / ESTABLISH",split:"SPLIT / DECOMPOSE",radial:"RADIAL / FOCUS",spectrum:"SPECTRUM / MEASURE",converge:"CONVERGE / SYNTHESIZE",rebuild:"REBUILD / RECONSTRUCT",ascii:"ASCII FIELD / TEXTURE",ocean:"OCEAN / FLOW"};
+ let active="ascii-deconstruct",start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,lastAsciiMetric=-1;
+ const modeName={split:"SPLIT / DECOMPOSE",spectrum:"SPECTRUM / MEASURE",converge:"CONVERGE / SYNTHESIZE",rebuild:"REBUILD / RECONSTRUCT","ascii-deconstruct":"ASCII / DECONSTRUCT",ocean:"OCEAN / FLOW"};
  function staticScenes(){ $$(".scene-btn").forEach(btn=>drawTo(btn.querySelector("canvas"),()=>brandBackground(2.4,btn.dataset.scene,0))); }
  function icons(){ document.querySelectorAll("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(Number(cv.dataset.icon),8,8,104),120,120)); }
  function geometry(t){drawTo(geo,()=>{rect(0,0,W,H,TOKENS.colors.stage);brandGrid(t,{x:0,y:0,w:W,h:H,cols:16,rows:12,opacity:.12});const phase=.52+.48*Math.sin(t*.7);drawQuadPlate(70,240,800,300,{variant:"editorial",phase,stagger:true,stepped:true});drawQuadPlate(520,90,300,170,{variant:"split",phase:1-phase*.55,stagger:false,stepped:true})})}
+ function updateAsciiGate(t){const gate=$("#ascii-gate");if(active!=="ascii-deconstruct"){gate.hidden=true;return;}gate.hidden=false;if(t-lastAsciiMetric<.45)return;lastAsciiMetric=t;const m=ASCII_ART.measure(ASCII_ART.grid(t));const pass=m.coverage>=.27&&m.focalCoverage>=.44&&m.maxWindowCoverage>=.56&&m.largestCluster>=.035&&m.uniqueGlyphs>=7;$("#ascii-gate-status").textContent=pass?"PASS":"BLOCK";$("#ascii-gate-metrics").textContent=(m.coverage*100).toFixed(1)+"% FIELD · "+(m.focalCoverage*100).toFixed(1)+"% FOCAL · "+m.uniqueGlyphs+" GLYPHS";}
  function render(t){
-  drawTo(hero,()=>brandBackground(t, "blueprint",0));
+  drawTo(hero,()=>brandBackground(t,"ascii-deconstruct",0));
   drawTo(main,()=>brandBackground(t,active,0));
   geometry(t);
+  updateAsciiGate(t);
  }
  document.querySelectorAll(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.scene;document.querySelectorAll(".scene-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));$("#scene-name").textContent=modeName[active];render(reduced?0:(performance.now()-start)/1000);}));
  const rhythm=TOKENS.brand.motion.rhythm;
  $$("[data-rhythm]").forEach(el=>{const k=el.dataset.rhythm;if(rhythm[k]!==undefined)el.textContent=Math.round(rhythm[k]*1000)+"ms"});
  document.fonts&&document.fonts.ready.then(()=>document.documentElement.dataset.fonts="ready");
  staticScenes();icons();render(0);
- if(!reduced){function loop(now){const t=(now-start)/1000;drawTo(hero,()=>brandBackground(t,"blueprint",0));drawTo(main,()=>brandBackground(t,active,0));geometry(t);requestAnimationFrame(loop)}requestAnimationFrame(loop)}
+ if(!reduced){function loop(now){const t=(now-start)/1000;drawTo(hero,()=>brandBackground(t,"ascii-deconstruct",0));drawTo(main,()=>brandBackground(t,active,0));geometry(t);updateAsciiGate(t);requestAnimationFrame(loop)}requestAnimationFrame(loop)}
  window.addEventListener("resize",()=>{staticScenes();icons();render(0)});
 })();
 </script>

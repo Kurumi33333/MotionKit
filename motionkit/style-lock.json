@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "sha256": {
     "runtime/boot.js": "ae6daa26ddcfd23f055839c66ce561e48f1d1b0c277fe2ed8fefcfd527ed8915",
     "runtime/components.js": "9487aaa5a7ed1fbba2490bec3d90b00a345ccdbccb023df049c2d044d8423415",
@@ -14,16 +14,20 @@
     "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
     "scripts/serif_art.py": "aa90e754ed58144063d2288df4a829a8ef7b4c7df9a11735600657ab0549fc42",
     "runtime/governance.js": "2d25be507cde62f1ede16702721ee2e93a85edebe40f34f2225fd603084d3326",
-    "component-registry.json": "01795b71f578ba8a9795a98299bb033d7b9848d206abffb4bec72ecd55b08bde",
-    "scripts/gate.cjs": "fc9a3ac635d25e7c7ccc076b9cb2a2d7622c31e35a2f507ff2179f5546a64a7e",
+    "component-registry.json": "5de6d0ffe97fb4de7446830ced6574aa112ffd548b169c9c6d38d393980b1497",
+    "scripts/gate.cjs": "a9c120b862e07e90cbbddf6cfeae313610e2cef778e33bbea3465831622b0cc0",
     "scripts/render.py": "fefd963caaa2e9f5bcdd18a6ad758d9170e8fb8e4f49211fa310fd0916cce404",
     "brand/theoryu.tokens.json": "cc4d58ec7aaed0e3cca28dd9755557406c1d9bfa2eaecb02b5ad327d1b2cee0b",
     "brand/theoryu.css": "5b2832e5cf509a62e1eb6c8949bab1e57582fe071c2b9106e14b9f70b4d4f988",
     "runtime/tokens.js": "b5e5e2e7bd2c1da5d1038c0537da98ded152aaa9e738b00da179534ba49c7c8e",
-    "runtime/brand-backgrounds.js": "26ff6baa836e1b6047e1481eff2f7d461e4a9cf7f7caad24a2e12d0003abe721",
-    "scripts/build.py": "c1d450c0bb082ef27572f4b5d9cffd4cc04745d66d1cb78bb0e77104163db49c",
+    "runtime/brand-backgrounds.js": "70c9af6a2884f513c46d4592bba96d82eb414b0e2120acd0a382493b90d752ea",
+    "scripts/build.py": "744cd6d506556c76634e38d6d6321bebcd7bbcb4c1fe274539937e8e134832e6",
     "scripts/sync-brand.mjs": "e5f0953e2580aead5483c285167ad2102aac500d36d78ce02f13a6bcf211551a",
     "scripts/fetch_brand_fonts.py": "4a6453e0e72c094c1a5662b693fd9f61b8bd8d78f134341a83b79ab33a4dcdd6",
-    "scripts/test_brand.cjs": "1c1b96b92baa34035965cccf5f12fda38fc08ef4e856fbcdaffe6d39c9fe6750"
+    "scripts/test_brand.cjs": "9d2076a352675da89ff668eca3fceeae635d5d0bbd8cfd5788d1d7232b5d2efe",
+    "runtime/ascii-art.js": "c95768493865f69b361e64626a5358c788827ff35e80e6def7fe4bdbeefc09d6",
+    "scripts/ascii-density-gate.cjs": "54b471ad41cee12c5529204ea5d0b6c719e2dc8ed70f9994d476735b177aee8b",
+    "scripts/test_ascii_density.cjs": "eb0b1b8aa03a87c91d4bf712131dcc81c90073d4ccb97856c40bb10bb3f7f22e",
+    "scripts/build_preview.py": "07bb965e3c259bc07d45df09224d7c10003973e9f17830545c7fe9407fc33e74"
   }
 }
