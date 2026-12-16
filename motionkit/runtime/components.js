@@ -29,7 +29,7 @@ function header(t){const i=chapterAt(t),ch=JOB.chapters[i],age=t-T[i],exit=i===J
  if(JOB.style==='geometry-plates')plateCN(ch.zh,50,159,32,age-.12,exit);else steppedCN(ch.zh,50,159,32,age-.12,exit);
  if(g>=1&&ch.icon!==null&&ch.icon!==undefined){let shift=exit>=0?Math.floor(exit*TOKENS.motion.typeFPS)*13:[0,12,-5,2,0][Math.min(g,4)];let xx=ch.icon===1?46:780;semantic(ch.icon,xx+shift,63,ch.icon===1?54:51)}
 }
-function background(t){rect(0,0,W,H,TOKENS.colors.stage);oceanRibbon(t,T,JOB.chapters.map(ch=>ch.wave));rect(0,677,W,43,TOKENS.colors.stage);line(48,677,912,677,TOKENS.colors.footerLine,1);line(48,677,48+864*clamp(t/D),677,aqua,2);small(JOB.series||'MOTION STUDY',48,705,dim)}
+function background(t){const i=chapterAt(t),ch=JOB.chapters[i],mode=ch.background||BRAND_BACKGROUND_SEQUENCE[i%BRAND_BACKGROUND_SEQUENCE.length];brandBackground(t,mode,i,JOB.chapters.map(ch=>ch.wave));rect(0,677,W,43,TOKENS.colors.stage);line(48,677,912,677,TOKENS.colors.footerLine,1);line(48,677,48+864*clamp(t/D),677,aqua,2);small(JOB.series||'THEORYU / MOTION',48,705,dim)}
 // Continuous object track. A whole track belongs to one persistent visual object, not to pages.
 function track(t,keys){if(t<=keys[0].t)return keys[0].v.slice();for(let i=1;i<keys.length;i++){if(t<=keys[i].t){let a=keys[i-1],b=keys[i],u=ease((t-a.t)/(b.t-a.t));return a.v.map((x,k)=>mix(x,b.v[k],u))}}return keys[keys.length-1].v.slice()}
 // Cubic Bezier path with explicit control points; no added independent sin offset.

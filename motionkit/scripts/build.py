@@ -3,6 +3,9 @@ import argparse,json,html,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('project',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--serif-regular');p.add_argument('--serif-bold');p.add_argument('--serif-regular-index',type=int);p.add_argument('--serif-bold-index',type=int);a=p.parse_args()
+brand_fonts=ROOT/'.brand-fonts'
+if not a.serif_regular and (brand_fonts/'theo-editorial-regular.woff2').is_file(): a.serif_regular=str(brand_fonts/'theo-editorial-regular.woff2')
+if not a.serif_bold and (brand_fonts/'theo-editorial-bold.woff2').is_file(): a.serif_bold=str(brand_fonts/'theo-editorial-bold.woff2')
 import hashlib, subprocess
 subprocess.run(['node',str(ROOT/'scripts/gate.cjs'),'code',str(a.project)],check=True)
 lock=json.loads((ROOT/'style-lock.json').read_text(encoding='utf-8'))
@@ -14,7 +17,8 @@ assert len(ch)>0 and starts[0]==0 and all(math.isfinite(x) for x in starts+[job[
 for x in ch:
  assert len(x['wave'])==7 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in x['wave']) and x['wave'][4]>0, 'Invalid wave pose'
  assert 0<len(x['en'])<=42 and 0<len(x['zh'])<=24, 'Title too long'
- assert x.get('icon') in (None,0,1,2,3,4,5,6,7,8), 'Unknown icon'
+ assert x.get('icon') in (None,*range(15)), 'Unknown icon'
+ assert x.get('background') in (None,'blueprint','split','radial','spectrum','converge','rebuild','ascii','ocean'), 'Unknown theoryu background state'
 import base64,mimetypes
 assets={}
 for name,rel in job.get('assets',{}).items():
@@ -29,7 +33,7 @@ if re.search(r'\b(?:fillText|strokeText|measureText)\s*\(',source):
  raise ValueError('Use text/en/serifDraw/serifMetrics, not native Canvas text methods')
 serif=build_serif_art(job,source,a.serif_regular,a.serif_bold,a.serif_regular_index,a.serif_bold_index)
 parts=['const SERIF_ART='+dump(serif)+';','const TOKENS='+dump(tokens)+';','const JOB='+dump(job)+';','const ASSETS='+dump(assets)+';']
-for name in ['engine','serif','draw','typography','icons','ocean','geometry','components','grammar','governance']:
+for name in ['engine','serif','draw','typography','icons','ocean','geometry','brand-backgrounds','components','grammar','governance']:
  parts.append((ROOT/f'runtime/{name}.js').read_text(encoding='utf-8'))
 parts.append('const COMPONENT_PLAN='+dump(json.loads((a.project/'component-plan.json').read_text(encoding='utf-8')))+';');parts.append('const COMPONENT_REGISTRY='+dump(json.loads((ROOT/'component-registry.json').read_text(encoding='utf-8')))+';');parts.append(source);parts.append((ROOT/'runtime/boot.js').read_text(encoding='utf-8'))
 assert not any('</script' in s.lower() for s in parts), 'Inline script closing tag not allowed'

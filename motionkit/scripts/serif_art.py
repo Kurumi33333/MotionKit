@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
-FAMILY = "Noto Serif CJK SC"
+FAMILY = "Theoryu Editorial"
 
 def resolve_font(weight, explicit=None, index=None):
     if explicit:
@@ -19,12 +19,12 @@ def resolve_font(weight, explicit=None, index=None):
     path,face=subprocess.check_output(["fc-match","-f","%{file}\n%{index}",FAMILY+":style="+style],text=True).splitlines()
     return Path(path), int(face)
 
-def outlined_face(path,index,weight,chars):
+def outlined_face(path,index,weight,chars,strict_family=True)
     font=TTFont(path,fontNumber=index,lazy=True)
     try:
         names={n.toUnicode() for n in font["name"].names if n.nameID in (1,16)}
-        if FAMILY not in names:
-            raise ValueError(f"Expected {FAMILY}; got {sorted(names)}. Select the SC face, not JP/KR/TC or sans-serif.")
+        if strict_family and FAMILY not in names:
+            raise ValueError(f"Expected {FAMILY}; got {sorted(names)}. Use the exact website font files from scripts/fetch_brand_fonts.py.")
         actual=font["OS/2"].usWeightClass
         if actual!=weight: raise ValueError(f"Expected weight {weight}; got {actual}: {path}")
         units=font["head"].unitsPerEm; cmap=font.getBestCmap(); gs=font.getGlyphSet(); glyphs={}
@@ -34,7 +34,7 @@ def outlined_face(path,index,weight,chars):
             glyph=gs[name]; pen=SVGPathPen(gs); glyph.draw(pen)
             bp=BoundsPen(gs); glyph.draw(bp)
             glyphs[ch]=[pen.getCommands(),glyph.width/units,[v/units for v in (bp.bounds or (0,0,0,0))]]
-        return {"units":units,"glyphs":glyphs,"family":FAMILY,"weight":weight,"font_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"face_index":index}
+        return {"units":units,"glyphs":glyphs,"family":FAMILY,"source_family":sorted(names),"weight":weight,"font_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"face_index":index}
     finally: font.close()
 
 def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_index=None):
@@ -51,5 +51,5 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     result={}
     for weight,path,idx in [(400,regular,regular_index),(700,bold,bold_index)]:
         path,idx=resolve_font(weight,path,idx)
-        result[str(weight)]=outlined_face(path,idx,weight,chars)
+        result[str(weight)]=outlined_face(path,idx,weight,chars,strict_family=not bool(path)
     return result

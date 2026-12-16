@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "components": {
     "title_plate": [
       "drawQuadPlate",
@@ -46,12 +46,17 @@
     ],
     "palette": [
       "swatches"
+    ],
+    "brand_background": [
+      "brandBackground",
+      "brandGrid",
+      "brandAsciiField"
     ]
   },
   "automatic": [
     "text",
     "title_plate",
-    "wave_background",
+    "brand_background",
     "semantic_icon"
   ],
   "aliases": {
@@ -59,7 +64,10 @@
     "typography_plate": "title_plate",
     "normal_text": "text",
     "wave": "wave_background",
-    "icon": "semantic_icon"
+    "icon": "semantic_icon",
+    "background": "brand_background",
+    "scene_background": "brand_background",
+    "solid_glyph": "semantic_icon"
   },
   "primitive": [
     "rect",

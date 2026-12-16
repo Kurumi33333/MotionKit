@@ -6,3 +6,5 @@ node_modules/
 *.gate.json
 motionkit/examples/**/demo.html
 .env
+
+.brand-fonts/
