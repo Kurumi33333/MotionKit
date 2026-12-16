@@ -1,21 +1,29 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "sha256": {
-    "runtime/boot.js": "d7e9474ac862a2674103538531f178c068124267d5ed54a94aed0a31b297c7b2",
-    "runtime/components.js": "f60b6555dc909eb474a93d22aa2ab3cd7ec8375017b8210dc5441d795174eda6",
+    "runtime/boot.js": "ae6daa26ddcfd23f055839c66ce561e48f1d1b0c277fe2ed8fefcfd527ed8915",
+    "runtime/components.js": "9487aaa5a7ed1fbba2490bec3d90b00a345ccdbccb023df049c2d044d8423415",
     "runtime/draw.js": "4081f2c405907327515dcd50ef0ccb802d233ba35f04b5d1a2b59834338fc1c7",
     "runtime/engine.js": "e34a9262a4672e77d626ab65ded82f4f0fa6c6ed4142dd50215d318ed660dd2e",
     "runtime/grammar.js": "0e9880a4ba62ff7752953584dabb8c18828135a71877fb95cc8bd33e249d6e85",
-    "runtime/icons.js": "978e9212a76babc00b048c25faf5373a86e2e319894bbf9f041c2a1278a59779",
+    "runtime/icons.js": "d97967041e5ea720b00eb8bdd343f6014a537cab99adf8e767d3ef3062e6bcfc",
     "runtime/ocean.js": "14c9bfe5abd06ac58256641046634f97f839b9ffdcf730fa24629e4a5b2318f4",
-    "runtime/tokens.json": "a81eff8a7a09c68cd3852baba294305a02274c3e85e5f70e5e520fbaeb80b263",
+    "runtime/tokens.json": "c5f9533abc0250ae59d5ef272ef6ba4d2b4caa44c1fda417322d454957033427",
     "runtime/typography.js": "e5debe4b4d2477d370775cbafb4dae3e084770c5abb7b164a81ca36cdfc8d59c",
     "runtime/geometry.js": "ac844639e83031ceddebd2527af28b298a268224667f0a8608d361f83be49c77",
     "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
-    "scripts/serif_art.py": "18cd4fb6d7cd839f0838c61a6a8ca36e0837b828413b4402375cf414db6bfcd9",
+    "scripts/serif_art.py": "a342d17446d86f60d39029607458884e878023cae7a11011c9255ae70195236a",
     "runtime/governance.js": "2d25be507cde62f1ede16702721ee2e93a85edebe40f34f2225fd603084d3326",
     "component-registry.json": "e8d8c3590fc835e080292d793a2d554a01811a17bab600fc437ca43f9959591c",
     "scripts/gate.cjs": "fc9a3ac635d25e7c7ccc076b9cb2a2d7622c31e35a2f507ff2179f5546a64a7e",
-    "scripts/render.py": "fefd963caaa2e9f5bcdd18a6ad758d9170e8fb8e4f49211fa310fd0916cce404"
+    "scripts/render.py": "fefd963caaa2e9f5bcdd18a6ad758d9170e8fb8e4f49211fa310fd0916cce404",
+    "brand/theoryu.tokens.json": "cc4d58ec7aaed0e3cca28dd9755557406c1d9bfa2eaecb02b5ad327d1b2cee0b",
+    "brand/theoryu.css": "5b2832e5cf509a62e1eb6c8949bab1e57582fe071c2b9106e14b9f70b4d4f988",
+    "runtime/tokens.js": "b5e5e2e7bd2c1da5d1038c0537da98ded152aaa9e738b00da179534ba49c7c8e",
+    "runtime/brand-backgrounds.js": "26ff6baa836e1b6047e1481eff2f7d461e4a9cf7f7caad24a2e12d0003abe721",
+    "scripts/build.py": "c1d450c0bb082ef27572f4b5d9cffd4cc04745d66d1cb78bb0e77104163db49c",
+    "scripts/sync-brand.mjs": "e5f0953e2580aead5483c285167ad2102aac500d36d78ce02f13a6bcf211551a",
+    "scripts/fetch_brand_fonts.py": "4a6453e0e72c094c1a5662b693fd9f61b8bd8d78f134341a83b79ab33a4dcdd6",
+    "scripts/test_brand.cjs": "86c21e36df74002816db3c7a4997805988a7e4211230fac48667ee8c594edc51"
   }
 }

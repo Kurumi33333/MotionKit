@@ -8,7 +8,7 @@
 
 `Design System` · `Motion Engine` · `Agent Skill` · `HTML → MP4`
 
-[快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
+[品牌预览站](motionkit/preview/index.html) · [快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
 
 </div>
 
@@ -26,14 +26,14 @@
 | :--- | :--- |
 | **Design System** | 统一配色、字体、非对称几何与层级 |
 | **Motion System** | 精准缓动、有限 Spring、连续主体运动 |
-| **Composition** | 大幅波浪形变，随章节改变画面重心 |
+| **Composition** | 多种语义背景状态，随章节改变画面重心 |
 | **Typography** | 全衬线矢量字形、12 FPS 离散文字姿态与切角底板 |
 | **Scene Grammar** | 对比、流程、因果、序列与解构 |
 | **Render Engine** | 确定性时间轴、HTML 预览及 MP4 导出 |
 
 ## 快速开始
 
-安装 Python 3.10+、FFmpeg / ffprobe，以及 Noto Serif CJK SC Regular/Bold、Noto Color Emoji 字体（不随仓库分发）。
+安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。先运行 node scripts/sync-brand.mjs 同步网站 Token，再运行 python scripts/fetch_brand_fonts.py 获取 Theoryu Editorial 字体。
 
 **01 / 构建与预览**
 
@@ -87,17 +87,13 @@ MotionKit/
     └── docs/           # 规范及验收
 ```
 
-## Visual system / 视觉资产
+## theoryu. Brand System / 品牌视觉系统
 
-| Token | 色值 | 用途 |
-| :--- | :--- | :--- |
-| Ink | `#071326` | 深色基底 |
-| Paper | `#F3F7F5` | 标题与主体 |
-| Electric Blue | `#0753EC` | 主几何色块 |
-| Aqua | `#55E5FF` | 重点、底板错层 |
-| Dim | `#91B1D2` | 辅助标注 |
+MotionKit 直接消费个人网站 `https://status.theoryu.me` 的唯一品牌规范。四种基础颜料、衍生语义 Token、Theoryu Editorial 字体、排版比例、几何规则和动效节奏均从网站导出，不再维护视频专属主题。
 
-**风格配置：** `v12` 是已认可的基础视觉风格；`geometry-plates` 采用独立四边形解构算法（IQD）生成非对称文字底板，是新项目模板默认配置。详细接口见 [Library](motionkit/docs/library.md)。
+[品牌规范](motionkit/docs/brand-system.md) · [可交互预览站](motionkit/preview/index.html) · [Token 快照](motionkit/brand/theoryu.tokens.json) · [组件手册](motionkit/docs/library.md)
+
+背景按内容选择 blueprint / split / radial / spectrum / converge / rebuild / ascii / ocean；图标统一为 IQD 底板中的实心语义字形。
 
 ## IQD / 独立四边形解构
 

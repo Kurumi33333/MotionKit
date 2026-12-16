@@ -18,16 +18,16 @@ function plateCN(s,x,baseline,size,age,exit=-1){
  text(s.slice(0,count),(l+r)/2,(top+bottom)/2+fontSize*.32,fontSize,ink,700,'center',true);c.restore();
 }
 function arrow(x,y,X,Y,col=aqua,width=3){line(x,y,X,Y,col,width);const a=Math.atan2(Y-y,X-x);poly([[X,Y],[X-13*Math.cos(a-.52),Y-13*Math.sin(a-.52)],[X-13*Math.cos(a+.52),Y-13*Math.sin(a+.52)]],col)}
-function grid(x,y,w,h,nx,ny,col='#CEEFFF40'){for(let i=0;i<=nx;i++)line(x+i*w/nx,y,x+i*w/nx,y+h,col,.7);for(let j=0;j<=ny;j++)line(x,y+j*h/ny,x+w,y+j*h/ny,col,.7)}
+function grid(x,y,w,h,nx,ny,col=TOKENS.colors.lineDepth){for(let i=0;i<=nx;i++)line(x+i*w/nx,y,x+i*w/nx,y+h,col,.7);for(let j=0;j<=ny;j++)line(x,y+j*h/ny,x+w,y+j*h/ny,col,.7)}
 function pillessTag(s,x,y,{size=19,fill=blue,fg=paper}={}){c.save();const w=serifMetrics(s,size,700).width+34;angularPlate(x,y,w,size+15,{fill,accent:fill,cut:12,offset:0});text(s,x+9,y+size+4,size,fg,700);c.restore()}
 function swatches(colors,x,y,w,h,gap=8){colors.forEach((col,i)=>rect(x+i*(w+gap),y,w,h,col))}
 function chapterAt(t){return Math.max(0,Math.min(JOB.chapters.length-1,T.findIndex((v,i)=>i<T.length-1&&t>=v&&t<T[i+1])))}
 function header(t){const i=chapterAt(t),ch=JOB.chapters[i],age=t-T[i],exit=i===JOB.chapters.length-1?-1:t-(T[i+1]-4/TOKENS.motion.typeFPS);if(exit>=4/TOKENS.motion.typeFPS)return;let g=Math.floor(age*TOKENS.motion.typeFPS);if(g<0)return;
  text(String(i+1).padStart(2,'0'),47,46,18,aqua,800);
- const left=ch.icon===1?112:44;const available=ch.icon===1?810:710;let size=Math.min(ch.titleSize||65,65*available/Math.max(1,serifMetrics(ch.en,65,700).width));
+ const left=44;const available=710;let size=Math.min(ch.titleSize||65,65*available/Math.max(1,serifMetrics(ch.en,65,700).width));
  steppedEn(ch.en,left,113,size,paper,age,exit);
  if(JOB.style==='geometry-plates')plateCN(ch.zh,50,159,32,age-.12,exit);else steppedCN(ch.zh,50,159,32,age-.12,exit);
- if(g>=1&&ch.icon!==null&&ch.icon!==undefined){let shift=exit>=0?Math.floor(exit*TOKENS.motion.typeFPS)*13:[0,12,-5,2,0][Math.min(g,4)];let xx=ch.icon===1?46:780;semantic(ch.icon,xx+shift,63,ch.icon===1?54:51)}
+ if(g>=1&&ch.icon!==null&&ch.icon!==undefined){let shift=exit>=0?Math.floor(exit*TOKENS.motion.typeFPS)*13:[0,12,-5,2,0][Math.min(g,4)];let xx=780;semantic(ch.icon,xx+shift,63,51)}
 }
 function background(t){const i=chapterAt(t),ch=JOB.chapters[i],mode=ch.background||BRAND_BACKGROUND_SEQUENCE[i%BRAND_BACKGROUND_SEQUENCE.length];brandBackground(t,mode,i,JOB.chapters.map(ch=>ch.wave));rect(0,677,W,43,TOKENS.colors.stage);line(48,677,912,677,TOKENS.colors.footerLine,1);line(48,677,48+864*clamp(t/D),677,aqua,2);small(JOB.series||'THEORYU / MOTION',48,705,dim)}
 // Continuous object track. A whole track belongs to one persistent visual object, not to pages.

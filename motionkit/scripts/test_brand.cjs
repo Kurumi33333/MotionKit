@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json');
+assert.deepEqual(Object.keys(manifest.pigments),['cyan','cobalt','ultramarine','frost']);
+assert.deepEqual(manifest.pigments,{cyan:'#42E8FF',cobalt:'#245BCF',ultramarine:'#2409A8',frost:'#EAF7FF'});
+assert.equal(tokens.brand.source.revision,manifest.source.revision);
+assert.equal(tokens.colors.ink,manifest.pigments.ultramarine);assert.equal(tokens.colors.paper,manifest.pigments.frost);
+assert.equal(tokens.colors.blue,manifest.pigments.cobalt);assert.equal(tokens.colors.aqua,manifest.pigments.cyan);
+assert.equal(tokens.fonts.display,'Theoryu Editorial');assert.equal(manifest.geometry.topology,'independent-quadrilateral');
+for(const state of manifest.background.states)assert(read('runtime/brand-backgrounds.js').includes('"'+state+'"'));
+assert(registry.components.brand_background.includes('brandBackground'));assert(registry.components.semantic_icon.includes('semantic'));
+assert(read('runtime/icons.js').includes('drawQuadPlate'));
+assert(!/#[0-9a-f]{3,8}\b/i.test(read('runtime/components.js')));
+assert(!/#[0-9a-f]{3,8}\b/i.test(read('scripts/build.py')));
+for(const [file,hash] of Object.entries(lock.sha256))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),hash,'style lock mismatch: '+file);
+const preview=read('preview/index.html');for(const marker of ['Design Token','Typography','Geometry','Background','Semantic Glyphs','Reusable Components'])assert(preview.includes(marker),'preview missing '+marker);
+console.log('theoryu brand, runtime, component registry, preview and style lock verified');
