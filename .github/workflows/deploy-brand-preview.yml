@@ -1,0 +1,77 @@
+name: Deploy theoryu Brand Preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "motionkit/preview/**"
+      - "motionkit/runtime/**"
+      - "motionkit/brand/**"
+      - "motionkit/scripts/build_preview.py"
+      - "motionkit/scripts/fetch_brand_fonts.py"
+      - ".github/workflows/deploy-brand-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build standalone preview
+        run: |
+          python motionkit/scripts/build_preview.py
+          python motionkit/scripts/fetch_brand_fonts.py
+
+      - name: Assemble Pages site
+        run: |
+          mkdir -p site/preview site/.brand-fonts
+          cp motionkit/preview/index.html site/preview/index.html
+          cp motionkit/.brand-fonts/theo-editorial-regular.woff2 site/.brand-fonts/
+          cp motionkit/.brand-fonts/theo-editorial-bold.woff2 site/.brand-fonts/
+          touch site/.nojekyll
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=./preview/">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>theoryu. / Brand System</title>
+          </head>
+          <body><a href="./preview/">Open theoryu. Brand System Preview</a></body>
+          </html>
+          HTML
+          test -s site/preview/index.html
+          test -s site/.brand-fonts/theo-editorial-regular.woff2
+          test -s site/.brand-fonts/theo-editorial-bold.woff2
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
