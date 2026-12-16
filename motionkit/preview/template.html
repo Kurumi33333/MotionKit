@@ -281,7 +281,7 @@ button{font:inherit;color:inherit}
   drawTo(main,()=>brandBackground(t,active,0));
   geometry(t);
  }
- $(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.scene;$(".scene-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));$("#scene-name").textContent=modeName[active];render(reduced?0:(performance.now()-start)/1000);}));
+ document.querySelectorAll(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.scene;document.querySelectorAll(".scene-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));$("#scene-name").textContent=modeName[active];render(reduced?0:(performance.now()-start)/1000);}));
  const rhythm=TOKENS.brand.motion.rhythm;
  $$("[data-rhythm]").forEach(el=>{const k=el.dataset.rhythm;if(rhythm[k]!==undefined)el.textContent=Math.round(rhythm[k]*1000)+"ms"});
  document.fonts&&document.fonts.ready.then(()=>document.documentElement.dataset.fonts="ready");
