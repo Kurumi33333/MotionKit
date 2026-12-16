@@ -274,7 +274,7 @@ button{font:inherit;color:inherit}
  let active="blueprint",start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const modeName={blueprint:"BLUEPRINT / ESTABLISH",split:"SPLIT / DECOMPOSE",radial:"RADIAL / FOCUS",spectrum:"SPECTRUM / MEASURE",converge:"CONVERGE / SYNTHESIZE",rebuild:"REBUILD / RECONSTRUCT",ascii:"ASCII FIELD / TEXTURE",ocean:"OCEAN / FLOW"};
  function staticScenes(){ $$(".scene-btn").forEach(btn=>drawTo(btn.querySelector("canvas"),()=>brandBackground(2.4,btn.dataset.scene,0))); }
- function icons(){ $("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(Number(cv.dataset.icon),8,8,104,120,120),120,120)); }
+ function icons(){ $("[data-icon]").forEach(cv=>drawTo(cv,()=>semantic(Number(cv.dataset.icon),8,8,104),120,120)); }
  function geometry(t){drawTo(geo,()=>{rect(0,0,W,H,TOKENS.colors.stage);brandGrid(t,{x:0,y:0,w:W,h:H,cols:16,rows:12,opacity:.12});const phase=.52+.48*Math.sin(t*.7);drawQuadPlate(70,240,800,300,{variant:"editorial",phase,stagger:true,stepped:true});drawQuadPlate(520,90,300,170,{variant:"split",phase:1-phase*.55,stagger:false,stepped:true})})}
  function render(t){
   drawTo(hero,()=>brandBackground(t, "blueprint",0));
