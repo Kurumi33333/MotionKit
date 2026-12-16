@@ -27,6 +27,13 @@ def outlined_face(path,index,weight,chars,strict_family=True,allowed_families=No
         units=font["head"].unitsPerEm;cmap=font.getBestCmap();gs=font.getGlyphSet();glyphs={}
         for ch in sorted(chars):
             name=cmap.get(ord(ch))
+            if not name and ch.isspace():
+                candidates=("space","uni0020") if ord(ch)==0x20 else ("ideographicspace","uni3000")
+                name=next((candidate for candidate in candidates if candidate in gs),None)
+                if not name:
+                    advance=1.0 if ord(ch)==0x3000 else 0.256
+                    glyphs[ch]=["",advance,[0,0,0,0]]
+                    continue
             if not name: raise ValueError(f"Missing glyph U+{ord(ch):04X} {ch!r} in {FAMILY}")
             glyph=gs[name];pen=SVGPathPen(gs);glyph.draw(pen);bp=BoundsPen(gs);glyph.draw(bp)
             glyphs[ch]=[pen.getCommands(),glyph.width/units,[v/units for v in (bp.bounds or (0,0,0,0))]]
