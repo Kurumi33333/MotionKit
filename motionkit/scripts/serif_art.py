@@ -44,7 +44,8 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     for weight,path,idx in [(400,regular,regular_index),(700,bold,bold_index)]:
         path,idx=resolve_font(weight,path,idx)
-        allowed_names={manifest["typography"]["family"], *manifest["typography"].get("fallback", [])}\n        face=outlined_face(path,idx,weight,chars,strict_family=True,allowed_families=allowed_names)
+        allowed_names={manifest["typography"]["family"], *manifest["typography"].get("fallback", [])}
+        face=outlined_face(path,idx,weight,chars,strict_family=True,allowed_families=allowed_names)
         expected=manifest["typography"]["fontAssets"]["regular" if weight==400 else "bold"]["sha256"]
         if face["font_sha256"]!=expected:
             raise ValueError(f"Font asset hash does not match the canonical theoryu. font for weight {weight}")
