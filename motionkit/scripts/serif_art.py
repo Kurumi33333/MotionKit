@@ -19,7 +19,9 @@ def outlined_face(path,index,weight,chars,strict_family=True,allowed_families=No
     font=TTFont(path,fontNumber=index,lazy=True)
     try:
         names={n.toUnicode() for n in font["name"].names if n.nameID in (1,16)}
-        expected_names={FAMILY}\n        expected_names.update(allowed_families or [])\n        if strict_family and not names.intersection(expected_names): raise ValueError(f"Expected one of {sorted(expected_names)}; got {sorted(names)}")
+        expected_names={FAMILY}
+        expected_names.update(allowed_families or [])
+        if strict_family and not names.intersection(expected_names): raise ValueError(f"Expected one of {sorted(expected_names)}; got {sorted(names)}")
         actual=font["OS/2"].usWeightClass
         if actual!=weight: raise ValueError(f"Expected weight {weight}; got {actual}: {path}")
         units=font["head"].unitsPerEm;cmap=font.getBestCmap();gs=font.getGlyphSet();glyphs={}
