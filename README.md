@@ -8,7 +8,7 @@
 
 `Design System` · `Motion Engine` · `Agent Skill` · `HTML → MP4`
 
-[品牌预览站（在线预览）](https://motionkit-brand-preview.pages.dev/preview/) · [HTML 源文件](motionkit/preview/index.html) · [快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
+[品牌预览站（在线预览）](https://preview.theoryu.me/preview/) · [HTML 源文件](motionkit/preview/index.html) · [快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
 
 </div>
 
@@ -91,7 +91,7 @@ MotionKit/
 
 MotionKit 直接消费个人网站 `https://status.theoryu.me` 的唯一品牌规范。四种基础颜料、衍生语义 Token、Theoryu Editorial 字体、排版比例、几何规则和动效节奏均从网站导出，不再维护视频专属主题。
 
-[品牌规范](motionkit/docs/brand-system.md) · [可交互预览站](https://motionkit-brand-preview.pages.dev/preview/) · [Token 快照](motionkit/brand/theoryu.tokens.json) · [组件手册](motionkit/docs/library.md)
+[品牌规范](motionkit/docs/brand-system.md) · [可交互预览站](https://preview.theoryu.me/preview/) · [Token 快照](motionkit/brand/theoryu.tokens.json) · [组件手册](motionkit/docs/library.md)
 
 背景按内容选择 split / spectrum / converge / rebuild / ascii-deconstruct / ocean；旧 blueprint 与 radial 已退役。ASCII 解构背景必须通过密度 Gate，详见 [ASCII Deconstruct 规范](motionkit/docs/ascii-art.md)。
 
