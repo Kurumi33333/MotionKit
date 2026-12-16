@@ -8,7 +8,7 @@
 
 `Design System` · `Motion Engine` · `Agent Skill` · `HTML → MP4`
 
-[品牌预览站](motionkit/preview/index.html) · [快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
+[品牌预览站（在线查看）](https://htmlpreview.github.io/?https://github.com/Kurumi33333/MotionKit/blob/main/motionkit/preview/index.html) · [HTML 源文件](motionkit/preview/index.html) · [快速开始](#快速开始) · [技能规范](motionkit/SKILL.md) · [组件手册](motionkit/docs/library.md) · [质量验收](motionkit/docs/qa.md)
 
 </div>
 

@@ -139,7 +139,7 @@ button{font:inherit;color:inherit}
 .layout-notes strong{font-size:var(--text-title);display:block;line-height:1.1}
 .layout-notes span{font-size:var(--text-meta);color:var(--quiet)}
 .geometry-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:7%;align-items:center}
-.geometry-canvas-wrap{position:relative;background:var(--brand-ultramarine);clip-path:var(--shape-cut)}
+.geometry-canvas-wrap{position:relative;background:var(--brand-ultramarine);overflow:visible}
 .geometry-canvas-wrap canvas{width:100%;display:block;aspect-ratio:4/3}
 .geometry-overlay{position:absolute;left:7%;bottom:9%;color:var(--brand-frost);pointer-events:none}
 .geometry-overlay strong{font-size:var(--text-card);display:block;line-height:1.02}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit}
 .scene-info{display:flex;justify-content:space-between;padding:13px 16px;color:var(--on-depth-quiet);font-size:var(--text-meta);letter-spacing:.12em}
 .scene-select{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .scene-btn{border:0;background:transparent;text-align:left;padding:0;cursor:pointer;opacity:.66;transition:opacity var(--motion-feedback) var(--ease-feedback),transform var(--motion-feedback) var(--ease-feedback)}
-.scene-btn:hover,.scene-btn[aria-pressed="true"]{opacity:1}
+.scene-btn:hover,.scene-btn[aria-pressed="true"]{opacity:1}.scene-btn:focus-visible{outline:2px solid var(--brand-ultramarine);outline-offset:5px}.section-dark .scene-btn:focus-visible{outline-color:var(--brand-frost)}
 .scene-btn[aria-pressed="true"]{transform:translateY(-3px)}
 .scene-btn canvas{width:100%;display:block;aspect-ratio:4/3;background:var(--depth);clip-path:var(--shape-tab)}
 .scene-btn span{display:block;padding:8px 0;font-size:var(--text-meta);letter-spacing:.09em}
@@ -202,7 +202,7 @@ button{font:inherit;color:inherit}
 <div class="hero-keys"><span>01 / FOUNDATION</span><span>02 / EXPRESSION</span><span>03 / MOTION</span></div>
 </div>
 <div class="hero-stage">
-<canvas id="hero-canvas" width="960" height="720"></canvas>
+<canvas id="hero-canvas" width="960" height="720" role="img" aria-label="theoryu 品牌视觉动态构成预览"></canvas>
 <div class="stage-caption"><span id="hero-mode">01 / BLUEPRINT</span><span>960 × 720 / 4:3</span></div>
 </div>
 </div>
@@ -259,7 +259,7 @@ button{font:inherit;color:inherit}
 <div class="page">
 <div class="section-head"><p class="section-no">04 / GEOMETRY</p><div><h2 class="section-title">Independent Geometry</h2><p class="section-intro">几何不是随手贴上去的色块。每个独立运动层都是自己的四边形，有独立的形态和运动姿态。</p></div></div>
 <div class="geometry-layout">
-<div class="geometry-canvas-wrap"><canvas id="geometry-canvas" width="960" height="720"></canvas><div class="geometry-overlay"><strong>不是复制。<br>是重新构成。</strong><span>IQD / FOUR VERTICES PER LAYER</span></div></div>
+<div class="geometry-canvas-wrap"><canvas id="geometry-canvas" width="960" height="720" role="img" aria-label="独立四边形几何构成演示"></canvas><div class="geometry-overlay"><strong>不是复制。<br>是重新构成。</strong><span>IQD / FOUR VERTICES PER LAYER</span></div></div>
 <div class="geometry-copy"><p>标题底板、文字背景、图标徽章和章节几何都消费同一套 IQD 组件。允许变体，但不允许同形堆叠，也不允许被外层容器裁剪。</p><div class="geometry-rule"><strong>drawQuadPlate</strong><span>REUSABLE</span></div><div class="geometry-rule"><strong>Independent Quad</strong><span>4 VERTICES</span></div><div class="geometry-rule"><strong>Shape Diversity</strong><span>NO CLONES</span></div></div>
 </div>
 </div>
@@ -268,7 +268,7 @@ button{font:inherit;color:inherit}
 <div class="page">
 <div class="section-head"><p class="section-no">05 / SCENE FIELDS</p><div><h2 class="section-title">Background Grammar</h2><p class="section-intro">背景不是一个永远旋转的波浪。它是章节的空间表情。选一个状态，看看同一品牌底色如何形成不同构图。</p></div></div>
 <div class="scene-layout">
-<div><div class="scene-stage"><canvas id="scene-main" width="960" height="720"></canvas></div><div class="scene-info"><span id="scene-name">BLUEPRINT / ESTABLISH</span><span>LIVE FIELD</span></div></div>
+<div><div class="scene-stage"><canvas id="scene-main" width="960" height="720" role="img" aria-label="可切换的品牌背景场景预览"></canvas></div><div class="scene-info"><span id="scene-name" aria-live="polite">BLUEPRINT / ESTABLISH</span><span>LIVE FIELD</span></div></div>
 <div class="scene-select">
 <button class="scene-btn" data-scene="blueprint" aria-pressed="true"><canvas width="960" height="720"></canvas><span>01 / BLUEPRINT</span></button>
 <button class="scene-btn" data-scene="split" aria-pressed="false"><canvas width="960" height="720"></canvas><span>02 / SPLIT</span></button>
@@ -487,7 +487,7 @@ else if(mode==="ocean"){rect(0,0,W,H,C.depth);oceanRibbon(t,T,wavePoses||undefin
   drawTo(main,()=>brandBackground(t,active,0));
   geometry(t);
  }
- $$(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.scene;$$(".scene-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));$("#scene-name").textContent=modeName[active];}));
+ $(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>{active=btn.dataset.scene;$(".scene-btn").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));$("#scene-name").textContent=modeName[active];render(reduced?0:(performance.now()-start)/1000);}));
  const rhythm=TOKENS.brand.motion.rhythm;
  $$("[data-rhythm]").forEach(el=>{const k=el.dataset.rhythm;if(rhythm[k]!==undefined)el.textContent=Math.round(rhythm[k]*1000)+"ms"});
  document.fonts&&document.fonts.ready.then(()=>document.documentElement.dataset.fonts="ready");
