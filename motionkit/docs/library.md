@@ -6,7 +6,7 @@ All components consume theoryu brand tokens. Import them from runtime; do not re
 |---|---|---|
 | geometry.js | drawQuadPlate, QUAD_GEOMETRY | IQD independent four-sided plates |
 | typography.js | text, en, small, serifDraw, serifMetrics, steppedCN, steppedEn | Theoryu Editorial vector text |
-| icons.js | semantic(kind,x,y,size) | Solid semantic badges, IDs 0–14 |
+| icons.js | semantic(name,x,y,size) | Solid semantic badges, named keys and legacy IDs |
 | brand-backgrounds.js | brandBackground(t,mode,index,waves), brandGrid(), asciiDeconstructField() | Semantic scene background fields |
 | ascii-art.js | ASCII_ART.grid(), measure(), audit(), draw() | Dense ASCII composition, animation and density analysis |
 | ocean.js | oceanRibbon(t,times,poses) | Optional flowing field; never default |
@@ -18,6 +18,28 @@ Background states: split, spectrum, converge, rebuild, ascii-deconstruct, ocean.
 
 ASCII Deconstruct is a high-density structural field, not an ambient character sprinkle. The runtime draws a recognizable glyph silhouette, adds tactile depth and separates/reassembles its slices. The shared density gate checks coverage, focal density, connected structure, glyph variety and sampled motion.
 
-Semantic glyph IDs: 0 image, 1 banana/generative asset, 2 grid, 3 palette, 4 sequence, 5 focus, 6 search, 7 split, 8 result, 9 merge, 10 transform, 11 spectrum, 12 layers, 13 spatial, 14 output.
+Semantic icons are registered in [component-registry.json](../component-registry.json). Prefer named keys in chapter `icon` and `semantic(name,x,y,size)`. Numeric IDs 0–14 retain their historical pictograms; 1 specifically means Nano Banana. New IDs are appended, never reassigned. Unknown values throw rather than draw an unrelated fallback.
+
+| ID | Key | Meaning |
+|---|---|---|
+| 0 | image | Image / photograph |
+| 1 | nano-banana | Nano Banana tool only |
+| 2 | grid | Grid / tiles |
+| 3 | palette | Color palette |
+| 4 | sequence | Ordered frames / filmstrip |
+| 5 | focus | Focus / target |
+| 6 | search | Search |
+| 7 | split | One input branches into multiple outputs |
+| 8 | result | Confirmed result / completion |
+| 9 | merge | Multiple inputs converge into one |
+| 10 | transform | Change of shape / representation |
+| 11 | spectrum | Frequency-bin amplitudes |
+| 12 | layers | Stacked visual layers |
+| 13 | spatial | Three-dimensional space |
+| 14 | output | File export / download |
+| 15 | generate | Generic creative generation |
+| 16 | decompose | Signal decomposition into component waves |
+
+Select by meaning, not by ornament. If no registered symbol fits, omit it or propose a new semantic key for review. The preview must expose every registered icon; tests verify registry coverage, unique names, legacy aliases, dispatch, and invalid-input rejection.
 
 Lucide may be used as a semantic search aid only. Final icons are filled glyphs inside IQD plates. New scene components should compose registered geometry, text, background and glyph APIs. A genuinely new capability may be REVIEW; it must not duplicate an existing role.
