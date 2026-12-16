@@ -26,6 +26,8 @@ jobs:
         run: |
           npm install
           python -m pip install -r requirements.txt
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
       - name: Syntax checks
         working-directory: motionkit
         run: |
@@ -43,3 +45,27 @@ jobs:
         run: |
           python scripts/build_preview.py
           git diff --exit-code -- preview/index.html
+      - name: Fetch brand fonts
+        working-directory: motionkit
+        run: python scripts/fetch_brand_fonts.py
+      - name: Build and render-check all example projects
+        working-directory: motionkit
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/motionkit-example-artifacts
+          for project in examples/*; do
+            [ -d "$project" ] || continue
+            name="$(basename "$project")"
+            out="/tmp/motionkit-example-artifacts/$name"
+            mkdir -p "$out"
+            node scripts/gate.cjs plan "$project"
+            python scripts/build.py "$project" --out "$out/video.html"
+            python scripts/render.py "$out/video.html" --out "$out/video.mp4" --check-only --width 960
+          done
+      - name: Upload validated HTML previews and storyboards
+        uses: actions/upload-artifact@v4
+        with:
+          name: motionkit-example-previews
+          path: /tmp/motionkit-example-artifacts/
+          if-no-files-found: error
+          retention-days: 7
