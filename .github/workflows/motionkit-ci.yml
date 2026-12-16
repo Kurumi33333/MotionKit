@@ -26,8 +26,13 @@ jobs:
         run: |
           npm install
           python -m pip install -r requirements.txt
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('motionkit/requirements.txt') }}
       - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
+        run: python -m playwright install chromium
       - name: Syntax checks
         working-directory: motionkit
         run: |
