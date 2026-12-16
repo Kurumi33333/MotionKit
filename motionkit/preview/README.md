@@ -12,7 +12,7 @@ The page is a single self-contained HTML file. It embeds the real runtime geomet
 
 ## Online preview
 
-Open the deployed preview: https://kurumi33333.github.io/MotionKit/preview/ (GitHub Pages; deployment runs automatically after changes to the preview, runtime, brand tokens, or font build scripts).
+Open the deployed preview: https://motionkit-brand-preview.pages.dev/preview/ (Cloudflare Pages; deployment runs automatically from the MotionKit main branch after changes to the preview, runtime, brand tokens, or font build scripts).
 
 The source of truth is `template.html` + the canonical brand token manifest + MotionKit runtime. `index.html` is the generated, reviewable deliverable.
 
