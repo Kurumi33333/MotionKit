@@ -17,4 +17,4 @@ Open the deployed preview: https://motionkit-brand-preview.pages.dev/preview/ (C
 The source of truth is `template.html` + the canonical brand token manifest + MotionKit runtime. `index.html` is the generated, reviewable deliverable.
 
 
-The Pages build fetches the exact Theoryu Editorial WOFF2 files, verifies their SHA-256 hashes, and publishes them beside the preview so the deployed page does not depend on cross-origin font loading.
+The Cloudflare Pages build fetches the exact Theoryu Editorial WOFF2 files, verifies their SHA-256 hashes, and publishes them beside the preview so the deployed page does not depend on cross-origin font loading.
