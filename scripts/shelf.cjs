@@ -19,6 +19,9 @@ const RUNTIME_FILES = [
   "runtime/geometry.js",
   "runtime/icons.js",
   "runtime/ocean.js",
+  "runtime/armillary.js",
+  "runtime/reel.js",
+  "runtime/headphone.js",
   "runtime/ascii-art.js",
   "runtime/brand-backgrounds.js",
   "runtime/components.js",
@@ -398,7 +401,7 @@ function buildShelfHtml({ serve = false } = {}) {
   const tokens = json("runtime/tokens.json");
   const model = buildModel();
   const prelude = "const TOKENS=" + JSON.stringify(tokens).replace(/</g, "\\u003c") + ";\nconst W=960,H=720,D=30,T=[0,4,8,12,16,20,24,28,30];let c=null;\nconst {ink,paper,blue,aqua,dim,white}=TOKENS.colors;\nconst S=(t,a,b)=>ease((t-a)/(b-a));\n"
-    + "const PREVIEW_FONT='\"Theoryu Editorial\",\"Noto Serif CJK SC\",serif';\n"
+    + "const PREVIEW_FONT=(TOKENS.brand&&TOKENS.brand.roles&&TOKENS.brand.roles.type)||('\"'+TOKENS.fonts.display+'\",monospace');\n"
     + "function serifMetrics(value,size,weight=700){c.save();c.font=weight+' '+size+'px '+PREVIEW_FONT;const m=c.measureText(String(value));c.restore();return {width:m.width,actualBoundingBoxAscent:m.actualBoundingBoxAscent||size*.8,actualBoundingBoxDescent:m.actualBoundingBoxDescent||size*.2}}\n"
     + "function serifDraw(value,x,y,size,{weight=700,align='left',italic=false}={}){c.save();c.font=weight+' '+size+'px '+PREVIEW_FONT;c.textBaseline='alphabetic';c.textAlign='left';const m=c.measureText(String(value)),off=align==='center'?-m.width/2:['right','end'].includes(align)?-m.width:0;c.translate(x+off,y);if(italic)c.transform(1,0,-.13,1,0,0);c.fillText(String(value),0,0);c.restore()}\n";
   const runtime = RUNTIME_FILES.map(rel => read(rel)).join("\n");
@@ -455,18 +458,13 @@ function serve(port) {
       if (req.method === "GET" && ["/picker", "/preset-picker.html", "/preview/preset-picker.html"].includes(p)) {
         return send(200, "text/html; charset=utf-8", picker.buildHtml({ serve: true }));
       }
-      if (req.method === "GET" && p.startsWith("/brand/fallback-fonts/")) {
+      if (req.method === "GET" && p.startsWith("/brand/fonts/")) {
         const name = path.basename(p);
-        if (!/^noto-serif-cjk-sc-(regular|bold)\.otf$/.test(name)) return send(404, "application/json; charset=utf-8", JSON.stringify({ error: "Not found" }));
-        const abs = path.join(root, "brand/fallback-fonts", name);
-        res.writeHead(200, { "Content-Type": "font/otf", "Cache-Control": "public, max-age=3600", "Content-Length": fs.statSync(abs).size });
-        return fs.createReadStream(abs).pipe(res);
-      }
-      if (req.method === "GET" && p.startsWith("/.brand-fonts/")) {
-        const name = path.basename(p);
-        if (!/^theo-editorial-(regular|bold)\.woff2$/.test(name)) return send(404, "application/json; charset=utf-8", JSON.stringify({ error: "Not found" }));
-        const abs = path.join(root, ".brand-fonts", name);
-        res.writeHead(200, { "Content-Type": "font/woff2", "Cache-Control": "public, max-age=3600", "Content-Length": fs.statSync(abs).size });
+        const abs = path.join(root, "brand/fonts", name);
+        if (!fs.existsSync(abs)) return send(404, "application/json; charset=utf-8", JSON.stringify({ error: "Not found" }));
+        const ext = path.extname(name).toLowerCase();
+        const type = ext === ".woff2" ? "font/woff2" : ext === ".otf" ? "font/otf" : ext === ".ttf" ? "font/ttf" : "application/octet-stream";
+        res.writeHead(200, { "Content-Type": type, "Cache-Control": "public, max-age=3600", "Content-Length": fs.statSync(abs).size });
         return fs.createReadStream(abs).pipe(res);
       }
       if (req.method === "GET" && p === "/api/revision") {

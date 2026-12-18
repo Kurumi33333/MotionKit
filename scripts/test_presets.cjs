@@ -6,7 +6,7 @@ const picker = require("./preset-picker.cjs");
 const audit = require("./color-audit.cjs");
 
 const catalog = picker.loadCatalog();
-assert.deepEqual(catalog.backgrounds.map(p => p.id), ["ascii-deconstruct", "ocean"], "catalog must match live background states");
+assert.deepEqual(catalog.backgrounds.map(p => p.id), ["ascii-deconstruct", "ocean", "armillary", "reel", "headphone"], "catalog must match live background states");
 assert.equal(catalog.default, "ascii-deconstruct");
 for (const preset of catalog.backgrounds) {
   assert(preset.bestFor.length > 0 && preset.avoid.length > 0, preset.id + " needs selection guidance");
@@ -41,13 +41,9 @@ for (const token of ["var(--canvas)", "var(--on-canvas)", "var(--on-canvas-quiet
 assert(template.includes("background:var(--canvas)"), "picker base must be the deep canvas, not a light blue");
 assert.deepEqual(audit.auditTemplate(template), [], "picker template violates the color semantics coverage rules");
 assert(saved.includes("--canvas:var(--depth)") && saved.includes("--accent:var(--brand-cyan)"), "picker must inline the semantic aliases from brand/theoryu.css");
-assert(saved.includes("data:font/woff2;base64,"), "picker must embed the editorial woff2 faces");
-const staticCjk = ['url("../brand/fallback-fonts/noto-serif-cjk-sc-regular.otf")', 'url("../brand/fallback-fonts/noto-serif-cjk-sc-bold.otf")'];
-for (const face of staticCjk) assert(saved.includes(face), "static picker must keep the vendored CJK fallback face " + face);
-const liveCjk = ['url("/brand/fallback-fonts/noto-serif-cjk-sc-regular.otf")', 'url("/brand/fallback-fonts/noto-serif-cjk-sc-bold.otf")'];
-for (const face of liveCjk) assert(live.includes(face), "live picker must keep the vendored CJK fallback face " + face);
-assert.equal((saved.match(/@font-face\{font-family:"Noto Serif CJK SC"/g) || []).length, 2, "picker must declare both full CJK fallback faces");
-assert.equal((saved.match(/@font-face\{font-family:"Theoryu Editorial"/g) || []).length, 2, "picker must declare both editorial faces");
+assert(saved.includes('url("../brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf")'), "picker must reference the unified Fusion Pixel font");
+assert(live.includes('url("/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf")'), "live picker must serve the unified Fusion Pixel font");
+assert.equal((saved.match(/@font-face\{font-family:"Fusion Pixel 12px Mono zh-Hans"/g) || []).length, 2, "picker must declare both Fusion Pixel font weights");
 
 // The chooser is one screen, one decision: no duplicated detail copy, no meta paragraphs.
 for (const preset of catalog.backgrounds) assert(typeof preset.short === "string" && preset.short.length <= 24, preset.id + " needs a one-line short description (<=24 chars)");

@@ -1,6 +1,6 @@
 // Rule: a work uses exactly ONE background state for its whole duration.
 // ascii-deconstruct and ocean are alternatives, never mixed or switched mid-loop.
-const BRAND_BACKGROUND_STATES = ["ascii-deconstruct", "ocean"];
+const BRAND_BACKGROUND_STATES = ["ascii-deconstruct", "ocean", "armillary", "reel", "headphone"];
 const BRAND_BACKGROUND_RULE = "single-background-per-work";
 const BRAND_BACKGROUND_SEQUENCE = ["ascii-deconstruct"];
 function brandBackgroundMode(job) {
@@ -19,12 +19,21 @@ function brandGrid(t, { x = 0, y = 0, w = W, h = H, cols = 24, rows = 18, opacit
   c.restore();
 }
 function asciiDeconstructField(t) { ASCII_ART.draw(t); }
+function armillaryField(t) { ARMILLARY.draw(t); }
+function reelField(t) { REEL.draw(t); }
+function headphoneField(t) { HEADPHONE.draw(t); }
 function brandBackground(t, mode = "ascii-deconstruct", chapterIndex = 0, wavePoses = null) {
   if (mode === "ascii") mode = "ascii-deconstruct";
   const C = TOKENS.colors;
   if (!BRAND_BACKGROUND_STATES.includes(mode)) throw Error("Unknown theoryu background state: " + mode);
   if (mode === "ascii-deconstruct") {
     asciiDeconstructField(t);
+  } else if (mode === "armillary") {
+    armillaryField(t);
+  } else if (mode === "reel") {
+    reelField(t);
+  } else if (mode === "headphone") {
+    headphoneField(t);
   } else if (mode === "ocean") {
     rect(0, 0, W, H, C.depth); oceanRibbon(t, T, wavePoses || undefined);
   }

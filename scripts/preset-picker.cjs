@@ -14,6 +14,9 @@ const WATCH_FILES = [
   "runtime/presets.json",
   "runtime/ascii-art.js",
   "runtime/ocean.js",
+  "runtime/armillary.js",
+  "runtime/reel.js",
+  "runtime/headphone.js",
   "runtime/brand-backgrounds.js",
   "runtime/draw.js",
   "runtime/geometry.js",
@@ -36,6 +39,9 @@ const RUNTIME_FILES = [
   "runtime/geometry.js",
   "runtime/icons.js",
   "runtime/ocean.js",
+  "runtime/armillary.js",
+  "runtime/reel.js",
+  "runtime/headphone.js",
   "runtime/ascii-art.js",
   "runtime/brand-backgrounds.js"
 ];
@@ -109,13 +115,7 @@ function brandCss({ serve = false } = {}) {
   // Static snapshots resolve the OTF relative to preview/; the live server serves it
   // from /brand/fallback-fonts/. Both keep CJK on one face.
   let css = read("brand/theoryu.css");
-  for (const file of [".brand-fonts/theo-editorial-regular.woff2", ".brand-fonts/theo-editorial-bold.woff2"]) {
-    const abs = path.join(root, file);
-    if (!fs.existsSync(abs)) continue;
-    const data = "data:font/woff2;base64," + fs.readFileSync(abs).toString("base64");
-    css = css.split('url("../' + file + '")').join('url("' + data + '")');
-  }
-  if (serve) css = css.split('url("../brand/fallback-fonts/').join('url("/brand/fallback-fonts/');
+  if (serve) css = css.split('url("../brand/fonts/').join('url("/brand/fonts/');
   brandCssCache.set(key, css);
   return css;
 }

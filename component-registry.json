@@ -1,5 +1,5 @@
 {
-  "version": "1.23.0",
+  "version": "1.31.0",
   "components": {
     "title_plate": [
       "drawQuadPlate",
@@ -44,7 +44,13 @@
     "brand_background": [
       "brandBackground",
       "brandGrid",
-      "asciiDeconstructField"
+      "asciiDeconstructField",
+      "armillaryField",
+      "reelField",
+      "headphoneField"
+    ],
+    "dot_wave": [
+      "dotWave"
     ]
   },
   "automatic": [
@@ -383,6 +389,19 @@
         "runtime/brand-backgrounds.js"
       ],
       "shelf": "covered"
+    },
+    "dot_wave": {
+      "title": "Dot-Matrix Wave",
+      "zh": "点阵波浪",
+      "intro": "高密度无边框圆点流波，适合生成等待与能量流动。",
+      "where": "加载占位 / 生成过程 / 流体过渡区域",
+      "weight": "supporting",
+      "whenToUse": "需要表达持续生成、处理中或柔和的流向波纹时使用，无外框圆点与实时随机波脊让画面保持克制又鲜活。",
+      "avoid": "不要用于整片背景替代既有预设，也不要叠加发光光斑、旋转旋流或圆形涟漪。",
+      "source": [
+        "runtime/components.js"
+      ],
+      "shelf": "component"
     }
   },
   "weight_legend": {

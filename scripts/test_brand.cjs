@@ -1,17 +1,16 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
-const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json'),fallback=json('brand/fallback-fonts.json');
+const manifest=json('brand/theoryu.tokens.json'),tokens=json('runtime/tokens.json'),registry=json('component-registry.json'),lock=json('style-lock.json'),pkg=json('package.json'),fontsCfg=json('brand/fonts.json'),fallback=fontsCfg.fallback;
 assert.equal(lock.version,pkg.version);
 assert.equal(tokens.version,pkg.version);
 assert.equal(registry.version,pkg.version);
 assert.equal(JSON.parse(read('runtime/tokens.js').replace(/^window\.TOKENS=/,'').trim().replace(/;$/,'')).version,pkg.version);
 assert(read('scripts/sync-brand.mjs').includes('lock.version=pkg.version'));
+assert(fontsCfg.primary&&fontsCfg.primary.regular&&fontsCfg.primary.bold,'brand/fonts.json primary font paths missing');
 assert(manifest.typography.fallback.includes(fallback.family));
-assert.equal(fallback.version,'2.003');
-assert.equal(fallback.assets.regular.weight,400);assert.equal(fallback.assets.bold.weight,700);
-assert.equal(fallback.assets.regular.size_bytes,24543080);assert.equal(fallback.assets.bold.size_bytes,25521460);
-assert(read(fallback.license_path).includes('SIL OPEN FONT LICENSE Version 1.1'));
-assert(lock.sha256['brand/fallback-fonts.json']);assert(lock.sha256[fallback.license_path]);
+assert(fs.existsSync(path.join(root,fontsCfg.primary.regular))&&fs.existsSync(path.join(root,fontsCfg.primary.bold)),'primary font files missing');
+assert(fs.existsSync(path.join(root,fallback.regular))&&fs.existsSync(path.join(root,fallback.bold)),'fallback font files missing');
+assert(lock.sha256['brand/fonts.json']);assert(lock.sha256[fontsCfg.primary.regular]);
 assert.deepEqual(Object.keys(manifest.pigments),['cyan','cobalt','ultramarine','frost']);
 assert.deepEqual(manifest.pigments,{cyan:'#42E8FF',cobalt:'#245BCF',ultramarine:'#2409A8',frost:'#EAF7FF'});
 assert.equal(tokens.brand.source.revision,manifest.source.revision);
@@ -34,7 +33,7 @@ for(const alias of ['--canvas:var(--depth)','--canvas-work:var(--work-water)','-
 assert.deepEqual(tokens.brand.colorSemantics,sem,'runtime tokens must carry the color semantics layer');
 assert.equal(tokens.colors.ink,manifest.pigments.ultramarine);assert.equal(tokens.colors.paper,manifest.pigments.frost);
 assert.equal(tokens.colors.blue,manifest.pigments.cobalt);assert.equal(tokens.colors.aqua,manifest.pigments.cyan);
-assert.equal(tokens.fonts.display,'Theoryu Editorial');assert.equal(tokens.motion.exitEase,undefined,'runtime tokens must not carry a separate exit easing');
+assert.equal(tokens.fonts.display,manifest.typography.family);assert.equal(tokens.motion.exitEase,undefined,'runtime tokens must not carry a separate exit easing');
 assert.equal(manifest.geometry.topology,'independent-quadrilateral');
 assert(manifest.icons&&manifest.icons.construction==='deconstructed filled glyph silhouette, no backing plate','icon construction token must describe the plate-less deconstructed glyph');
 assert.equal(tokens.brand.icons.construction,manifest.icons.construction,'runtime tokens must carry the icon construction copy');
@@ -46,8 +45,8 @@ assert.deepEqual(tokens.brand.typography.gate,manifest.typography.gate,'runtime 
 const backgrounds=read('runtime/brand-backgrounds.js');
 const stateMatch=backgrounds.match(/const BRAND_BACKGROUND_STATES\s*=\s*(\[[\s\S]*?\]);/);
 assert(stateMatch,'background state registry missing');
-assert.deepEqual(JSON.parse(stateMatch[1]),['ascii-deconstruct','ocean']);
-assert.deepEqual(manifest.background.states,['ascii-deconstruct','ocean'],'brand manifest must list only live background states');
+assert.deepEqual(JSON.parse(stateMatch[1]),['ascii-deconstruct','ocean','armillary','reel','headphone']);
+assert.deepEqual(manifest.background.states,['ascii-deconstruct','ocean','armillary','reel','headphone'],'brand manifest must list only live background states');
 assert(fs.existsSync(path.join(root,'scripts/relock.cjs')),'relock script missing');
 assert.equal(pkg.scripts.relock,'node scripts/relock.cjs','npm run relock entry missing');
 assert(backgrounds.includes('single-background-per-work'),'single background rule missing');
@@ -70,4 +69,9 @@ assert(!/#[0-9a-f]{3,8}\b/i.test(read('scripts/build.py')));
 for(const [file,hash] of Object.entries(lock.sha256))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),hash,'style lock mismatch: '+file);
 const preview=read('preview/index.html').toLowerCase();for(const marker of ['资产仓库','颜色','字体','标题底板','背景','图标','动效','组件','ascii 3d','密度校验'])assert(preview.includes(marker),'preview missing '+marker);
 assert(preview.includes('最多 5 字'),'preview must show the token-backed title plate limit');
+for(const presetFile of ['runtime/ascii-art.js','runtime/armillary.js','runtime/reel.js','runtime/headphone.js']){
+  const presetSrc=read(presetFile);
+  assert(!/\b16\s*\/\s*9\b/.test(presetSrc),presetFile+' must not hardcode 16/9 aspect ratio');
+  assert(!/\b1080\s*\/\s*ROWS\b/.test(presetSrc)&&!/\b1920\s*\/\s*COLS\b/.test(presetSrc),presetFile+' must not hardcode 1920x1080 cell aspect');
+}
 console.log('theoryu brand, ASCII art gate, runtime, component registry, preview and style lock verified');

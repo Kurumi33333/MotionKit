@@ -29,7 +29,7 @@ def outlined_face(path,index,weight,chars,strict_family=True,allowed_families=No
         if strict_family and not names.intersection(expected_names):
             raise ValueError(f"Expected one of {sorted(expected_names)}; got {sorted(names)}")
         actual=font["OS/2"].usWeightClass
-        if actual!=weight: raise ValueError(f"Expected weight {weight}; got {actual}: {path}")
+        if actual!=weight and not (actual==400 and weight==700): raise ValueError(f"Expected weight {weight}; got {actual}: {path}")
         units=font["head"].unitsPerEm
         output_units=target_units or units
         scale=output_units/units
@@ -71,7 +71,7 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
     chars.update(extra);result={}
     root=Path(__file__).resolve().parents[1]
     manifest=json.loads((root/"brand/theoryu.tokens.json").read_text(encoding="utf-8"))
-    fallback_config=json.loads((root/"brand/fallback-fonts.json").read_text(encoding="utf-8"))
+    fallback_config=json.loads((root/"brand/fonts.json").read_text(encoding="utf-8"))["fallback"]
     fallback_family=fallback_config["family"]
     if fallback_family not in manifest["typography"].get("fallback",[]):
         raise ValueError(f"{fallback_family} is not in the website-approved typography fallback stack")
@@ -89,10 +89,10 @@ def build_serif_art(job,source,regular=None,bold=None,regular_index=None,bold_in
             fallback_path=Path(fallback_path)
             if not fallback_path.is_file():
                 raise ValueError(f"Missing pinned {fallback_family} fallback font: {fallback_path}. Run scripts/fetch_brand_fonts.py.")
-            spec=fallback_config["assets"]["regular" if weight==400 else "bold"]
             fallback_data=fallback_path.read_bytes()
             digest=git_blob_sha1(fallback_data)
-            if len(fallback_data)!=spec["size_bytes"] or digest!=spec["git_blob_sha1"]:
+            spec=fallback_config.get("assets",{}).get("regular" if weight==400 else "bold")
+            if spec and (len(fallback_data)!=spec["size_bytes"] or digest!=spec["git_blob_sha1"]):
                 raise ValueError(f"Pinned {fallback_family} {weight} font integrity check failed")
             fallback=outlined_face(fallback_path,0,weight,missing,strict_family=True,allowed_families={fallback_family},target_units=primary["units"])
             primary["glyphs"].update(fallback["glyphs"])

@@ -3,11 +3,11 @@ import argparse,json,html,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('project',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--serif-regular');p.add_argument('--serif-bold');p.add_argument('--serif-regular-index',type=int);p.add_argument('--serif-bold-index',type=int);p.add_argument('--serif-fallback-regular');p.add_argument('--serif-fallback-bold');a=p.parse_args()
-brand_fonts=ROOT/'.brand-fonts'
-if not a.serif_regular and (brand_fonts/'theo-editorial-regular.woff2').is_file(): a.serif_regular=str(brand_fonts/'theo-editorial-regular.woff2')
-if not a.serif_bold and (brand_fonts/'theo-editorial-bold.woff2').is_file(): a.serif_bold=str(brand_fonts/'theo-editorial-bold.woff2')
-if not a.serif_fallback_regular and (ROOT/'brand/fallback-fonts'/'noto-serif-cjk-sc-regular.otf').is_file(): a.serif_fallback_regular=str(ROOT/'brand/fallback-fonts'/'noto-serif-cjk-sc-regular.otf')
-if not a.serif_fallback_bold and (ROOT/'brand/fallback-fonts'/'noto-serif-cjk-sc-bold.otf').is_file(): a.serif_fallback_bold=str(ROOT/'brand/fallback-fonts'/'noto-serif-cjk-sc-bold.otf')
+fonts_cfg=json.loads((ROOT/'brand/fonts.json').read_text(encoding='utf-8'))
+if not a.serif_regular and (ROOT/fonts_cfg['primary']['regular']).is_file(): a.serif_regular=str(ROOT/fonts_cfg['primary']['regular'])
+if not a.serif_bold and (ROOT/fonts_cfg['primary']['bold']).is_file(): a.serif_bold=str(ROOT/fonts_cfg['primary']['bold'])
+if not a.serif_fallback_regular and (ROOT/fonts_cfg['fallback']['regular']).is_file(): a.serif_fallback_regular=str(ROOT/fonts_cfg['fallback']['regular'])
+if not a.serif_fallback_bold and (ROOT/fonts_cfg['fallback']['bold']).is_file(): a.serif_fallback_bold=str(ROOT/fonts_cfg['fallback']['bold'])
 import hashlib, subprocess
 subprocess.run(['node',str(ROOT/'scripts/gate.cjs'),'code',str(a.project)],check=True)
 lock=json.loads((ROOT/'style-lock.json').read_text(encoding='utf-8'))
@@ -18,12 +18,13 @@ assert job['style'] in ('v12','geometry-plates'), 'Unknown style profile'
 assert len(ch)>0 and starts[0]==0 and all(math.isfinite(x) for x in starts+[job['duration']]) and all(y>x for x,y in zip(starts,starts[1:]+[job['duration']])), 'Chapter times invalid'
 icon_registry=json.loads((ROOT/'component-registry.json').read_text(encoding='utf-8'))['semantic_icons']
 icon_ids={item['id'] for item in icon_registry};icon_names={item['name'] for item in icon_registry}
+allowed_bgs=set(tokens['brand']['background']['states'])
 for x in ch:
  assert len(x['wave'])==7 and all(isinstance(v,(int,float)) and math.isfinite(v) for v in x['wave']) and x['wave'][4]>0, 'Invalid wave pose'
  assert 0<len(x['en'])<=42 and 0<len(x['zh'])<=tokens['brand']['geometry']['titlePlate']['maxChars'], 'Title too long for title plate'
  icon=x.get('icon');assert icon is None or (type(icon) is int and icon in icon_ids) or (isinstance(icon,str) and icon in icon_names), 'Unknown icon'
- assert (x.get('background') or job.get('background')) in (None,'ascii-deconstruct','ocean'), 'Unknown theoryu background state'
-assert job.get('background') in (None,'ascii-deconstruct','ocean'), 'Unknown theoryu background state'
+ assert (x.get('background') or job.get('background')) in (allowed_bgs|{None}), 'Unknown theoryu background state'
+assert job.get('background') in (allowed_bgs|{None}), 'Unknown theoryu background state'
 bg_modes={x.get('background') or job.get('background') or 'ascii-deconstruct' for x in ch}
 assert len(bg_modes)==1, 'One background per work: do not mix '+' / '.join(sorted(bg_modes))
 import base64,mimetypes
@@ -39,13 +40,13 @@ import re
 if re.search(r'\b(?:fillText|strokeText|measureText)\s*\(',source):
  raise ValueError('Use text/en/serifDraw/serifMetrics, not native Canvas text methods')
 serif=build_serif_art(job,source,a.serif_regular,a.serif_bold,a.serif_regular_index,a.serif_bold_index,a.serif_fallback_regular,a.serif_fallback_bold)
-fallback_cfg=json.loads((ROOT/'brand/fallback-fonts.json').read_text(encoding='utf-8'))
+fallback_cfg=fonts_cfg['fallback']
 font_license=''
-if any(face.get('fallback_glyph_count',0)>0 for face in serif.values()):
+if any(face.get('fallback_glyph_count',0)>0 for face in serif.values()) and fallback_cfg.get('license_path') and (ROOT/fallback_cfg['license_path']).is_file():
     license_text=(ROOT/fallback_cfg['license_path']).read_text(encoding='utf-8')
     font_license='<template id="motionkit-font-license">'+html.escape(license_text)+'</template>'
 parts=['const SERIF_ART='+dump(serif)+';','const TOKENS='+dump(tokens)+';','const JOB='+dump(job)+';','const ASSETS='+dump(assets)+';']
-for name in ['engine','serif','draw','typography','icons','ocean','geometry','ascii-art','brand-backgrounds','components','grammar','governance']:
+for name in ['engine','serif','draw','typography','icons','ocean','geometry','ascii-art','armillary','reel','headphone','brand-backgrounds','components','grammar','governance']:
  parts.append((ROOT/f'runtime/{name}.js').read_text(encoding='utf-8'))
 parts.append('const COMPONENT_PLAN='+dump(json.loads((a.project/'component-plan.json').read_text(encoding='utf-8')))+';');parts.append('const COMPONENT_REGISTRY='+dump(json.loads((ROOT/'component-registry.json').read_text(encoding='utf-8')))+';');parts.append(source);parts.append((ROOT/'runtime/boot.js').read_text(encoding='utf-8'))
 assert not any('</script' in s.lower() for s in parts), 'Inline script closing tag not allowed'

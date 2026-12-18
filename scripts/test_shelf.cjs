@@ -201,7 +201,7 @@ assert(pickerStatic.includes('href="index.html"'), "picker must link back to the
 const liveShelf = shelf.buildShelfHtml({ serve: true });
 const livePicker = picker.buildHtml({ serve: true });
 assert(/const SERVE\s*=\s*true/.test(liveShelf) && liveShelf.includes("/api/revision"), "live repository must poll revision");
-assert(liveShelf.includes('url("/brand/fallback-fonts/noto-serif-cjk-sc-regular.otf")'), "live repository must use the served CJK fallback route");
+assert(liveShelf.includes('url("/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf")'), "live repository must use the served Fusion Pixel font route");
 assert(/const SERVE\s*=\s*true/.test(livePicker) && livePicker.includes("/api/revision"), "live picker must poll revision");
 assert(new RegExp('REVISION\\s*=\\s*"' + model.revision + '"').test(liveShelf), "repository must embed the current revision");
 assert(new RegExp('REVISION\\s*=\\s*"' + picker.currentRevision() + '"').test(livePicker), "picker revision must match the shelf revision");

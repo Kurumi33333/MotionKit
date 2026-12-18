@@ -401,7 +401,7 @@ code{font-family:var(--type);letter-spacing:.02em}
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   c=canvas.getContext("2d");c.setTransform(canvas.width/logicalWidth,0,0,canvas.height/logicalHeight,0,0);c.clearRect(0,0,logicalWidth,logicalHeight);fn();
  }
- const FONT='"Theoryu Editorial","Noto Serif CJK SC",serif';
+ const FONT=(TOKENS.brand&&TOKENS.brand.roles&&TOKENS.brand.roles.type)||('"'+TOKENS.fonts.display+'",monospace');
  const main=$("#scene-main");
  let active=SHELF.default,start=performance.now(),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,lastAsciiMetric=-1,lastDemo=0;
 
@@ -572,6 +572,10 @@ code{font-family:var(--type);letter-spacing:.02em}
    const dx=Math.sin(t*.9)*6;
    pillessTag("标签",322+dx,244,{size:112,fill:TOKENS.colors.blue,fg:TOKENS.colors.paper});
    pillessTag("标注",400-dx,428,{size:62,fill:TOKENS.colors.aqua,fg:TOKENS.colors.ink});
+  },
+  dot_wave(t){
+   stage();
+   dotWave(304,132,352,456,t,{cols:30,rows:39,radius:26,seed:4217});
   }
  };
  /* DEMOS_END */

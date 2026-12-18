@@ -1,6 +1,6 @@
 /* Generated from local brand/theoryu.tokens.json. */
-@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Fusion Pixel 12px Mono zh-Hans";src:url("../brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Fusion Pixel 12px Mono zh-Hans";src:url("../brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf") format("truetype");font-weight:700;font-display:swap}
 :root{
 --brand-cyan:#42E8FF;
 --brand-cobalt:#245BCF;
@@ -53,7 +53,7 @@
 --text-hero:clamp(3.68rem,min(8.15vw,13.3vh),7.69rem);
 --leading-compact:1.26;
 --leading-body:1.63;
---type:"Theoryu Editorial","Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif;
+--type:"Fusion Pixel 12px Mono zh-Hans","Cascadia Mono",monospace;
 --motion-feedback:140ms;
 --motion-wash:.42s;
 --motion-refraction:.56s;
@@ -71,5 +71,3 @@
 --accent-fill:var(--surface);
 --page:min(100% - 100px, 1320px);--page-max:1320px;--page-gutter:50px;--mono:var(--type);--sans:var(--type);--heading:var(--display);
 }
-@font-face{font-family:"Noto Serif CJK SC";src:url("../brand/fallback-fonts/noto-serif-cjk-sc-regular.otf") format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"Noto Serif CJK SC";src:url("../brand/fallback-fonts/noto-serif-cjk-sc-bold.otf") format("opentype");font-weight:700;font-display:swap}

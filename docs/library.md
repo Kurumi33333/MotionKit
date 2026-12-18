@@ -9,16 +9,19 @@ The repository site reads every component role, icon, primitive and preset from 
 | geometry.js | drawQuadPlate, QUAD_GEOMETRY | IQD independent four-sided plates |
 | typography.js | text, en, small, serifDraw, serifMetrics, steppedCN, steppedEn | Theoryu Editorial vector text |
 | icons.js | semantic(name,x,y,size) | Deconstructed semantic glyphs, named keys and legacy IDs |
-| brand-backgrounds.js | brandBackground(t,mode,index,waves), brandBackgroundMode(job), brandGrid(t,opts), asciiDeconstructField() | Semantic scene background fields and grid helper |
+| brand-backgrounds.js | brandBackground(t,mode,index,waves), brandBackgroundMode(job), brandGrid(t,opts), asciiDeconstructField(), armillaryField(), reelField(), headphoneField() | Semantic scene background fields and grid helper |
 | ascii-art.js | ASCII_ART.grid(), measure(), audit(), draw(), probe(), SCENE, LIMITS | ASCII 3D / DECK preset: 3D-ASCII engine + scene, density and self-check analysis |
+| armillary.js | ARMILLARY.grid(), draw(), measure(), difference(), probe(), audit(), SCENE, LIMITS | ASCII 3D / ARMILLARY preset: solid triangle-rasterized astrolabe with partial-crop composition |
+| reel.js | REEL.grid(), draw(), measure(), difference(), probe(), audit(), SCENE, LIMITS | ASCII 3D / REEL preset: reel-to-reel tape deck with chassis housing and partial-crop composition |
+| headphone.js | HEADPHONE.grid(), draw(), measure(), difference(), probe(), audit(), SCENE, LIMITS | ASCII 3D / HEADPHONE preset: minimalist wired over-ear headphone with macro close-ups and orbital rotation |
 | ocean.js | oceanRibbon(t,times,poses) | Layered flowing wave field |
 | presets.json | backgrounds[], default | Background preset catalog: selection guidance, weight, engine, scene, gate data source for shelf + picker |
 | shelf.cjs | buildModel(), buildShelfHtml(), buildAll(), serve() | Auto-collects registry/presets/tokens/assets into the repository site + picker route and serves both hot |
-| components.js | plateCN, pillessTag, arrow, grid, swatches, background, header | Video-level reusable composition (arrow is an internal helper, retired from the public library; the `tag` role maps to `pillessTag`) |
+| components.js | plateCN, pillessTag, arrow, grid, swatches, dotWave, background, header | Video-level reusable composition (arrow is an internal helper, retired from the public library; the `tag` role maps to `pillessTag`; `dot_wave` maps to `dotWave`) |
 | grammar.js | compare, flowNodes, spriteFrame, morphPolygon | Reusable explanation patterns (spriteFrame / morphPolygon retired from the public library) |
 | governance.js | element, motionkitTrace | Component scope and runtime audit |
 
-Background states: ascii-deconstruct, ocean. A work chooses ONE state based on the concept and keeps it for the whole duration; brandBackgroundMode(job) resolves it once and throws if chapters mix states. Legacy blueprint, radial, split, spectrum, converge and rebuild are removed.
+Background states: ascii-deconstruct, ocean, armillary, reel, headphone. A work chooses ONE state based on the concept and keeps it for the whole duration; brandBackgroundMode(job) resolves it once and throws if chapters mix states. Legacy blueprint, radial, split, spectrum, converge and rebuild are removed.
 
 `ascii-deconstruct` is the ASCII 3D / DECK preset: five floating tarot cards on a 192×104 glyph field, rendered by a software 3D camera (gather/scatter, dolly near/far, fan close/open, every channel a spring step). The shared gate checks field density, loop closure, left-biased composition, zoom/dolly/roll/slide channels, spring shape and 60 Hz continuity; see [ascii-art.md](ascii-art.md).
 

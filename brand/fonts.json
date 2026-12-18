@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "primary": {
+    "family": "Fusion Pixel 12px Mono zh-Hans",
+    "version": "2026.11.10",
+    "license": "SIL Open Font License 1.1",
+    "regular": "brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf",
+    "bold": "brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf"
+  },
+  "fallback": {
+    "family": "Fusion Pixel 12px Mono zh-Hans",
+    "version": "2026.11.10",
+    "license": "SIL Open Font License 1.1",
+    "license_path": "",
+    "regular": "brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf",
+    "bold": "brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf"
+  }
+}

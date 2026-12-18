@@ -65,3 +65,97 @@ function track(t,keys){if(t<=keys[0].t)return keys[0].v.slice();for(let i=1;i<ke
 // Cubic Bezier path with explicit control points; no added independent sin offset.
 function pathPoint(p0,p1,p2,p3,u){u=clamp(u);let v=1-u;return p0.map((x,k)=>v*v*v*x+3*v*v*u*p1[k]+3*v*u*u*p2[k]+u*u*u*p3[k])}
 function limitedSpring(t){const s=TOKENS.motion.spring;return springResponse(Math.max(0,t),s.stiffness,s.damping,s.mass)} // icon/local feedback follows tokens.motion.spring
+// Pure directional dot-matrix wave field (rounded matte bed, borderless solid dots,
+// continuous fBM organic drift, seeded determinism, zero glow blobs / outer rings / rotation / radial ripples).
+function dotWave(x,y,w,h,t,{cols=30,rows=39,radius=24,seed=4217,mode='auto',bgAlpha=0.58,pad=20,sparkle=true,sweep=-1}={}){
+ const parseRgb=str=>{const s=String(str||'').trim();if(s.charAt(0)==='#'){const hex=s.slice(1);if(hex.length===6)return [parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)]}const m=s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?[+m[1],+m[2],+m[3]]:[66,232,255]};
+ const lerpRgb=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];
+ const smooth=(e0,e1,v)=>{const u=clamp((v-e0)/(e1-e0));return u*u*(3-2*u)};
+ const hash1=i=>{const n=Math.sin(i*127.1+31.7+seed*0.13)*43758.5453123;return n-Math.floor(n)};
+ const noise1=v=>{const i=Math.floor(v),f=v-i,u=f*f*(3-2*f);return mix(hash1(i),hash1(i+1),u)};
+ const fbm1=v=>noise1(v)*0.62+noise1(v*2.07+13.4)*0.26+noise1(v*4.19+29.1)*0.12;
+ const hash2=(ix,iy)=>{const n=Math.sin(ix*127.1+iy*311.7+seed*0.07)*43758.5453123;return n-Math.floor(n)};
+ const noise2=(px,py)=>{const ix=Math.floor(px),iy=Math.floor(py),fx=px-ix,fy=py-iy,ux=fx*fx*(3-2*fx),uy=fy*fy*(3-2*fy);return mix(mix(hash2(ix,iy),hash2(ix+1,iy),ux),mix(hash2(ix,iy+1),hash2(ix+1,iy+1),ux),uy)};
+ const fbm2=(px,py)=>noise2(px,py)*0.58+noise2(px*2.02,py*2.02)*0.28+noise2(px*4.08,py*4.08)*0.14;
+ const rrPath=(rx,ry,rw,rh,r)=>{const k=Math.min(r,rw*0.5,rh*0.5);c.beginPath();c.moveTo(rx+k,ry);c.arcTo(rx+rw,ry,rx+rw,ry+rh,k);c.arcTo(rx+rw,ry+rh,rx,ry+rh,k);c.arcTo(rx,ry+rh,rx,ry,k);c.arcTo(rx,ry,rx+rw,ry,k);c.closePath()};
+ const fillStar=(sx,sy,outerR,col)=>{const inner=outerR*0.28;c.beginPath();c.moveTo(sx,sy-outerR);c.quadraticCurveTo(sx+inner*0.5,sy-inner*0.5,sx+outerR,sy);c.quadraticCurveTo(sx+inner*0.5,sy+inner*0.5,sx,sy+outerR);c.quadraticCurveTo(sx-inner*0.5,sy+inner*0.5,sx-outerR,sy);c.quadraticCurveTo(sx-inner*0.5,sy-inner*0.5,sx,sy-outerR);c.closePath();c.fillStyle=col;c.fill()};
+ const pal={
+  trough:parseRgb(TOKENS.colors.cobaltStrong||TOKENS.colors.blue),
+  mid:parseRgb(TOKENS.colors.oceanMid||TOKENS.colors.blue),
+  accentA:parseRgb(TOKENS.colors.aqua),
+  accentB:parseRgb(TOKENS.colors.edgeBlue||TOKENS.colors.surface),
+  star:parseRgb(TOKENS.colors.paper),
+  bed:parseRgb(TOKENS.colors.ink)
+ };
+ const sBase=seed*0.017;
+ const baseAngle=(hash1(1)*Math.PI*2);
+ const counterOffset=Math.PI*(0.35+hash1(2)*0.50);
+ const flowAngle=baseAngle+(fbm1(sBase+11+t*0.14)-0.5)*1.95;
+ const flowCos=Math.cos(flowAngle),flowSin=Math.sin(flowAngle);
+ const counterAngle=flowAngle+counterOffset+(fbm1(sBase+37+t*0.11)-0.5)*1.25;
+ const counterCos=Math.cos(counterAngle),counterSin=Math.sin(counterAngle);
+ const liveFreq1=(0.95+hash1(3)*0.45)*(0.82+0.38*fbm1(sBase+53+t*0.17));
+ const liveFreq2=(0.75+hash1(4)*0.45)*(0.80+0.42*fbm1(sBase+71+t*0.15));
+ const liveWarp=(1.05+hash1(5)*0.45)*(0.78+0.48*fbm1(sBase+89+t*0.16));
+ const liveMix=mode==='diagonal'?0.18:mode==='interference'?0.48:(0.16+0.36*fbm1(sBase+107+t*0.19));
+ const driftX=t*(0.28+hash1(6)*0.22)*(hash1(7)>0.5?1:-1)+0.16*(fbm1(sBase+131+t*0.21)-0.5);
+ const driftY=t*(0.24+hash1(8)*0.20)*(hash1(9)>0.5?1:-1)+0.16*(fbm1(sBase+149+t*0.18)-0.5);
+ const phase1=t*(0.46+hash1(10)*0.20)+0.35*(fbm1(sBase+167+t*0.24)-0.5);
+ const phase2=t*(0.26+hash1(11)*0.18)+0.35*(fbm1(sBase+191+t*0.19)-0.5);
+ const chromaBias=(fbm1(sBase+211+t*0.22)-0.5)*0.40;
+ const spX=cols>1?(w-pad*2)/(cols-1):0,spY=rows>1?(h-pad*2)/(rows-1):0;
+ const hasSweep=sweep>=0;
+ c.save();
+ rrPath(x,y,w,h,radius);c.clip();
+ if(bgAlpha>0.005){
+  c.fillStyle='rgba('+Math.round(pal.bed[0]*0.42)+','+Math.round(pal.bed[1]*0.42)+','+Math.round(pal.bed[2]*0.42)+','+clamp(bgAlpha).toFixed(3)+')';
+  c.fillRect(x,y,w,h);
+ }
+ for(let gy=0;gy<rows;gy++){
+  const uY=rows>1?gy/(rows-1):0.5,cy=uY-0.5,nyEdge=Math.abs(cy)*2;
+  for(let gx=0;gx<cols;gx++){
+   const uX=cols>1?gx/(cols-1):0.5,cx=uX-0.5,nxEdge=Math.abs(cx)*2;
+   const sqDist=Math.pow(Math.pow(nxEdge,4.2)+Math.pow(nyEdge,4.2),1/4.2);
+   const edgeVig=1-0.62*smooth(0.68,1.06,sqDist);
+   let dotFade=1;
+   if(hasSweep){
+    const diag=uY+Math.sin(uX*Math.PI*2.1-t*3.4)*0.045;
+    const behind=sweep*1.12-diag;
+    if(behind>0.16)continue;
+    if(behind>0)dotFade=clamp(1-behind/0.16);
+   }
+   const nx=sBase+uX*2.4-driftX,ny=sBase+uY*3.0-driftY;
+   const qx=fbm2(nx,ny),qy=fbm2(nx+4.3,ny+1.9);
+   const cloud=fbm2(nx+qx*liveWarp,ny+qy*liveWarp);
+   const ridgeMod=0.66+0.54*fbm2(nx*0.72+17.3,ny*0.72-9.4+t*0.22);
+   const silkBend=(qx-0.5)*0.30+Math.sin((cx*-flowSin+cy*flowCos)*Math.PI*1.6+qy*2.2)*0.10;
+   const p1=(cx*flowCos+cy*flowSin)*liveFreq1-phase1+silkBend;
+   const p2=(cx*counterCos+cy*counterSin)*liveFreq2-phase2+(qy-0.5)*0.28;
+   const w1=0.5+0.5*Math.sin(p1*Math.PI*2),w2=0.5+0.5*Math.sin(p2*Math.PI*2);
+   const crest=Math.pow(mix(w1,w1*0.56+w2*0.44,liveMix),2.15)*ridgeMod;
+   const dotSeed=hash2(gx,gy);
+   const twinkle=0.5+0.5*Math.sin(t*(2.2+dotSeed*3.0)+dotSeed*23+qx*2.4);
+   const energy=smooth(0.20,0.94,cloud*0.46+crest*0.58+twinkle*0.08);
+   const lift=Math.pow(energy,1.45);
+   const chroma=clamp(0.16+qy*0.68+chromaBias);
+   const push=(lift-0.25)*4.2;
+   const dx=x+pad+gx*spX+flowCos*push+(qx-0.5)*1.8;
+   const dy=y+pad+gy*spY+flowSin*push+(qy-0.5)*2.0;
+   const rad=0.68+lift*2.32;
+   const a=clamp((0.12+Math.pow(energy,1.24)*0.88)*edgeVig*dotFade);
+   if(a<=0.025)continue;
+   let rgb;
+   if(energy<0.34)rgb=lerpRgb(pal.trough,pal.mid,energy/0.34);
+   else if(energy<0.74)rgb=lerpRgb(pal.mid,lerpRgb(pal.accentA,pal.accentB,chroma),smooth(0,1,(energy-0.34)/0.40));
+   else rgb=lerpRgb(lerpRgb(pal.accentA,pal.accentB,chroma*0.65),pal.star,smooth(0,1,(energy-0.74)/0.26));
+   const col='rgba('+Math.round(rgb[0])+','+Math.round(rgb[1])+','+Math.round(rgb[2])+','+a.toFixed(3)+')';
+   if(sparkle&&energy>0.91&&twinkle>0.82){
+    const spk=((energy-0.91)/0.09)*((twinkle-0.82)/0.18);
+    fillStar(dx,dy,rad*(1.45+spk*0.85),col);
+   }else{
+    c.beginPath();c.arc(dx,dy,rad,0,Math.PI*2);c.fillStyle=col;c.fill();
+   }
+  }
+ }
+ c.restore();
+}
