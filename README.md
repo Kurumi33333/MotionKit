@@ -4,152 +4,192 @@
 
 # Theo-Motion
 
-**Agent-native Motion Design System**
+**Agent-native Motion Design System (`v1.31.0`)**
 
 **theoryu. motion — One visual identity. Any concept.**
 
 面向 AI Agent 的通用 MG 教学视频生产系统。
 
-`Design System` · `Motion Engine` · `Agent Skill` · `HTML → MP4`
+`Design System` · `ASCII 3D Engine` · `Agent Skill` · `HTML → MP4`
 
-[品牌预览站（在线预览）](https://preview.theoryu.me/preview/) · [HTML 源文件](preview/index.html) · [快速开始](#快速开始) · [技能规范](SKILL.md) · [组件手册](docs/library.md) · [质量验收](docs/qa.md)
+[在线预览](https://preview.theoryu.me/preview/) · [本地预览页](preview/index.html) · [快速开始](#快速开始) · [背景预设](#背景预设5-套) · [技能规范](SKILL.md) · [组件手册](docs/library.md) · [质量验收](docs/qa.md)
 
 </div>
 
 ---
 
-## 在线体验
+## 核心能力
 
-[打开 Design System Preview](https://preview.theoryu.me/preview/) · [图标组件](https://preview.theoryu.me/preview/#icons)
+主题可以变，视觉语言不该每次重造。`Theo-Motion` 把配色、像素字体、独立四边形几何（IQD）、运动曲线、ASCII 3D 场景与导出门禁固化为可执行的共享运行库，让 Agent 专注讲清概念而非重复排版。
 
-预览站展示真实运行库中的几何、背景、字体、图标与动效组件，而非静态设计稿。
+| 模块 | 解决的问题 |
+| :--- | :--- |
+| **Design System** | 4 种品牌颜料（`#42E8FF` / `#245BCF` / `#2409A8` / `#EAF7FF`）、统一 Token 与语义层级 |
+| **ASCII 3D Engine** | 5 套 `192×104` 实时光栅字符场预设，画幅比例动态跟随 `TOKENS.canvas` |
+| **Typography** | 统一 `brand/fonts/` 与 `brand/fonts.json`，构建期转 `SERIF_ART` 矢量轮廓，零系统字体回退 |
+| **IQD Title Plates** | `editorial` / `ribbon` / `split` 三组独立四边形构成，凸性与层间距自动校验 |
+| **Motion System** | 唯一 `spring` 物理曲线、12 FPS 离散文字姿态、100% 确定性时间轴 |
+| **Gate & Render** | `gate.cjs` 规划/代码双门禁 + `render.py` 确定性帧校验与 `MP4` 导出 |
 
-## Visual language / 视觉语言
+## 视觉语言
 
 ![四种品牌颜料](references/readme/palette.svg)
 
-四种固定颜料，衍生出统一的视觉层级与语义色彩。
+四种固定颜料（Cyan / Cobalt / Ultramarine / Frost），按覆盖面积严格分层。
 
 ![17 个真实语义图标](references/readme/icons.svg)
 
-17 个语义图标，直接取自运行库的独立多边形轮廓，而非通用图标套壳。
+17 个语义图标，直接取自运行库的独立多边形轮廓。
 
 ![ASCII 解构概念图](references/readme/ascii.svg)
 
-ASCII 解构构图示意：高密度字符、可辨识轮廓与结构层次。实际动态效果见在线预览。
+`192×104` 高密度 ASCII 字符场与 3D 透视相机渲染示意，动态效果见 [本地预览页](preview/index.html)。
 
-![衬线排版概念图](references/readme/type.svg)
+## 背景预设（5 套）
 
-衬线排版方向示意；正式视频使用 Theoryu Editorial 矢量字形。
+一个作品全程只使用**一种**背景预设，不在循环中混用或切换。所有 ASCII 3D 预设均按运行时画布 `W / H` 动态计算投影宽高比，`scripts/test_brand.cjs` 拦截硬编码 `16/9` 或 `1080/1920` 常量。
 
-## 为什么需要 theoryu. motion？
+| 预设 ID | 名称 | 适用主题 | 引擎 | 周期 |
+| :--- | :--- | :--- | :--- | :--- |
+| `ascii-deconstruct` | **塔罗牌组**（默认） | 秩序与聚散、牌面/策略、结构化演示 | `runtime/ascii-art.js` | `12s` · 9 阶段 |
+| `ocean` | **ASCII 波场** | 流体、波浪、节奏、传播与渐变 | `runtime/ocean.js` | 连续 |
+| `armillary` | **星盘浑天仪** | 精密机制、天文、空间纵深与层级拆解 | `runtime/armillary.js` | `12s` · 9 阶段 |
+| `reel` | **开卷磁带机** | 模拟信号、音频录制/回放、工业机电拆解 | `runtime/reel.js` | `12s` · 8 阶段 |
+| `headphone` | **极简有线耳机** | 声学、降噪、消费电子产品特写拆解 | `runtime/headphone.js` | `12s` · 8 阶段 |
 
-主题可以改变，视觉语言不应该每次重新发明。theoryu. motion 将视觉规范、动态构图、运动曲线和视频导出流程固化为可执行的共享运行库，让 Agent 专注于知识表达而非重复设计。
+可在热更新选择器 `preview/preset-picker.html` 中直接切换与预览。
 
-| 核心能力 | 解决的问题 |
-| :--- | :--- |
-| **Design System** | 统一配色、字体、非对称几何与层级 |
-| **Motion System** | 精准缓动、有限 Spring、连续主体运动 |
-| **Composition** | 单一语义背景贯穿全片，随章节改变画面重心 |
-| **Typography** | 全衬线矢量字形、12 FPS 离散文字姿态与切角底板 |
-| **Scene Grammar** | 对比、流程、因果、序列与解构 |
-| **Render Engine** | 确定性时间轴、HTML 预览及 MP4 导出 |
+## 字体系统（单目录 · 单清单）
 
-## Production pipeline / 生产流程
+全局字体已收口为单一目录与单一配置清单：
+
+- 字体目录：`brand/fonts/`（当前唯一字体：`fusion-pixel-12px-monospaced-zh_hans.ttf`，`Fusion Pixel 12px Mono zh-Hans`，SIL OFL 1.1）
+- 配置文件：`brand/fonts.json`（统一声明 `primary` 与 `fallback`）
+- 构建流程：`scripts/build.py` 与 `scripts/serif_art.py` 在构建期将所需字符转为 `SERIF_ART` 矢量路径内嵌进 HTML，支持单字重 `400` 复用为 `700` 轮廓，不依赖浏览器或系统字体回退。
+- 按镜头临时换字体：可通过 `--serif-regular` / `--serif-bold` 覆盖，无需改动全局锁。
+
+## IQD / 独立四边形解构
+
+![IQD 算法输出：三种构成及其形态变化](references/iqd.svg)
+
+每层四个独立顶点、独立关键姿势，禁止平移复制。三种预设（`editorial` / `ribbon` / `split`）按标题确定性轮换，由 `scripts/test_geometry.cjs` 逐帧校验凸性与最小层间距（`>= 0.045`）。
+
+- `split` 预设的青色 `accent` 层采用沿顶边平行错位的切条设计，避免锐角穿插感。
+- 规范：[docs/geometry.md](docs/geometry.md) · 运行库：[runtime/geometry.js](runtime/geometry.js)
+
+## 生产流程
 
 ![生产流程](references/readme/flow.svg)
 
 ## 快速开始
 
-安装 Node 18+、Python 3.10+、FFmpeg / ffprobe。在仓库根目录运行 `python scripts/fetch_brand_fonts.py` 校验仓库内置字体。无需同步外部网站。
+环境要求：Node 18+、Python 3.10+、FFmpeg / ffprobe。
 
-**01 / 构建与预览**
+**01 / 安装与自检**
 
 ```bash
 npm install
-npm test
-npm run build:preview  # 从磁盘自动收集资产，生成仓库页 preview/index.html 与选择器路由 preview/preset-picker.html
-npm run picker:serve   # 热更新服务：仓库 http://127.0.0.1:4780/ · 选择器 http://127.0.0.1:4780/picker（选择写入 preset-selection.json）
-pip install -r requirements.txt
-python -m playwright install chromium
-python scripts/build.py examples/concept-demo --out examples/concept-demo/demo.html
-python scripts/render.py examples/concept-demo/demo.html --out examples/concept-demo/demo.mp4 --check-only --width 960
+npm test                # 11 套测试：ASCII 密度、门禁、几何、品牌/字体/宽高比防回归、图标、预设、覆盖率
+npm run build:preview   # 自动收集资产，重建 preview/index.html 与 preview/preset-picker.html
+npm run picker:serve    # 本地热更新服务：http://127.0.0.1:4780/ 与 /picker
 ```
 
-**02 / 正式导出**
-
-打开 HTML，确认视觉效果后再正式导出：
+**02 / 门禁、构建与校验**
 
 ```bash
-python scripts/render.py examples/concept-demo/demo.html --out examples/concept-demo/demo.mp4
+node scripts/gate.cjs plan output/<shot>
+node scripts/gate.cjs code output/<shot>
+python scripts/build.py output/<shot> --out output/<shot>/index.html
+
+# 确定性帧校验（不导出视频）
+python scripts/render.py output/<shot>/index.html --out output/<shot>/check.mp4 --check-only
 ```
 
-默认输出 1920 × 1440、4:3、60 FPS、H.264。
+如果本地未安装 Playwright 默认的 Chromium，可直接指定系统 Chrome 或 Edge：
+
+```powershell
+python scripts/render.py output/<shot>/index.html --out output/<shot>/check.mp4 --check-only --chromium "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+**03 / 正式导出 MP4**
+
+在浏览器打开生成的 `index.html` 确认视觉效果后导出：
+
+```bash
+python scripts/render.py output/<shot>/index.html --out output/<shot>/out.mp4
+```
+
+默认输出 `1920 × 1440`、`4:3`、`60 FPS`、H.264。
+
+**04 / 修改运行库后的标准流程**
+
+改动 `runtime/`、`brand/`、`scripts/` 后按顺序执行：
+
+```bash
+# 1. 提升 package.json 版本号
+# 2. 同步并重新锁定哈希
+npm run sync:brand
+npm run relock
+npm run build:preview
+npm test
+node scripts/ascii-density-gate.cjs
+```
 
 ## 与 Agent 一起使用
 
-仓库根目录即 Agent Skill 包（`SKILL.md` 在根目录，frontmatter `name: motionkit`）。将整个仓库安装/链接到支持 [Agent Skills 开放规范](https://agentskills.io/specification) 的客户端，或直接让 Agent 阅读 [SKILL.md](SKILL.md)。具体安装路径由客户端决定。
+仓库根目录即 Agent Skill 包（`SKILL.md` frontmatter `name: motionkit`）。将仓库安装或链接到支持 [Agent Skills 开放规范](https://agentskills.io/specification) 的客户端，或直接让 Agent 阅读 [SKILL.md](SKILL.md)：
 
-> 调用 `motionkit` Skill，制作一期关于「主题」的 MG 教学视频。复用锁定的视觉系统和动效组件，以直观视觉解释概念，先交付 HTML 并进行视觉验收。
-
-## 设计原则
-
-- 一幕一个核心概念；画面负责解释，文字负责引导。
-- 色块参与构图，转场参与叙事。
-- 角色、物体和镜头运动保持连续；只有文字使用刻意的离散帧动画。
-- 不伪造技术结果，不添加无意义的图标，不用多余回弹。
-- 不把软件界面、PPT 或模板卡片冒充 MG 作品。
+> 调用 `motionkit` Skill，制作一期关于「主题」的 MG 教学视频。复用锁定的视觉系统和动效组件，先交付通过 gate 的 HTML 并做视觉验收。
 
 ## 项目结构
 
 ```text
 Theo-Motion/                          # 根目录 = Agent Skill 包 + 四库一 Gate
 ├── README.md
-├── SKILL.md                          # Agent Skills 入口（先读它）
-├── runtime/                          # 【预设库】背景与组件：presets.json = 预设目录、ascii-art.js = ASCII 3D / DECK、ocean.js …
-├── brand/ · templates/               # 【素材库】Logo/字体/品牌 Token、项目模板；动效数值锚点在 runtime/tokens.json → motion.ascii3d
-├── docs/ · references/ · preview/ · examples/   # 【参考库】规范 Design MD、视觉参考、活体预览（preview/preset-picker.html 选择器）、参考作品
-├── scripts/                          # 【Gate】门禁与自检：ascii-density-gate.cjs、preset-picker.cjs、test_*.cjs（含覆盖率 test_coverage.cjs、组件纳入 test_component_onboarding.cjs）、build/render/relock
-├── component-registry.json · animation-registry.json   # 组件注册表 · 动画预设注册表
-├── style-lock.json                   # 运行库 SHA-256 校验
-├── output/                           # 渲染产物输出目录（内容不入库，仅保留 .gitkeep）
-└── package.json                      # npm test / sync:brand / build:preview / picker:serve
+├── SKILL.md                          # Agent Skills 入口
+├── brand/
+│   ├── fonts/                        # 唯一字体目录（Fusion Pixel 12px Mono zh-Hans）
+│   ├── fonts.json                    # 唯一字体配置清单
+│   ├── theoryu.tokens.json           # 品牌 Token 唯一规范源
+│   ├── theoryu.css                   # 自动生成的 CSS 变量与 @font-face
+│   └── logo.svg
+├── runtime/
+│   ├── presets.json                  # 5 套背景预设目录
+│   ├── brand-backgrounds.js          # 单背景解析与调度
+│   ├── ascii-art.js                  # ASCII 3D / DECK（塔罗牌组）
+│   ├── ocean.js                      # OCEAN / FLOW（ASCII 波场）
+│   ├── armillary.js                  # ASCII 3D / ARMILLARY（星盘浑天仪）
+│   ├── reel.js                       # ASCII 3D / REEL（开卷磁带机）
+│   ├── headphone.js                  # ASCII 3D / HEADPHONE（极简有线耳机）
+│   ├── geometry.js                   # IQD 独立四边形底板引擎
+│   ├── icons.js                      # 17 个语义图标
+│   ├── serif.js                      # 构建期矢量轮廓绘制器
+│   ├── components.js                 # 标题栏、底栏、章节与公共组件
+│   └── tokens.json / tokens.js       # 运行时 Token
+├── scripts/
+│   ├── gate.cjs                      # 规划 / 代码双门禁
+│   ├── ascii-density-gate.cjs        # ASCII 密度与连续性门禁
+│   ├── build.py / serif_art.py       # 构建与矢量字形轮廓提取
+│   ├── render.py                     # Playwright 确定性校验与 FFmpeg 导出
+│   ├── shelf.cjs / preset-picker.cjs # 资产仓库与选择器生成/热更新
+│   ├── sync-brand.mjs / relock.cjs   # Token 同步与 SHA-256 重锁
+│   └── test_*.cjs                    # 11 套回归测试
+├── preview/                          # 活体预览页（index.html / preset-picker.html / template.html）
+├── docs/ · references/ · examples/   # 规范文档、视觉参考与示例
+├── component-registry.json           # 组件注册表
+├── animation-registry.json           # 动画预设注册表
+├── style-lock.json                   # 44 个锁定文件的 SHA-256 校验
+└── output/                           # 镜头构建与渲染产物（不入库）
 ```
 
-## theoryu. Brand System / 品牌视觉系统
+## 设计原则
 
-Theo-Motion 的本地 brand/theoryu.tokens.json 是唯一视觉规范来源；历史网站快照仅作为来源记录。字体、Token、几何与动效全部内置。
+- 一幕一个核心概念；画面负责解释，文字负责引导。
+- 已有组件优先复用；缺失能力需声明 `onboarding: "prototype-only"` 或按 [组件纳入规则](docs/governance.md#new-component-onboarding) 入库。
+- 物体与镜头运动保持连续；只有文字使用刻意的 12 FPS 离散帧姿态。
+- 不硬编码颜色或画幅比例；统一消费 `TOKENS.colors` 与 `TOKENS.canvas`。
+- 不在没有实际验证的情况下宣称通过门禁或完成渲染。
 
-[品牌规范](docs/brand-system.md) · [可交互预览站](https://preview.theoryu.me/preview/) · [Token 快照](brand/theoryu.tokens.json) · [组件手册](docs/library.md)
+## 文档索引
 
-品牌标识采用 B02 欧式签名字形与 IQD 解构背景，沿用官网冰白至亮青渐变。 [SVG 品牌资产](brand/logo.svg) 与个人网站 Favicon 保持一致。
-
-背景按内容二选一：`ascii-deconstruct`（即 **ASCII 3D / DECK**：192×104 字符网格、纯 JS 3D 透视相机、五张悬浮塔罗牌，弹簧驱动聚拢/散开、推近/拉远、扇面收束/展开）或 `ocean`；一个作品全程只用一种，不在循环中混用或切换。旧 blueprint、radial、split、spectrum、converge、rebuild 已退役。ASCII 3D 背景必须通过密度与场景自检 Gate，详见 [ASCII 3D 规范](docs/ascii-art.md)。
-
-## IQD / 独立四边形解构
-
-![IQD 算法输出：三种构成及其形态变化](references/iqd.svg)
-
-每层四个顶点、独立形态、独立关键姿势。禁止相同形状的位移复制；算法通过凸性与相似度检查约束变体。三种构成按章节确定性轮换。
-
-[算法规范](docs/geometry.md) · [运行库](runtime/geometry.js) · [测试](scripts/test_geometry.cjs)
-
-## Typography / 全衬线文字系统
-
-**中文、英文、标题、正文、标签统一使用真实衬线矢量轮廓。** Theoryu Editorial 是主字体；缺失的中文字符使用官网已声明、固定版本的 Noto Serif CJK SC 补齐。所有字形都在构建时转成路径并嵌入 HTML，不依赖浏览器或系统字体回退。
-
-[字体规范与跨平台构建方式](docs/typography.md)
-
-## Agent Consistency / 强制复用 Gate
-
-先规划，再编码，再渲染验收。已有组件必须复用；缺失能力走两档：项目内原型必须在 `component-plan.json` 声明 `onboarding: "prototype-only"`（REVIEW，永不入库），入库组件按 [组件纳入规则](docs/governance.md#new-component-onboarding) 登记并由 gate / render / npm test 三层兜底。
-
-[组件注册表](component-registry.json) · [动画预设](animation-registry.json) · [Gate 规范](docs/governance.md) · [组件纳入规则](docs/governance.md#new-component-onboarding) · [参考优先级](references/README.md) · [覆盖率门禁](scripts/test_coverage.cjs) · [组件纳入门禁](scripts/test_component_onboarding.cjs)
-
-## 版本与边界
-
-核心运行库采用版本锁定。实际内容、素材及叙事由每个项目提供，视觉一致性仍需要参考构图与人工验收。不要将可执行框架误解为无需艺术判断的自动视频生成器。
-
-视觉语言由 Theo-Motion 独立维护，构建无需个人网站。
-
-[测试记录](TEST_RESULTS.md) · 公开版本保留通用运行库，不包含原游戏项目专属素材。
+[品牌规范](docs/brand-system.md) · [ASCII 3D 规范](docs/ascii-art.md) · [IQD 几何规范](docs/geometry.md) · [字体规范](docs/typography.md) · [组件手册](docs/library.md) · [Gate 规范](docs/governance.md) · [质量验收](docs/qa.md) · [测试记录](TEST_RESULTS.md)
