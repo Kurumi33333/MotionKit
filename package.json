@@ -1,0 +1,18 @@
+{
+  "name": "motionkit-gates",
+  "private": true,
+  "version": "1.22.3",
+  "scripts": {
+    "test": "node scripts/test_ascii_density.cjs && node scripts/test_gate.cjs && node scripts/test_geometry.cjs && node scripts/test_brand.cjs && node scripts/test_icons.cjs && node scripts/test_presets.cjs && node scripts/test_anim_presets.cjs && node scripts/test_anim_curves.cjs && node scripts/test_shelf.cjs && node scripts/test_coverage.cjs",
+    "sync:brand": "node scripts/sync-brand.mjs",
+    "build:preview": "node scripts/shelf.cjs --build",
+    "relock": "node scripts/relock.cjs",
+    "picker": "node scripts/shelf.cjs --build",
+    "picker:serve": "node scripts/shelf.cjs --serve",
+    "shelf": "node scripts/shelf.cjs --build"
+  },
+  "dependencies": {
+    "acorn": "8.14.1",
+    "acorn-walk": "8.3.4"
+  }
+}

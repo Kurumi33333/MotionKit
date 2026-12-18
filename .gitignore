@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.venv/
+
+# python
+__pycache__/
+*.py[cod]
+
+# build & render output
+/output/*
+!/output/.gitkeep
+dist/
+coverage/
+
+# generated artifacts (rebuildable)
+*.mp4
+*.storyboard.jpg
+*.gate.json
+examples/**/demo.html
+*.miora
+
+# local / secrets / editor
+.env
+preset-selection.json
+.workbuddy/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,35 @@
+name: Vendor verified CJK fonts
+on:
+  push:
+    paths:
+      - '.github/workflows/vendor-cjk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify pinned fonts
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, hashlib
+          root = pathlib.Path('.')
+          m = json.loads((root/'brand/fallback-fonts.json').read_text())
+          dest = root/'brand/fallback-fonts'
+          dest.mkdir(parents=True, exist_ok=True)
+          for a in m['assets'].values():
+              url = 'https://raw.githubusercontent.com/notofonts/noto-cjk/'+m['commit']+'/'+a['path']
+              data = urllib.request.urlopen(url, timeout=180).read()
+              assert len(data)==a['size_bytes']
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==a['git_blob_sha1']
+              (dest/a['filename']).write_bytes(data)
+          PY
+      - name: Commit verified assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f brand/fallback-fonts/*.otf
+          git diff --cached --quiet || git commit -m "Vendor complete pinned CJK fonts"
+          git push origin HEAD:main

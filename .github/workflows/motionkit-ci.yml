@@ -1,0 +1,76 @@
+name: MotionKit CI
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          npm install
+          python -m pip install -r requirements.txt
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Chromium
+        run: python -m playwright install chromium
+      - name: Syntax checks
+        run: |
+          node --check scripts/gate.cjs
+          node --check scripts/test_gate.cjs
+          node --check scripts/test_geometry.cjs
+          node --check scripts/test_brand.cjs
+          node --check scripts/sync-brand.mjs
+          node --check scripts/preset-picker.cjs
+          node --check scripts/test_presets.cjs
+          node --check scripts/shelf.cjs
+          node --check scripts/test_shelf.cjs
+          node --check scripts/test_coverage.cjs
+          node --check scripts/color-audit.cjs
+          python -m py_compile scripts/build.py scripts/serif_art.py scripts/render.py scripts/fetch_brand_fonts.py scripts/build_preview.py scripts/test_color_coverage.py
+      - name: Unit and governance tests
+        run: npm test
+      - name: Rebuild preview
+        run: |
+          python scripts/build_preview.py
+          git diff --exit-code -- preview/index.html
+          git diff --exit-code -- preview/preset-picker.html
+          python scripts/test_icons_browser.py
+          python scripts/test_color_coverage.py
+      - name: Cache brand fonts
+        uses: actions/cache@v4
+        with:
+          path: .brand-fonts
+          key: motionkit-fonts-${{ runner.os }}-${{ hashFiles('brand/theoryu.tokens.json', 'brand/fallback-fonts.json') }}
+      - name: Fetch brand fonts
+        run: python scripts/fetch_brand_fonts.py
+      - name: Build and render-check all example projects
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/motionkit-example-artifacts
+          for project in examples/*; do
+            [ -d "$project" ] || continue
+            name="$(basename "$project")"
+            out="/tmp/motionkit-example-artifacts/$name"
+            mkdir -p "$out"
+            node scripts/gate.cjs plan "$project"
+            python scripts/build.py "$project" --out "$out/video.html"
+            python scripts/render.py "$out/video.html" --out "$out/video.mp4" --check-only --width 960
+          done
+      - name: Upload validated HTML previews and storyboards
+        uses: actions/upload-artifact@v4
+        with:
+          name: motionkit-example-previews
+          path: /tmp/motionkit-example-artifacts/
+          if-no-files-found: error
+          retention-days: 7

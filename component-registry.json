@@ -1,0 +1,394 @@
+{
+  "version": "1.22.3",
+  "components": {
+    "title_plate": [
+      "drawQuadPlate",
+      "plateCN",
+      "angularPlate"
+    ],
+    "text": [
+      "text",
+      "en",
+      "small",
+      "serifDraw",
+      "steppedCN",
+      "steppedEn"
+    ],
+    "wave_background": [
+      "oceanRibbon",
+      "background"
+    ],
+    "semantic_icon": [
+      "semantic"
+    ],
+    "comparison": [
+      "compare"
+    ],
+    "process": [
+      "flowNodes"
+    ],
+    "object_motion": [
+      "track",
+      "sharedPose",
+      "pathPoint"
+    ],
+    "grid": [
+      "grid"
+    ],
+    "palette": [
+      "swatches"
+    ],
+    "tag": [
+      "pillessTag"
+    ],
+    "brand_background": [
+      "brandBackground",
+      "brandGrid",
+      "asciiDeconstructField"
+    ]
+  },
+  "automatic": [
+    "text",
+    "title_plate",
+    "brand_background",
+    "semantic_icon"
+  ],
+  "aliases": {
+    "text_background": "title_plate",
+    "typography_plate": "title_plate",
+    "normal_text": "text",
+    "wave": "wave_background",
+    "icon": "semantic_icon",
+    "background": "brand_background",
+    "scene_background": "brand_background",
+    "solid_glyph": "semantic_icon"
+  },
+  "primitive": [
+    "rect",
+    "poly",
+    "line",
+    "circ",
+    "clip",
+    "alpha",
+    "image",
+    "withPose",
+    "revealRect",
+    "stagger",
+    "limitedSpring",
+    "S",
+    "ep",
+    "ease",
+    "out",
+    "mix",
+    "clamp",
+    "serifMetrics"
+  ],
+  "semantic_icons": [
+    {
+      "id": 0,
+      "name": "image",
+      "zh": "图像",
+      "en": "IMAGE",
+      "intro": "照片或视觉素材",
+      "whenToUse": "指代图片、照片或视觉素材",
+      "weight": "supporting"
+    },
+    {
+      "id": 1,
+      "name": "nano-banana",
+      "zh": "Nano Banana",
+      "en": "NANO BANANA",
+      "intro": "该工具专属标记",
+      "whenToUse": "只用于代指 Nano Banana，不作通用生成",
+      "weight": "rare"
+    },
+    {
+      "id": 2,
+      "name": "grid",
+      "zh": "网格",
+      "en": "GRID",
+      "intro": "平铺与多格结构",
+      "whenToUse": "章节、布局或多格并列",
+      "weight": "supporting"
+    },
+    {
+      "id": 3,
+      "name": "palette",
+      "zh": "色彩",
+      "en": "PALETTE",
+      "intro": "调色板与配色",
+      "whenToUse": "配色、风格或视觉规范",
+      "weight": "supporting"
+    },
+    {
+      "id": 4,
+      "name": "sequence",
+      "zh": "序列",
+      "en": "SEQUENCE",
+      "intro": "有序帧 / 胶片序列",
+      "whenToUse": "步骤、时间线、帧序列",
+      "weight": "primary"
+    },
+    {
+      "id": 5,
+      "name": "focus",
+      "zh": "聚焦",
+      "en": "FOCUS",
+      "intro": "目标锁定",
+      "whenToUse": "强调重点、聚焦或收敛",
+      "weight": "primary"
+    },
+    {
+      "id": 6,
+      "name": "search",
+      "zh": "搜索",
+      "en": "SEARCH",
+      "intro": "检索与查找",
+      "whenToUse": "检索、探索或输入",
+      "weight": "primary"
+    },
+    {
+      "id": 7,
+      "name": "split",
+      "zh": "拆分",
+      "en": "SPLIT",
+      "intro": "一进多出 / 分支",
+      "whenToUse": "拆分、分发、多路输出",
+      "weight": "primary"
+    },
+    {
+      "id": 8,
+      "name": "result",
+      "zh": "完成",
+      "en": "RESULT",
+      "intro": "确认结果",
+      "whenToUse": "结论、交付或完成态",
+      "weight": "primary"
+    },
+    {
+      "id": 9,
+      "name": "merge",
+      "zh": "合成",
+      "en": "MERGE",
+      "intro": "多进一出 / 汇合",
+      "whenToUse": "汇总、融合、合并",
+      "weight": "primary"
+    },
+    {
+      "id": 10,
+      "name": "transform",
+      "zh": "变换",
+      "en": "TRANSFORM",
+      "intro": "形态改变",
+      "whenToUse": "转换、重编码、变形",
+      "weight": "primary"
+    },
+    {
+      "id": 11,
+      "name": "spectrum",
+      "zh": "频谱",
+      "en": "SPECTRUM",
+      "intro": "频段与幅度",
+      "whenToUse": "频率、信号、分量",
+      "weight": "supporting"
+    },
+    {
+      "id": 12,
+      "name": "layers",
+      "zh": "图层",
+      "en": "LAYERS",
+      "intro": "堆叠与层级",
+      "whenToUse": "层级、叠加、分层结构",
+      "weight": "primary"
+    },
+    {
+      "id": 13,
+      "name": "spatial",
+      "zh": "空间",
+      "en": "SPATIAL",
+      "intro": "三维立体",
+      "whenToUse": "空间、景深、3D",
+      "weight": "primary"
+    },
+    {
+      "id": 14,
+      "name": "output",
+      "zh": "导出",
+      "en": "EXPORT",
+      "intro": "下载与导出文件",
+      "whenToUse": "生成文件、导出资产",
+      "weight": "primary"
+    },
+    {
+      "id": 15,
+      "name": "generate",
+      "zh": "生成资产",
+      "en": "GENERATE",
+      "intro": "创作新内容",
+      "whenToUse": "生成新内容或创意产出",
+      "weight": "primary"
+    },
+    {
+      "id": 16,
+      "name": "decompose",
+      "zh": "信号分解",
+      "en": "DECOMPOSE",
+      "intro": "拆成分量波",
+      "whenToUse": "把整体拆成组成分量",
+      "weight": "primary"
+    }
+  ],
+  "library": {
+    "title_plate": {
+      "title": "Editorial Plate",
+      "zh": "标题底板",
+      "intro": "标题与重点文字背后的独立四边形底板。",
+      "where": "章节标题 / 封面主标题 / 重点句底板",
+      "weight": "required",
+      "whenToUse": "需要承载标题或强调文案时，由底板组件默认绘制。",
+      "avoid": "不要再用矩形或多边形手画第二块底板；底板宽不超过高的 3 倍，标题最多 5 字。",
+      "source": [
+        "runtime/geometry.js",
+        "runtime/components.js"
+      ],
+      "shelf": "covered"
+    },
+    "text": {
+      "title": "Editorial Type",
+      "zh": "排版文本",
+      "intro": "统一字体、字阶与基线。",
+      "where": "所有标题 / 正文 / 编号 / 标签",
+      "weight": "required",
+      "whenToUse": "任何要显示的文字。",
+      "avoid": "不要绕过运行时直接绘制文字或更换字体。",
+      "source": [
+        "runtime/typography.js",
+        "runtime/serif.js"
+      ],
+      "shelf": "covered"
+    },
+    "wave_background": {
+      "title": "Wave Background",
+      "zh": "波场背景",
+      "intro": "层叠 Ocean 波场，随章节改变重心与方向。",
+      "where": "Ocean 预设的整片背景",
+      "weight": "supporting",
+      "whenToUse": "作品背景选定层叠波场时由背景场自动调用。",
+      "avoid": "不要与其他背景混用或在循环中切换。",
+      "source": [
+        "runtime/ocean.js"
+      ],
+      "shelf": "covered"
+    },
+    "semantic_icon": {
+      "title": "Semantic Glyph",
+      "zh": "语义图标",
+      "intro": "无底板的解构图标，深浅底通用。",
+      "where": "章节图标 / 图例 / 指标徽章",
+      "weight": "required",
+      "whenToUse": "需要一个符号指代概念时，按图标语义挑选。",
+      "avoid": "不要用外部图标库或自绘符号替代。",
+      "source": [
+        "runtime/icons.js"
+      ],
+      "shelf": "covered"
+    },
+    "comparison": {
+      "title": "Comparison",
+      "zh": "对比构图",
+      "intro": "两栏或多栏并列对照。",
+      "where": "A/B 对比 / 前后对照章节",
+      "weight": "supporting",
+      "whenToUse": "内容天然是两方对照。",
+      "avoid": "不要用于线性流程。",
+      "source": [
+        "runtime/grammar.js"
+      ],
+      "shelf": "component"
+    },
+    "process": {
+      "title": "Process",
+      "zh": "流程节点",
+      "intro": "偏排版的顺序或分支流程节点。",
+      "where": "步骤 / 管线 / 因果链章节",
+      "weight": "supporting",
+      "whenToUse": "内容是顺序或分支流程。",
+      "avoid": "不要用于并列对比。",
+      "source": [
+        "runtime/grammar.js"
+      ],
+      "shelf": "component"
+    },
+    "object_motion": {
+      "title": "Object Motion",
+      "zh": "物体运动",
+      "intro": "沿关键帧轨道运动的物体。",
+      "where": "说明性物体沿路径运动",
+      "weight": "supporting",
+      "whenToUse": "需要物体沿明确轨道移动或变形。",
+      "avoid": "不要手写 easing 或正弦漂移替代。",
+      "source": [
+        "runtime/components.js"
+      ],
+      "shelf": "object"
+    },
+    "grid": {
+      "title": "Grid",
+      "zh": "网格线",
+      "intro": "细线网格，建立空间秩序与参考系。",
+      "where": "几何演示 / 空间结构底图",
+      "weight": "supporting",
+      "whenToUse": "需要表达坐标、布局或空间秩序。",
+      "avoid": "不要当背景纹理铺满正文。",
+      "source": [
+        "runtime/components.js"
+      ],
+      "shelf": "component"
+    },
+    "palette": {
+      "title": "Swatches",
+      "zh": "色板",
+      "intro": "一排品牌色块。",
+      "where": "设计系统 / 配色说明章节",
+      "weight": "rare",
+      "whenToUse": "主题就是色彩或设计规范。",
+      "avoid": "不要用于列表或进度指示。",
+      "source": [
+        "runtime/components.js"
+      ],
+      "shelf": "component"
+    },
+    "tag": {
+      "title": "Plate Tag",
+      "zh": "标签",
+      "intro": "切角底的小号文字标签，无圆角。",
+      "where": "章节标注 / 卡片角标",
+      "weight": "supporting",
+      "whenToUse": "需要一个小号文字标签时。",
+      "avoid": "不要代替标题底板或按钮。",
+      "source": [
+        "runtime/components.js"
+      ],
+      "shelf": "component"
+    },
+    "brand_background": {
+      "title": "Background Field",
+      "zh": "背景场",
+      "intro": "按预设绘制的整片背景。",
+      "where": "整部作品的背景层",
+      "weight": "required",
+      "whenToUse": "由作品配置或预设选择结果选定后自动绘制。",
+      "avoid": "一个作品只选一个背景，不混用、不中途切换。",
+      "source": [
+        "runtime/brand-backgrounds.js"
+      ],
+      "shelf": "covered"
+    }
+  },
+  "weight_legend": {
+    "required": "自动 / 必用",
+    "primary": "按语义首选",
+    "supporting": "配合使用",
+    "rare": "少见 / 特定主题"
+  }
+}

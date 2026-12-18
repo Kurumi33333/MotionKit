@@ -1,0 +1,75 @@
+/* Generated from local brand/theoryu.tokens.json. */
+@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Theoryu Editorial";src:url("../.brand-fonts/theo-editorial-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+--brand-cyan:#42E8FF;
+--brand-cobalt:#245BCF;
+--brand-ultramarine:#2409A8;
+--brand-frost:#EAF7FF;
+--surface:color-mix(in srgb,var(--brand-cyan) 85%,var(--brand-cobalt));
+--pale:color-mix(in srgb,var(--brand-cyan) 64%,var(--brand-cobalt));
+--ink:var(--brand-ultramarine);
+--quiet:color-mix(in srgb,var(--brand-ultramarine) 89%,var(--brand-cobalt));
+--cobalt:var(--brand-cobalt);
+--cobalt-strong:color-mix(in srgb,var(--brand-cobalt) 40%,var(--brand-ultramarine));
+--depth:var(--brand-ultramarine);
+--abyss:var(--depth);
+--water:var(--brand-cyan);
+--ocean-mid:color-mix(in srgb,var(--brand-cyan) 26%,var(--brand-cobalt));
+--ice:var(--brand-cyan);
+--on-depth:var(--brand-frost);
+--on-depth-quiet:color-mix(in srgb,var(--brand-frost) 91%,var(--brand-cobalt));
+--line:color-mix(in srgb,var(--brand-ultramarine) 64%,transparent);
+--line-depth:color-mix(in srgb,var(--brand-cyan) 53%,transparent);
+--focus-on-depth:var(--brand-frost);
+--hover-on-depth:color-mix(in srgb,var(--brand-cobalt) 67%,var(--brand-ultramarine));
+--plate-stock:var(--cobalt-strong);
+--plate-face:color-mix(in srgb,var(--brand-cobalt) 26%,var(--brand-ultramarine));
+--plate-cut:color-mix(in srgb,var(--brand-cyan) 53%,var(--brand-cobalt));
+--plate-signal:var(--brand-cyan);
+--plate-paper:var(--surface);
+--edge-ice:var(--brand-frost);
+--edge-blue:color-mix(in srgb,var(--brand-cyan) 73%,var(--brand-cobalt));
+--ink-shadow:color-mix(in srgb,var(--brand-ultramarine) 63%,transparent);
+--heat-surface:color-mix(in srgb,var(--brand-cyan) 92%,var(--brand-cobalt));
+--heat-foreground:var(--ink);
+--heat-muted:var(--quiet);
+--heat-border:var(--line);
+--dive:linear-gradient(169deg,var(--water),var(--cobalt) 46%,var(--depth));
+--work-water:linear-gradient(153deg,var(--cobalt-strong),var(--cobalt) 43%,var(--depth) 94%);
+--contact-water:linear-gradient(146deg,var(--cobalt),var(--depth) 75%);
+--shape-cut:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);
+--shape-tab:polygon(0 12%,100% 0,calc(100% - 22px) 93%,0 100%);
+--focus-width:2px;
+--hit:max(44px, 2.75rem);
+--text-meta:.875rem;
+--text-control:1rem;
+--text-body:1.0625rem;
+--text-emphasis:1.1875rem;
+--text-wordmark:clamp(1.43rem,2.2vw,1.8rem);
+--text-card:clamp(1.5rem,3.5vw,3.25rem);
+--text-dialog:clamp(1.8rem,5vw,4.125rem);
+--text-title:clamp(2.56rem,5.7vw,5.56rem);
+--text-hero:clamp(3.68rem,min(8.15vw,13.3vh),7.69rem);
+--leading-compact:1.26;
+--leading-body:1.63;
+--type:"Theoryu Editorial","Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif;
+--motion-feedback:140ms;
+--motion-wash:.42s;
+--motion-refraction:.56s;
+--motion-float:.88s;
+--ease-feedback:cubic-bezier(.2,.72,.18,1);
+--display:var(--type);
+--canvas:var(--depth);
+--canvas-work:var(--work-water);
+--canvas-contact:var(--contact-water);
+--on-canvas:var(--on-depth);
+--on-canvas-quiet:var(--on-depth-quiet);
+--line-canvas:var(--line-depth);
+--accent:var(--brand-cyan);
+--accent-soft:var(--pale);
+--accent-fill:var(--surface);
+--page:min(100% - 100px, 1320px);--page-max:1320px;--page-gutter:50px;--mono:var(--type);--sans:var(--type);--heading:var(--display);
+}
+@font-face{font-family:"Noto Serif CJK SC";src:url("../brand/fallback-fonts/noto-serif-cjk-sc-regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif CJK SC";src:url("../brand/fallback-fonts/noto-serif-cjk-sc-bold.otf") format("opentype");font-weight:700;font-display:swap}

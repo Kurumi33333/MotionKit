@@ -1,0 +1,6 @@
+* text=auto
+runtime/* text eol=lf
+scripts/* text eol=lf
+component-registry.json text eol=lf
+*.otf binary
+*.woff2 binary

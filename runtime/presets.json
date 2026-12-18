@@ -1,0 +1,37 @@
+{
+  "default": "ascii-deconstruct",
+  "backgrounds": [
+    {
+      "id": "ascii-deconstruct",
+      "family": "ascii",
+      "name": "ASCII 3D / DECK",
+      "zh": "塔罗牌组",
+      "short": "五张牌在字符场聚散，扇面开合。",
+      "weight": "default",
+      "tagline": "五张悬浮塔罗牌在 192×104 字符场里聚拢散开、推近拉远、扇面收束展开；全通道 spring。",
+      "bestFor": ["秩序与聚散", "选择 / 牌面 / 策略", "抽象概念的结构化演示"],
+      "avoid": ["流体、波浪、连续渐变类主题"],
+      "engine": "runtime/ascii-art.js",
+      "scene": "DECK",
+      "density": "192×104",
+      "cycle": 12,
+      "phases": 9
+    },
+    {
+      "id": "ocean",
+      "family": "ocean",
+      "name": "OCEAN / FLOW",
+      "zh": "层叠波场",
+      "short": "层叠波场，随章节转向、连续变化。",
+      "weight": "alternate",
+      "tagline": "层叠流动的波场，随章节改变重心与方向；适合连续变化的过程。",
+      "bestFor": ["流体 / 波浪 / 节奏", "渐变、过程、生成与传播"],
+      "avoid": ["需要清晰物体轮廓、牌面或机械结构的主题"],
+      "engine": "runtime/ocean.js",
+      "scene": "oceanRibbon",
+      "density": "vector",
+      "cycle": null,
+      "phases": null
+    }
+  ]
+}
