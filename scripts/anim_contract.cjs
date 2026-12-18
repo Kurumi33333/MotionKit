@@ -5,6 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
+const { inventory } = require("./runtime_inventory.cjs");
 const tokens = JSON.parse(read("runtime/tokens.json"));
 
 const SAMPLE_TIMES = [-0.1, 0, 0.01, 0.03, 0.05, 0.08, 0.12, 0.16, 0.2, 0.28, 0.4, 0.6, 0.9];
@@ -37,7 +38,9 @@ const contract = {
   },
   sampleTimes: SAMPLE_TIMES,
   spring: SAMPLE_TIMES.map(t => api.springResponse(t, spring.stiffness, spring.damping, spring.mass)),
-  limited: SAMPLE_TIMES.map(t => api.limitedSpring(t))
+  limited: SAMPLE_TIMES.map(t => api.limitedSpring(t)),
+  // Component onboarding contract: registered APIs must exist, every runtime function must be registered or whitelisted.
+  inventory: inventory()
 };
 
 if (require.main === module) console.log(JSON.stringify(contract));

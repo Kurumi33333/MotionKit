@@ -17,5 +17,6 @@
 | Determinism | Frame A → B → A matches PNG hash; no browser errors |
 | Export | ffprobe confirms H.264, 1920×1440, 60fps and expected frame count |
 | Coverage | `scripts/test_coverage.cjs`: every runtime function is registered or explicitly whitelisted as internal, every runtime module is bundled, every displayed manifest section maps to a shelf section, and every displayed color/type/rhythm entry is rendered in the generated repository page |
+| Component onboarding | `scripts/test_component_onboarding.cjs` (npm test): every registered API is a top-level runtime function owned by one role (never also internal), no unregistered runtime function, complete `library` metadata for every role including `covered`, valid `shelf`/`weight`/`source` and no copy leaks, no alias/retired/primitive collisions, one preview demo per component/object role that calls runtime APIs, and every repo component-plan declares unregistered roles as `onboarding:"prototype-only"`. `gate.cjs` BLOCKs undeclared new roles; `render.py` re-checks the artifact registry, runtime API presence and runtime inventory and writes prototype-only elements to `*.gate.json → onboarding` |
 
 Inspect first/last frames and every chapter boundary at ±0.2s and ±0.6s. Automated samples do not establish perceptual quality. Run npm test, sync the brand before production, and inspect the generated HTML.

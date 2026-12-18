@@ -21,33 +21,19 @@ const dom = fresh.split("<script>")[0];
 const visibleText = dom.slice(dom.indexOf("<body")).replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").replace(/\s+/g, " ").trim();
 
 // 1. Runtime functions: registered API or explicit internal helper with a reason.
-const INTERNAL = {
-  "brand-backgrounds.js": { brandBackgroundMode: "resolves the one background state for a work" },
-  "draw.js": { springResponse: "shared spring step-response evaluator for the motion curve token" },
-  "components.js": {
-    arrow: "internal route arrow used by compare / flowNodes; retired from the public library",
-    chapterAt: "timeline lookup used by the chapter header and footer",
-    header: "chapter chrome composition (index, stepped title, plate, icon) called by the boot render loop"
-  },
-  "engine.js": { load: "asset loader for the video boot script" },
-  "geometry.js": { titlePlateLimits: "reads the title plate limits token for the runtime guard" },
-  "governance.js": { element: "element scope wrapper", traceAPI: "audit trace recorder", installTrace: "audit wrapper installer" },
-  "grammar.js": { morphPolygon: "retired public helper kept internal", spriteFrame: "retired public helper kept internal" },
-  "icons.js": { resolveSemanticIcon: "resolves an icon name or legacy numeric id" },
-  "ocean.js": { oceanPose: "wave pose interpolation behind oceanRibbon" },
-  "typography.js": { poseAt: "stepped pose lookup behind steppedEn / steppedCN" }
-};
+// The allowlist lives once in runtime_inventory.cjs (shared with render.py via anim_contract.cjs).
+const { INTERNAL, runtimeFiles: listRuntimeFiles, functionNames } = require("./runtime_inventory.cjs");
 const registered = new Set([
   ...Object.values(registry.components).flat(),
   ...registry.primitive,
   ...registry.semantic_icons.map(item => item.name),
   ...animationRegistry.animations.map(item => item.api)
 ]);
-const runtimeFiles = fs.readdirSync(path.join(root, "runtime")).filter(file => file.endsWith(".js") && file !== "tokens.js");
+const runtimeFiles = listRuntimeFiles();
 const seenInternal = new Set();
 for (const file of runtimeFiles) {
   const source = read("runtime/" + file);
-  const names = [...source.matchAll(/^function\s+([A-Za-z0-9_$]+)/gm)].map(match => match[1]);
+  const names = functionNames(source);
   for (const name of names) {
     if (registered.has(name)) continue;
     const allow = INTERNAL[file] || {};

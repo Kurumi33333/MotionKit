@@ -5,7 +5,8 @@
       "role": "concept_visual",
       "mode": "new",
       "reason": "Subject-specific explanatory circle; no existing complete concept component",
-      "dependencies": []
+      "dependencies": [],
+      "onboarding": "prototype-only"
     },
     {
       "id": "label",

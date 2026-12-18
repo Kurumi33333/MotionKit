@@ -109,9 +109,10 @@ Theo-Motion/                          # 根目录 = Agent Skill 包 + 四库一 
 ├── runtime/                          # 【预设库】背景与组件：presets.json = 预设目录、ascii-art.js = ASCII 3D / DECK、ocean.js …
 ├── brand/ · templates/               # 【素材库】Logo/字体/品牌 Token、项目模板；动效数值锚点在 runtime/tokens.json → motion.ascii3d
 ├── docs/ · references/ · preview/ · examples/   # 【参考库】规范 Design MD、视觉参考、活体预览（preview/preset-picker.html 选择器）、参考作品
-├── scripts/                          # 【Gate】门禁与自检：ascii-density-gate.cjs、preset-picker.cjs、test_*.cjs（含覆盖率门禁 test_coverage.cjs）、build/render/relock
+├── scripts/                          # 【Gate】门禁与自检：ascii-density-gate.cjs、preset-picker.cjs、test_*.cjs（含覆盖率 test_coverage.cjs、组件纳入 test_component_onboarding.cjs）、build/render/relock
 ├── component-registry.json · animation-registry.json   # 组件注册表 · 动画预设注册表
 ├── style-lock.json                   # 运行库 SHA-256 校验
+├── output/                           # 渲染产物输出目录（内容不入库，仅保留 .gitkeep）
 └── package.json                      # npm test / sync:brand / build:preview / picker:serve
 ```
 
@@ -141,9 +142,9 @@ Theo-Motion 的本地 brand/theoryu.tokens.json 是唯一视觉规范来源；�
 
 ## Agent Consistency / 强制复用 Gate
 
-先规划，再编码，再渲染验收。已有组件必须复用；缺失能力可以创新并标为 REVIEW，而非一律禁止。
+先规划，再编码，再渲染验收。已有组件必须复用；缺失能力走两档：项目内原型必须在 `component-plan.json` 声明 `onboarding: "prototype-only"`（REVIEW，永不入库），入库组件按 [组件纳入规则](docs/governance.md#new-component-onboarding) 登记并由 gate / render / npm test 三层兜底。
 
-[组件注册表](component-registry.json) · [动画预设](animation-registry.json) · [Gate 规范](docs/governance.md) · [参考优先级](references/README.md) · [覆盖率门禁](scripts/test_coverage.cjs)
+[组件注册表](component-registry.json) · [动画预设](animation-registry.json) · [Gate 规范](docs/governance.md) · [组件纳入规则](docs/governance.md#new-component-onboarding) · [参考优先级](references/README.md) · [覆盖率门禁](scripts/test_coverage.cjs) · [组件纳入门禁](scripts/test_component_onboarding.cjs)
 
 ## 版本与边界
 

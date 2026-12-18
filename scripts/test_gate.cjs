@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),{check}=require('./gate.cjs');
 const job={style:'geometry-plates'};
 const reuse={elements:[{id:'p',role:'title_plate',mode:'reuse',api:'drawQuadPlate'}]};
-const novel={elements:[{id:'input',role:'input_field',mode:'new',reason:'No existing input field',dependencies:['title_plate','text']}]};
+const novel={elements:[{id:'input',role:'input_field',mode:'new',onboarding:'prototype-only',reason:'No existing input field',dependencies:['title_plate','text']}]};
 const cases=[
  ['reuse',reuse,"function drawContent(t){element('p',()=>drawQuadPlate(0,0,100,50))}",'PASS'],
  ['missing reuse',reuse,"function drawContent(t){element('p',()=>rect(0,0,100,50,paper))}",'BLOCK'],
@@ -17,6 +17,20 @@ const cases=[
 for(const [name,plan,source,want,j] of cases){const got=check(j||job,source,plan);assert.equal(got.status,want,name+JSON.stringify(got));console.log('PASS '+name)}
 assert.equal(check(job,'',{elements:[{id:'p',role:'text_background',mode:'new',reason:'custom',dependencies:[]}]},'plan').status,'BLOCK');
 console.log('PASS planning alias reuse');
+
+// New-role onboarding: an unregistered role must be an explicit project-local prototype.
+const noDecl={elements:[{id:'input',role:'input_field',mode:'new',reason:'No existing input field',dependencies:['title_plate','text']}]};
+const missing=check(job,"function drawContent(t){element('input',()=>{drawQuadPlate(0,0,100,50);text('a',10,10,20)})}",noDecl);
+assert.equal(missing.status,'BLOCK');assert(missing.issues.some(i=>i.code==='ONBOARDING_DECLARATION'),'missing onboarding declaration must BLOCK');
+const wrongDecl={elements:[{id:'input',role:'input_field',mode:'new',onboarding:'registered',reason:'No existing input field',dependencies:['title_plate','text']}]};
+assert.equal(check(job,'',wrongDecl,'plan').status,'BLOCK','onboarding must be exactly prototype-only');
+const planned=check(job,'',novel,'plan');
+assert.equal(planned.status,'REVIEW');
+assert.equal(planned.onboarding.length,1);assert.equal(planned.onboarding[0].id,'input');assert.equal(planned.onboarding[0].action,'prototype-only');assert.equal(planned.onboarding[0].library,false,'gate must echo the prototype-only onboarding status');
+assert.equal(check(job,"function drawContent(t){element('input',()=>{drawQuadPlate(0,0,100,50);text('a',10,10,20)})}",novel).onboarding[0].library,false,'code gate must echo onboarding');
+const emptyRole=check(job,'',{elements:[{id:'x',mode:'new',onboarding:'prototype-only',reason:'x',dependencies:[]}]},'plan');
+assert.equal(emptyRole.status,'BLOCK');assert(emptyRole.issues.some(i=>i.code==='ROLE_REQUIRED'),'role is required');
+console.log('PASS new-role onboarding declaration');
 
 const iconPlan={elements:[{id:'g',role:'semantic_icon',mode:'reuse',api:'semantic'}]};
 assert.equal(check({...job,chapters:[{zh:'查找',icon:'nonsense'}]},'',iconPlan,'plan').status,'BLOCK');

@@ -10,6 +10,21 @@ The shared ASCII background is checked on every plan/code Gate run. A field belo
 
 Text is bounded by `brand/theoryu.tokens.json` → `typography.gate` (`minFontPx`, `maxCharsPerLine`, `maxCharsPerFrame`, `maxTextRunsPerFrame`). `gate.cjs` BLOCKs text calls whose literal font size is below `minFontPx`, literal strings longer than `maxCharsPerLine` and chapter `en` titles longer than `maxCharsPerLine`. `render.py` wraps `serifDraw` on the built page, records every text run of every sampled frame, and fails when a frame drops below `minFontPx` or exceeds the per-frame character / text-run budget; the measured maxima are written to `*.gate.json` under `text_gate`. Keep secondary labels on `small()` (19px) and draw readouts directly on the canvas instead of nesting card panels.
 
+## New component onboarding
+
+Two tiers, never mixed:
+
+- **Project-local prototype** — a role that is not in `component-registry.json` must declare `mode:"new"`, `reason`, `dependencies` and `onboarding:"prototype-only"` in `component-plan.json`. `gate.cjs` returns REVIEW with an `onboarding` echo (`library:false`) and BLOCKs a missing or different declaration (`ONBOARDING_DECLARATION`); `render.py` records the same list under `*.gate.json → onboarding.prototype_only` and prints an `ONBOARDING:` line. It never enters the shelf or the library.
+- **Shared library component** — register it, then plan the project as `mode:"reuse"` with its registered API. Every item below is mandatory; `scripts/test_component_onboarding.cjs` (part of `npm test`) fails when one is missing:
+  1. Top-level runtime function(s) in `runtime/<module>.js`; an API belongs to one role only; an API cannot also be an internal helper.
+  2. `component-registry.json`: `components[role] = [api, ...]` plus `library[role] = {title, zh, intro, where, weight, whenToUse, avoid, source, shelf}` for every role — `covered` roles need the same metadata. `shelf` is `component`, `object` or `covered`; `weight` is in `weight_legend`; every `source` file exists; copy must not leak API or file names.
+  3. No collision with retired roles (`sprite_sequence`, `polygon_morph`, `arrow`), aliases, primitives or another role's API.
+  4. `preview/template.html` `/* DEMOS_BEGIN */ … /* DEMOS_END */` carries a demo for every `component` / `object` role and none for `covered` roles; each demo calls runtime APIs. The shelf collects the role automatically — regenerate with `npm run build:preview`.
+  5. `scripts/runtime_inventory.cjs` stays clean: every runtime top-level function is registered or listed in `INTERNAL` with a reason, and every registered API exists.
+  6. Bump `package.json`, run `npm run relock`, `npm run build:preview` and `npm test`; when the change reaches a video, also run `gate plan` / `code`, `build.py` and `render.py --check-only` on an example.
+
+Fallback chain: `gate.cjs` blocks undeclared new roles in plan and code → `render.py` re-checks the built artifact (artifact registry identical to the repository, every registered API is a runtime function in the artifact, runtime inventory clean, prototype-only elements listed in `*.gate.json`) → `test_component_onboarding.cjs` checks registry, metadata, demos and plans in `npm test` → CI runs the same suite on every push. A missing or invented role is always BLOCK.
+
 ## Commands
 ```sh
 npm install
@@ -21,4 +36,4 @@ python scripts/build.py PROJECT --out PROJECT/video.html
 python scripts/render.py PROJECT/video.html --out PROJECT/video.mp4 --check-only --width 960
 ```
 
-Plan JSON declares id, role, mode, api for reuse; reason and dependencies for new. Use one literal element(id, inline callback) scope per logical element. Runtime automatically handles the default header/background; no plan entry needed for these automatic elements. Every custom drawing belongs to a scope. Use the registry's exact role names. New roles require human/visual review of semantic overlap and dependencies. Gate checks AST, scope, known role matching, declared dependencies, raw canvas drawing/text, literal hex colors, sampled actual calls, and the shared ASCII density contract. It cannot infer arbitrary visual intent, prove a call painted visible pixels, prevent deliberate obfuscation or detect every undeclared dependency. Do not treat PASS as aesthetic approval. Review code and rendered results. A new component enters the shared library only after explicit approval, test and versioned lock update.
+Plan JSON declares id, role, mode, api for reuse; reason, dependencies and `onboarding: "prototype-only"` for new. Use one literal element(id, inline callback) scope per logical element. Runtime automatically handles the default header/background; no plan entry needed for these automatic elements. Every custom drawing belongs to a scope. Use the registry's exact role names. New roles require human/visual review of semantic overlap and dependencies. Gate checks AST, scope, known role matching, declared dependencies, raw canvas drawing/text, literal hex colors, sampled actual calls, onboarding declarations and the shared ASCII density contract. It cannot infer arbitrary visual intent, prove a call painted visible pixels, prevent deliberate obfuscation or detect every undeclared dependency. Do not treat PASS as aesthetic approval. Review code and rendered results. A new component enters the shared library only after explicit approval, test and versioned lock update.

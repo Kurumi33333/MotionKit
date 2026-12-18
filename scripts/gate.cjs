@@ -45,18 +45,21 @@ function check(job,source,plan,mode='code'){
  for(const e of plan.elements){
   if(!e||typeof e.id!=='string'||!e.id||ids.has(e.id)){fail('ELEMENT_ID','Each element needs a unique id');continue}
   ids.add(e.id);byId.set(e.id,e);
+  if(typeof e.role!=='string'||!e.role.trim()){fail('ROLE_REQUIRED',e.id+': role must be a registered role name, a registered alias, or a new role declared mode:"new"');continue}
   const role=canonical(e.role),known=Object.hasOwn(reg.components,role);
   if(known){
    if(e.mode!=='reuse'||!reg.components[role].includes(e.api))fail('REUSE_REQUIRED',e.id+': '+role+' must use '+reg.components[role].join(' / '));
   }else{
    if(e.mode!=='new'||typeof e.reason!=='string'||!e.reason.trim()||!Array.isArray(e.dependencies))fail('NOVELTY_DECLARATION',e.id+': declare new capability, reason and dependencies');
-   else review.push({id:e.id,reason:e.reason});
+   if(e.mode==='new'&&e.onboarding!=='prototype-only')fail('ONBOARDING_DECLARATION',e.id+': role "'+e.role+'" is not in component-registry.json. Pick one: (a) declare onboarding:"prototype-only" for a project-local prototype that never enters the shared library; (b) register the role in the library (runtime function, component-registry.json components + library, preview DEMOS demo, unregistered-function rule, npm run relock, version bump) and plan it as mode:"reuse" with its API; (c) reuse an existing role');
+   if(e.mode==='new'&&e.onboarding==='prototype-only'&&typeof e.reason==='string'&&e.reason.trim()&&Array.isArray(e.dependencies))review.push({id:e.id,role:e.role,reason:e.reason,onboarding:'prototype-only',library:false});
    for(const d of e.dependencies||[]){if(!reg.components[canonical(d)])fail('UNKNOWN_DEPENDENCY',e.id+': '+d)}
   }
  }
  if(job.style!=='geometry-plates')fail('PROFILE','New projects must use geometry-plates');
- if(mode==='plan')return {status:issues.length?'BLOCK':review.length?'REVIEW':'PASS',issues,review};
- let ast;try{ast=acorn.parse(source,{ecmaVersion:'latest',sourceType:'script',locations:true})}catch(e){fail('PARSE',e.message);return {status:'BLOCK',issues,review}}
+ const onboarding=review.map(r=>({id:r.id,role:r.role,action:r.onboarding,library:false,hint:'project-local prototype; not collected on the shelf; register it in the shared library (runtime function + component-registry.json components/library + preview DEMOS demo + unregistered-function rule + relock + version bump) before another work can reuse it'}));
+ if(mode==='plan')return {status:issues.length?'BLOCK':review.length?'REVIEW':'PASS',issues,review,onboarding};
+ let ast;try{ast=acorn.parse(source,{ecmaVersion:'latest',sourceType:'script',locations:true})}catch(e){fail('PARSE',e.message);return {status:'BLOCK',issues,review,onboarding}}
  const approved=new Set(Object.values(reg.components).flat()),seen=new Map(),scopeNodes=new Set(),parents=new Map();
  const TEXT_API={text:{str:0,size:3},en:{str:0,size:3},small:{str:0,size:null},steppedEn:{str:0,size:3},steppedCN:{str:0,size:3},plateCN:{str:0,size:3},pillessTag:{str:0,size:null}};
  const reserved=new Set([...approved,...reg.primitive,'element','drawContent','TOKENS','JOB','ASSETS','c','cv','W','H','D','T','SERIF_ART','QUAD_GEOMETRY','window','document']);
@@ -105,7 +108,7 @@ function check(job,source,plan,mode='code'){
   if(n.type==='Literal'&&typeof n.value==='string'&&/^#[0-9a-f]{3,8}$/i.test(n.value))fail('RAW_COLOR','Use TOKENS.colors instead of '+n.value);
  });
  for(const id of ids)if(!seen.has(id))fail('MISSING_SCOPE',id+' is planned but not implemented');
- return {status:issues.length?'BLOCK':review.length?'REVIEW':'PASS',issues,review,source_sha256:digest(source),plan_sha256:digest(JSON.stringify(plan)),job_sha256:digest(JSON.stringify(job))};
+ return {status:issues.length?'BLOCK':review.length?'REVIEW':'PASS',issues,review,onboarding,source_sha256:digest(source),plan_sha256:digest(JSON.stringify(plan)),job_sha256:digest(JSON.stringify(job))};
 }
 module.exports={check};
 if(require.main===module){

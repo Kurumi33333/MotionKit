@@ -35,6 +35,11 @@ jobs:
           node --check scripts/test_presets.cjs
           node --check scripts/shelf.cjs
           node --check scripts/test_shelf.cjs
+          node --check scripts/runtime_inventory.cjs
+          node --check scripts/anim_contract.cjs
+          node --check scripts/test_anim_presets.cjs
+          node --check scripts/test_anim_curves.cjs
+          node --check scripts/test_component_onboarding.cjs
           node --check scripts/test_coverage.cjs
           node --check scripts/color-audit.cjs
           python -m py_compile scripts/build.py scripts/serif_art.py scripts/render.py scripts/fetch_brand_fonts.py scripts/build_preview.py scripts/test_color_coverage.py

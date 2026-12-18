@@ -5,14 +5,16 @@
       "role": "composite_waveform",
       "mode": "new",
       "reason": "Topic-specific composite signal curve that persists from the opening reveal through decomposition and final rebuild.",
-      "dependencies": []
+      "dependencies": [],
+      "onboarding": "prototype-only"
     },
     {
       "id": "component_waves_2",
       "role": "sine_components",
       "mode": "new",
       "reason": "Three independent pure sine lanes are specific to this Fourier explanation; the shared library has no parameterised sine-lane component.",
-      "dependencies": []
+      "dependencies": [],
+      "onboarding": "prototype-only"
     },
     {
       "id": "lane_labels",
@@ -39,7 +41,8 @@
       "reason": "Fourier-specific frequency-domain chart; its labels and axes reuse registered text API.",
       "dependencies": [
         "text"
-      ]
+      ],
+      "onboarding": "prototype-only"
     },
     {
       "id": "transform_note",
@@ -48,7 +51,8 @@
       "reason": "Compact annotation connecting the input waveform to the spectrum; reuses text API.",
       "dependencies": [
         "text"
-      ]
+      ],
+      "onboarding": "prototype-only"
     },
     {
       "id": "caption",

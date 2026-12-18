@@ -25,8 +25,9 @@ assert.deepEqual(
 );
 assert.equal(model.stats.components, model.components.length);
 assert.equal(model.stats.objects, model.objects.length);
-assert.equal(model.stats.components, 5, "component grid holds comparison, process, grid, palette and tag");
-assert.equal(model.stats.objects, 1, "object motion gets its own section");
+// Counts derive from the registry shelf placement, so registering a new component does not require editing this test.
+assert.equal(model.stats.components, Object.keys(registry.components).filter(role => registry.library[role].shelf === "component").length, "component grid must collect every component-shelf role");
+assert.equal(model.stats.objects, Object.keys(registry.components).filter(role => registry.library[role].shelf === "object").length, "object motion section must collect every object-shelf role");
 assert.equal(model.stats.icons, registry.semantic_icons.length, "shelf must collect every icon");
 assert.equal(model.stats.primitives, registry.primitive.length, "shelf must collect every primitive");
 assert.equal(model.stats.easings, model.easings.length, "shelf must collect every motion curve");

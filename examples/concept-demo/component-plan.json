@@ -7,7 +7,8 @@
       "reason": "Algorithm-specific search array with persistent values and elimination state",
       "dependencies": [
         "text"
-      ]
+      ],
+      "onboarding": "prototype-only"
     },
     {
       "id": "target",
@@ -20,7 +21,8 @@
       "role": "pointer_marker",
       "mode": "new",
       "reason": "Binary-search callout pointer; the former arrow component is retired from the library.",
-      "dependencies": []
+      "dependencies": [],
+      "onboarding": "prototype-only"
     },
     {
       "id": "explanation",

@@ -1,5 +1,5 @@
 {
-  "version": "1.22.3",
+  "version": "1.23.0",
   "sha256": {
     "runtime/boot.js": "ae6daa26ddcfd23f055839c66ce561e48f1d1b0c277fe2ed8fefcfd527ed8915",
     "runtime/components.js": "97b1a0c53ec8f1d06af387cd61e999880f2aa2345275d5dc94baddc980fa4192",
@@ -13,13 +13,13 @@
     "runtime/serif.js": "95154a3b79990d8d1b393c09680f1d31568a2d80e116c95d282d16e96ef73f69",
     "scripts/serif_art.py": "68abdce3c9327c7244e443ce3eed59bdf170b2b673013fe78a1c5e4081f76d7a",
     "runtime/governance.js": "6343e57a6ff9f8586705525b7f78b230a45efcf43eec654467bc7ff8e82bb9a6",
-    "component-registry.json": "a437cf54ddeeeb59431fddaa4f627751f31aa05f60cddecbfea5d60f48b924ac",
-    "animation-registry.json": "47e227ab192bfc8aa3b6ad16f71273281d8de26858f4589689611854ba084982",
-    "scripts/gate.cjs": "15d57aa184569e6e0ae4dcf6b674e18187f412e17711608cb79f480cc4e55dc6",
-    "scripts/render.py": "8f8f25529309934c978a5d440131f2cf065bf62d3890e5f1ac40dfaca83a0a12",
+    "component-registry.json": "5e7c6fbf0a2202e37ed1979144bace7e66c12dd098022bc8680486b0276aa5dd",
+    "animation-registry.json": "3b8f397ef8c9892f24671741d6265624e07150e3fd6e25e59edfccd3e31ab82d",
+    "scripts/gate.cjs": "1a173a707d62588697c59146b3256639fc2f1d7ffd6319f666ab1546a17414f8",
+    "scripts/render.py": "1bf4bc498c981e925bcbef4472c6af44686ff84fef5d3db3cfc960750cdb5b0e",
     "brand/theoryu.tokens.json": "7161af5ba8ce911837d0c8d19b068e60c92423347a8fc549a2d52183ab7406f1",
     "brand/theoryu.css": "e4cfd08225f095e7d2db619879e847d4f6fefdaa27477311c0ec39fa3f855abd",
-    "runtime/tokens.js": "da1f380abf85fa961149f91c7bb9bdaab9479793bf232264780aee63fc0c7ff5",
+    "runtime/tokens.js": "dc467cefd5d2fd4e6b932c023593bf4a701e379e7b288bff18ab267eebc114d9",
     "runtime/brand-backgrounds.js": "72d85609965054e6c05ba59ee49570254b0241e5796b5b78fb1861fc362661f8",
     "scripts/build.py": "f53189d5a1cb0d2f4166719351ab3d02c433026cb1b23f124b7db190bd2782d5",
     "scripts/fetch_brand_fonts.py": "3c20d81f23a7ef450f354fa5ac27f95ffde6c8cd20c4b0119eeb57585ea87bb8",
@@ -29,10 +29,10 @@
     "scripts/test_ascii_density.cjs": "d692c85ea5ebf7d13d5dc11e90d99446304d062fdb290ab7ad1bc747e11414a9",
     "brand/fallback-fonts.json": "0ab5eed273f7bc10921fa0718b3d236dd853288438e0ffab969b23f243ee22d9",
     "brand/fallback-fonts/NotoSerifCJK-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
-    "runtime/tokens.json": "fc82497e84631efd5067880ef680c152224899a0149e9c8c4d2e01b634bcaaf7",
+    "runtime/tokens.json": "237543252e02842465f4068d040ff69fdf1d970523838686e08d2aaef2e5632e",
     "scripts/sync-brand.mjs": "c9eaddb5c88235161dc6916d428baec384f0e00a639fb9e3654ad07ad54bf260",
     "scripts/build_preview.py": "9c85ee746f8b04642329a81cb7374766d6e38528d151a18b27a5a6ab3642b622",
-    "scripts/test_gate.cjs": "ff7b685473d1c28eac774f92e82ad138c0c8b34f08b5b84bab3537de85a25500",
+    "scripts/test_gate.cjs": "a75ebb76f0623c194a1fdda5f7655e5864d684fd5cd1a47db3e4c2996bb3f83a",
     "scripts/test_icons.cjs": "52ea503bd3cf272105695a7e4ddc7a811a99c970a4db0c4d7f3852d7b76de824",
     "scripts/test_icons_browser.py": "8190b69ba1cedaa30690aefc949659e02f6e943a803dbff71ad4d111a4436f1b",
     ".brand-fonts/theo-editorial-regular.woff2": "041c57b7f173470e10fad42b6a1cd9214894df9c2bf0d3174e1a8434dd2e3291",
@@ -44,6 +44,6 @@
     "scripts/preset-picker.template.html": "986020a7a200d21640d03d99e6c799569910df1ff6a61e2c94f00c4d6b5793cf",
     "scripts/test_presets.cjs": "fdfb760d69d82a929a050c125ee2da600d2a740cca3f3d6fc8ca3db449336bf9",
     "scripts/shelf.cjs": "057d5bc2dfaa1774d2f3e1f50665ad5a07b9433d9829d53dde9dc3345207ce1b",
-    "scripts/test_shelf.cjs": "c037a297bad080db265691f282a9c9c7e218cb8be2e7f4c8ca83b343d481b367"
+    "scripts/test_shelf.cjs": "8dddfea194428f146758390f373ac14fd712deb1b35acd98aadddc6ec96a6598"
   }
 }

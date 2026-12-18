@@ -16,7 +16,7 @@
 
 ## 视觉与语义约束
 
-- 使用 MotionKit 1.22.3 的 Theoryu 品牌 Token、字形轮廓、IQD 标题牌（12fps 定格入场：自左下方向单调落定 + IQD 姿态逐帧切 + 左锚逐字揭示，退场按原帧反放）、语义图标与海洋背景；项目内容不修改 runtime 或 Token。
+- 使用 MotionKit 1.23.0 的 Theoryu 品牌 Token、字形轮廓、IQD 标题牌（12fps 定格入场：自左下方向单调落定 + IQD 姿态逐帧切 + 左锚逐字揭示，退场按原帧反放）、语义图标与海洋背景；项目内容不修改 runtime 或 Token。
 - 背景按概念选择 `ocean`（`runtime/presets.json`：`bestFor` 含“渐变、过程、生成与传播”），全片 5 章只用这一种，顶层与每章均为 `ocean`，不混用 `ascii-deconstruct`。
 - 画面只使用品牌四色系：ultramarine / cobalt / cyan / frost（`TOKENS.colors.waves[0..4]`、`aqua`、`paper`、`dim`），无自定义色值字面量。
 - 标题牌文案均为 4 个汉字（≤ `titlePlate.maxChars` 5）；英文题 ≤ 16 字符；图标只在语义明确时使用，序号来自 `component-registry.json`。

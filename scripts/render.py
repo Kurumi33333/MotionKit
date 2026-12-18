@@ -10,6 +10,7 @@ w=a.width;h=w*3//4;a.out.parent.mkdir(parents=True,exist_ok=True)
 ROOT=Path(__file__).resolve().parents[1]
 manifest=json.loads((ROOT/'brand/theoryu.tokens.json').read_text(encoding='utf-8'))
 runtime_tokens=json.loads((ROOT/'runtime/tokens.json').read_text(encoding='utf-8'))
+repo_registry=json.loads((ROOT/'component-registry.json').read_text(encoding='utf-8'))
 animation_registry=json.loads((ROOT/'animation-registry.json').read_text(encoding='utf-8'))
 typo=manifest['typography']['gate']
 for key in ('minFontPx','maxCharsPerLine','maxCharsPerFrame','maxTextRunsPerFrame'): assert isinstance(typo,dict) and typo.get(key,0)>0, 'typography.gate missing '+key+' in brand manifest'
@@ -17,6 +18,11 @@ assert runtime_tokens['brand']['typography']['gate']==typo,'brand manifest and r
 for key in ('spring','rhythm','gsapEase'): assert runtime_tokens['motion'][key]==manifest['motion'][key],'brand manifest and runtime/tokens.json motion.'+key+' disagree'
 node_bin=shutil.which('node');assert node_bin,'node is required for the runtime contract check'
 contract=json.loads(subprocess.check_output([node_bin,str(ROOT/'scripts/anim_contract.cjs')],text=True,encoding='utf-8'))
+# Component onboarding fallback: every registered API must exist in the runtime, and no runtime
+# function may skip registration or the explicit INTERNAL allowlist in scripts/runtime_inventory.cjs.
+inv=contract['inventory']
+assert not inv['missingDefinitions'],'Registered runtime API missing an implementation: '+', '.join(inv['missingDefinitions'])
+assert not inv['unregistered'],'Unregistered runtime function (register it in component-registry.json or add it to scripts/runtime_inventory.cjs INTERNAL with a reason): '+', '.join(inv['unregistered'])
 # Text is already outlined at build time. Emoji icons may use platform fonts.
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=a.chromium or shutil.which('chromium') or shutil.which('google-chrome'),args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -30,9 +36,12 @@ with sync_playwright() as pw:
     counts:Array.from({length:P.frames},(_,i)=>P.count(4,i)),
     exitIndices:Array.from({length:P.exitFrames},(_,k)=>P.exitIndex(k))},
    spring:ts.map(t=>springResponse(t,sp.stiffness,sp.damping,sp.mass)),
-   limited:ts.map(t=>limitedSpring(t))};
+   limited:ts.map(t=>limitedSpring(t)),
+   runtimeApis:Array.from(new Set(Object.values(COMPONENT_REGISTRY.components).flat())).map(n=>[n,eval('typeof '+n)])};
  }""")
  assert artifact['tokens']==runtime_tokens,'Artifact TOKENS drifted from runtime/tokens.json: rebuild the HTML instead of editing it; gate limits come from the brand manifest'
+ missing_apis=[name for name,kind in artifact['runtimeApis'] if kind!='function']
+ assert not missing_apis,'Artifact missing runtime API implementation: '+', '.join(missing_apis)
  plate=artifact['plate'];expected=contract['plate']
  for key in ('fps','frames','exitFrames','delay','variants','steps','states','counts','exitIndices'):
   assert plate.get(key)==expected.get(key),'Artifact PLATE_ENTRANCE.'+key+' drifted from the runtime source: '+repr(plate.get(key))+' != '+repr(expected.get(key))
@@ -60,7 +69,14 @@ with sync_playwright() as pw:
   return base64.b64decode(s)
  ts=[0.0,.15,d*.17,d*.34,d*.5,d*.67,d*.83,d-.03];
  boundaries=page.evaluate('JOB.chapters.map(c=>c.start)');audit_times=sorted(set(ts+[max(0,min(d-.00001,b+dt)) for b in boundaries for dt in [-.6,-.2,0,.2,.6]]+[i/12 for i in range(math.ceil(d*12))]));
- plan=page.evaluate('COMPONENT_PLAN');registry=page.evaluate('COMPONENT_REGISTRY');observed={};
+ plan=page.evaluate('COMPONENT_PLAN');registry=page.evaluate('COMPONENT_REGISTRY');observed={}
+ assert registry==repo_registry,'Artifact COMPONENT_REGISTRY drifted from component-registry.json: rebuild the HTML instead of editing it'
+ canonical_role=lambda r: repo_registry['aliases'].get(r,r)
+ prototype_only=[]
+ for e in plan['elements']:
+  if canonical_role(e.get('role')) not in repo_registry['components']:
+   assert e.get('mode')=='new' and e.get('onboarding')=='prototype-only','Unregistered role '+repr(e.get('role'))+' in element '+repr(e.get('id'))+' must be planned mode:"new" with onboarding:"prototype-only" (project-local prototype; not in the shared library)'
+   prototype_only.append({'id':e['id'],'role':e['role'],'reason':e.get('reason','')})
  for t in audit_times:
   events=page.evaluate('(t)=>{window.renderAtTime(t);return window.motionkitTrace()}',t)
   if errors:raise RuntimeError(errors)
@@ -71,7 +87,8 @@ with sync_playwright() as pw:
   if e['mode']=='reuse':assert e['api'] in observed[e['id']],'Missing executed API: '+e['id']
   else:
    for dep in e.get('dependencies',[]):assert observed[e['id']].intersection(registry['components'][registry['aliases'].get(dep,dep)]),'Missing executed dependency: '+e['id']+' '+dep
- a.out.with_suffix('.gate.json').write_text(json.dumps({'status':'PASS_RUNTIME_TRACE','sample_count':len(audit_times),'observed':{k:sorted(v) for k,v in observed.items()},'text_gate':text_seen,'limits':typo,'visual_review_required':True},indent=2),encoding='utf-8');
+ a.out.with_suffix('.gate.json').write_text(json.dumps({'status':'PASS_RUNTIME_TRACE','sample_count':len(audit_times),'observed':{k:sorted(v) for k,v in observed.items()},'text_gate':text_seen,'limits':typo,'onboarding':{'registered_roles':len(repo_registry['components']),'prototype_only':prototype_only,'library_entry_required':bool(prototype_only)},'visual_review_required':True},indent=2),encoding='utf-8');
+ if prototype_only: print('ONBOARDING: %d prototype-only element(s) are not in the shared library: %s' % (len(prototype_only), ', '.join(x['id']+' ('+x['role']+')' for x in prototype_only)))
  f0=frame(ts[3]);frame(ts[-1]);assert hashlib.sha256(f0).digest()==hashlib.sha256(frame(ts[3])).digest(),'Non-deterministic frame'
  board=Image.new('RGB',(1280,1040),'#071326');draw=ImageDraw.Draw(board)
  for i,t in enumerate(ts):

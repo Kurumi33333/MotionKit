@@ -5,7 +5,8 @@
       "role": "pixel_scene_grid",
       "mode": "new",
       "reason": "Persistent latent-to-pixel grid: noise cells, denoise front, 2x2 decode split, row-by-row scan and chapter-5 move. No registered component renders a data-cell grid.",
-      "dependencies": []
+      "dependencies": [],
+      "onboarding": "prototype-only"
     },
     {
       "id": "grid_metrics",
@@ -18,14 +19,20 @@
       "role": "decode_magnifier",
       "mode": "new",
       "reason": "Topic-specific decode magnifier showing one latent cell splitting into 2x2 pixels, drawn directly on the canvas with labels through the registered text API (no card panel).",
-      "dependencies": ["text"]
+      "dependencies": [
+        "text"
+      ],
+      "onboarding": "prototype-only"
     },
     {
       "id": "pixel_readout",
       "role": "pixel_value_readout",
       "mode": "new",
       "reason": "Topic-specific single-pixel colour readout: chip, RGB channel bars and values drawn directly on the canvas; text through the registered text API (no card panel).",
-      "dependencies": ["text"]
+      "dependencies": [
+        "text"
+      ],
+      "onboarding": "prototype-only"
     },
     {
       "id": "caption",
