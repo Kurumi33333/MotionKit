@@ -101,8 +101,16 @@ function auditScene() {
   if (zoomMin > SCENE_LIMITS.zoomMinMax || zoomMax < SCENE_LIMITS.zoomMaxMin) issues.push({ code: 'ASCII_NO_ZOOM_RANGE', min: zoomMin, max: zoomMax, needMinAtMost: SCENE_LIMITS.zoomMinMax, needMaxAtLeast: SCENE_LIMITS.zoomMaxMin });
   if (camZMax - camZMin < SCENE_LIMITS.camZRangeMin) issues.push({ code: 'ASCII_NO_DOLLY', range: camZMax - camZMin, min: SCENE_LIMITS.camZRangeMin });
 
-  const p0 = ASCII_ART.probe(0), pStack = ASCII_ART.probe(3.4);
-  values.rollFan = p0.roll; values.rollStack = pStack.roll;
+  // stack moment: sample the frame in the first half-loop where the group is
+  // most upright (the fan at t=0 is rolled ~-95°). Timeline changes move when
+  // the stack settles, so derive it from the motion instead of a fixed time.
+  const p0 = ASCII_ART.probe(0);
+  let pStack = p0;
+  for (let k = 1; k <= 360; k++) {
+    const p = ASCII_ART.probe(k / 60);
+    if (Math.abs(p.roll) < Math.abs(pStack.roll)) pStack = p;
+  }
+  values.rollFan = p0.roll; values.rollStack = pStack.roll; values.stackAt = pStack.time;
   values.slideX = Math.abs(p0.gx - pStack.gx);
   if (Math.abs(p0.roll - SCENE_LIMITS.rollFan) > SCENE_LIMITS.rollFanTol) issues.push({ code: 'ASCII_NO_FAN_ROLL', value: p0.roll, expected: SCENE_LIMITS.rollFan });
   if (Math.abs(pStack.roll) > SCENE_LIMITS.rollStackAbsMax) issues.push({ code: 'ASCII_STACK_NOT_UPRIGHT', value: pStack.roll, max: SCENE_LIMITS.rollStackAbsMax });

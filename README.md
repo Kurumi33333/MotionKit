@@ -51,7 +51,7 @@
 
 | 预设 ID | 名称 | 适用主题 | 引擎 | 周期 |
 | :--- | :--- | :--- | :--- | :--- |
-| `ascii-deconstruct` | **塔罗牌组**（默认） | 秩序与聚散、牌面/策略、结构化演示 | `runtime/ascii-art.js` | `12s` · 9 阶段 |
+| `ascii-deconstruct` | **塔罗牌组**（默认） | 秩序与聚散、牌面/策略、结构化演示 | `runtime/ascii-art.js` | `12s` · 10 阶段 |
 | `ocean` | **ASCII 波场** | 流体、波浪、节奏、传播与渐变 | `runtime/ocean.js` | 连续 |
 | `armillary` | **星盘浑天仪** | 精密机制、天文、空间纵深与层级拆解 | `runtime/armillary.js` | `12s` · 9 阶段 |
 | `reel` | **开卷磁带机** | 模拟信号、音频录制/回放、工业机电拆解 | `runtime/reel.js` | `12s` · 8 阶段 |

@@ -46,7 +46,7 @@ for (const key of ["stiffness", "damping", "mass"]) {
 }
 assert.deepEqual(tokens.motion.spring, spring, "runtime/tokens.json must carry the manifest spring curve");
 assert.deepEqual(tokensJs.motion.spring, spring, "runtime/tokens.js must carry the manifest spring curve");
-assert.deepEqual(Object.keys(manifest.motion).sort(), ["cssDurations", "gsapEase", "rhythm", "spring"], "manifest.motion keys changed: register new curves in the motion curve gate");
+assert.deepEqual(Object.keys(manifest.motion).sort(), ["cssDurations", "gsapEase", "promptSpring", "rhythm", "spring"], "manifest.motion keys changed: register new curves in the motion curve gate");
 for (const retired of ["settleEase", "waterEase", "exitEase"]) {
   assert(!(retired in manifest.motion) && !(retired in tokens.motion), "retired curve must stay gone: " + retired);
 }
@@ -97,6 +97,21 @@ for (const file of runtimeFiles) {
   if (["draw.js", "ascii-art.js"].includes(file)) continue; // draw.js owns the helper; ascii-art has its own spring gate
   assert(!/Math\.exp\([^)]*\)\s*\*\s*\(Math\.cos/.test(read("runtime/" + file)), "raw damped-cosine spring formula duplicated in runtime/" + file);
 }
+
+// ---- C4b: component-owned spring (promptInput) is a registered token, not literals in runtime. ----
+const promptSpring = manifest.motion.promptSpring;
+for (const key of ["stiffness", "damping", "mass"]) {
+  assert(Number.isFinite(promptSpring[key]) && promptSpring[key] > 0, "promptSpring." + key + " must be a positive finite number");
+}
+assert.deepEqual(tokens.motion.promptSpring, promptSpring, "runtime/tokens.json must carry the manifest promptSpring curve");
+assert.deepEqual(tokensJs.motion.promptSpring, promptSpring, "runtime/tokens.js must carry the manifest promptSpring curve");
+const pZeta = promptSpring.damping / (2 * Math.sqrt(promptSpring.stiffness * promptSpring.mass));
+assert(pZeta > 0.45 && pZeta <= 0.8, "promptSpring damping ratio must stay in the underdamped band 0.45-0.80 (zeta " + pZeta + ")");
+assert(near(f(0, promptSpring.stiffness, promptSpring.damping, promptSpring.mass), 0, 1e-9), "promptSpring must start at 0");
+assert(Math.abs(f(3, promptSpring.stiffness, promptSpring.damping, promptSpring.mass) - 1) < 1e-3, "promptSpring must converge to 1");
+assert(componentsSrc.includes("const spToken=TOKENS.motion.promptSpring;"), "promptInput must read tokens.motion.promptSpring");
+assert(/springResponse\(Math\.max\(0,dt\),spToken\.stiffness,spToken\.damping,spToken\.mass\)/.test(componentsSrc), "promptInput must evaluate the shared spring with token args");
+assert(!/springResponse\([^)]*\b(?:320|18\.5|0\.65)\b/.test(componentsSrc), "promptInput must not hardcode spring literals");
 
 // ---- C5: timing tokens stay valid and are rendered. ----
 const gsapEase = manifest.motion.gsapEase;

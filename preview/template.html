@@ -576,6 +576,10 @@ code{font-family:var(--type);letter-spacing:.02em}
   dot_wave(t){
    stage();
    dotWave(304,132,352,456,t,{cols:30,rows:39,radius:26,seed:4217});
+  },
+  prompt_input(t){
+   stage();
+   promptInput(480,468,t,{width:656,prompt:"按照此风格给我做一个草地的变体。",model:"Banana 3",refLabel:"母版_土地",showRef:true,loop:4.6});
   }
  };
  /* DEMOS_END */

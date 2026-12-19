@@ -217,6 +217,12 @@
       "motion-wash": ".42s",
       "motion-refraction": ".56s",
       "motion-float": ".88s"
+    },
+    "promptSpring": {
+      "type": "spring",
+      "stiffness": 320,
+      "damping": 18.5,
+      "mass": 0.65
     }
   },
   "geometry": {

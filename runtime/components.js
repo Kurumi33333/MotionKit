@@ -159,3 +159,298 @@ function dotWave(x,y,w,h,t,{cols=30,rows=39,radius=24,seed=4217,mode='auto',bgAl
  }
  c.restore();
 }
+// promptInput owns a self-built palette (the page brand tokens do not carry these hues):
+// keep every literal inside this block; the rest of runtime/components.js stays token-only.
+const PROMPT_INPUT_PALETTE = Object.freeze({
+  shell:'#050507', chip:'#121216', arrow:'#080B2E', letter:'#EAF7FF',
+  sparkBlue:'#3186FE', geminiBlue:'#4285F4', deepBlue:'#1D6DF2', cyan:'#42E8FF',
+  green:'#34A853', yellow:'#FBBC04', red:'#EA4335',
+  dirt:['#3B3128','#504032','#69523D','#85674A'],
+  flareRed:'rgba(252,64,54,0.96)', blueFade:'rgba(49,134,254,0)', flareOrange:'rgba(255,118,46,0.72)',
+  flareYellow:'rgba(255,202,8,0.96)', flareGreen:'rgba(98,212,76,0.72)', flareGreenDeep:'rgba(36,188,94,0.94)',
+  bloomCore:'rgba(66,150,255,0.44)', bloomMid:'rgba(66,232,255,0.18)', bloomEdge:'rgba(36,91,207,0)',
+  shellShadow:'rgba(66,133,244,0.34)', orbShadow:'rgba(66,155,255,0.68)', hairline:'rgba(255,255,255,0.16)',
+  caretShadow:'rgba(66,232,255,0.65)', sendShadow:'rgba(66,133,244,0.72)',
+  idleFill:'rgba(234,247,255,0.14)', idleStroke:'rgba(234,247,255,0.56)'
+});
+// Morphing Gemini-style prompt input bar:
+// pure-black obsidian surface, continuous circle -> iOS squircle capsule morph,
+// bottom-anchored upward growth, blue-dominant 4-color sparkle & rim bloom,
+// underdamped spring overshoot via tokens.motion.promptSpring and the shared springResponse().
+function promptInput(cx,bottomY,t,{width=656,prompt='按照此风格给我做一个草地的变体。',model='Nano Banana 3',refLabel='母版_土地.png',showRef=true,loop=4.6,seed=7}={}){
+ const PAL=PROMPT_INPUT_PALETTE;
+ const spToken=TOKENS.motion.promptSpring;
+ const sp=(dt)=>springResponse(Math.max(0,dt),spToken.stiffness,spToken.damping,spToken.mass);
+ const inv=(u,a,b)=>clamp((u-a)/(b-a));
+ const local=loop>0?((t%loop)+loop)%loop:Math.max(0,t);
+ const orbSize=56,baseH=110,tallH=showRef?166:110;
+ const enterP=sp(local-0.08);
+ const expW=sp(local-0.52);
+ const expH1=sp(local-0.54);
+ const expH2=showRef?sp(local-1.06):0;
+ const colH=sp(local-3.14);
+ const colW=sp(local-3.20);
+ const exitP=sp(local-3.74);
+
+ let cw=mix(orbSize,width,expW);
+ let ch=mix(orbSize,baseH,expH1);
+ ch=mix(ch,tallH,expH2);
+ cw=mix(cw,orbSize,colW);
+ ch=mix(ch,orbSize,colH);
+ cw=Math.max(46,cw);
+ ch=Math.max(46,ch);
+
+ const openR=clamp((cw-orbSize)/Math.max(1,width-orbSize));
+ const scale=mix(0.76,1,enterP)*mix(1,0.70,clamp(exitP,0,1.08));
+ const op=clamp(enterP*1.3)*clamp(1-exitP);
+ if(op<=0.005)return;
+
+ // Continuous superellipse path: n=2 (true circle) when orb -> n=3.6 (iOS squircle capsule) when open
+ const traceSuper=(px,py,pw,ph,rad,n)=>{
+  const hw=pw/2,hh=ph/2,r=Math.min(rad,hw,hh),steps=18;
+  const cx0=px+hw,cy0=py+hh;
+  const ex=2/n;
+  const corner=(sx,sy,a0,a1,move)=>{
+   const ox=cx0+sx*(hw-r),oy=cy0+sy*(hh-r);
+   for(let i=0;i<=steps;i++){
+    const a=a0+(a1-a0)*(i/steps);
+    const ca=Math.cos(a),sa=Math.sin(a);
+    const vx=ox+Math.sign(ca)*Math.pow(Math.abs(ca),ex)*r;
+    const vy=oy+Math.sign(sa)*Math.pow(Math.abs(sa),ex)*r;
+    if(move&&i===0)c.moveTo(vx,vy);else c.lineTo(vx,vy);
+   }
+  };
+  c.beginPath();
+  corner(1,-1,-Math.PI/2,0,true);
+  corner(1,1,0,Math.PI/2,false);
+  corner(-1,1,Math.PI/2,Math.PI,false);
+  corner(-1,-1,Math.PI,Math.PI*1.5,false);
+  c.closePath();
+ };
+
+ // Replicated blue-dominant 4-color Gemini concave star (softly rounded tips)
+ const drawSpark=(sx,sy,rad)=>{
+  const n=40,p=0.64;
+  c.save();
+  c.beginPath();
+  for(let i=0;i<=n;i++){
+   const th=(i/n)*Math.PI*2;
+   const ct=Math.cos(th),st=Math.sin(th);
+   const vx=sx+rad*Math.sign(ct)*Math.pow(Math.abs(ct),2/p);
+   const vy=sy+rad*Math.sign(st)*Math.pow(Math.abs(st),2/p);
+   if(i===0)c.moveTo(vx,vy);else c.lineTo(vx,vy);
+  }
+  c.closePath();
+  c.clip();
+  c.fillStyle=PAL.sparkBlue;
+  c.fillRect(sx-rad-2,sy-rad-2,(rad+2)*2,(rad+2)*2);
+  const blob=(ox,oy,br,rgba0,rgba1)=>{
+   const g=c.createRadialGradient(sx+ox*rad,sy+oy*rad,0,sx+ox*rad,sy+oy*rad,br*rad);
+   g.addColorStop(0,rgba0);g.addColorStop(1,rgba1);
+   c.fillStyle=g;c.fillRect(sx-rad-2,sy-rad-2,(rad+2)*2,(rad+2)*2);
+  };
+  blob(-0.10,-0.88,0.85,PAL.flareRed,PAL.blueFade);
+  blob(-0.48,-0.34,0.72,PAL.flareOrange,PAL.blueFade);
+  blob(-0.90,0.00,0.86,PAL.flareYellow,PAL.blueFade);
+  blob(-0.48,0.34,0.72,PAL.flareGreen,PAL.blueFade);
+  blob(-0.10,0.88,0.85,PAL.flareGreenDeep,PAL.blueFade);
+  c.restore();
+ };
+
+ const drawDirtThumb=(tx,ty,sz)=>{
+  const pal=PAL.dirt;
+  const cell=sz/9;
+  c.save();
+  traceSuper(tx,ty,sz,sz,10,3.2);
+  c.clip();
+  for(let gy=0;gy<9;gy++){
+   for(let gx=0;gx<9;gx++){
+    const d=(gx+gy)%4;
+    const h=((gx*29+gy*17+seed*13)^(gx*gy))&7;
+    c.fillStyle=pal[d===0||h===1?3:d===2?0:(h<4?1:2)];
+    c.fillRect(tx+gx*cell,ty+gy*cell,cell+0.5,cell+0.5);
+   }
+  }
+  c.restore();
+ };
+
+ const nCorner=mix(2.0,3.5,openR);
+ const rad=mix(Math.min(cw,ch)/2,Math.min(Math.min(cw,ch)/2,54),openR);
+ const scW=cw*scale,scH=ch*scale;
+ const bx=cx-scW/2,by=bottomY-scH;
+
+ c.save();
+ c.globalAlpha*=op;
+
+ // Cool-blue ambient bloom behind shell (zero pink cast)
+ const ag=c.createRadialGradient(cx,by+scH/2,scH*0.18,cx,by+scH/2,Math.max(scW,scH)*0.68);
+ ag.addColorStop(0,PAL.bloomCore);
+ ag.addColorStop(0.55,PAL.bloomMid);
+ ag.addColorStop(1,PAL.bloomEdge);
+ c.fillStyle=ag;
+ c.fillRect(bx-48,by-48,scW+96,scH+96);
+
+ // Pure-black obsidian shell with subtle cool-blue outer bloom
+ c.save();
+ c.shadowColor=PAL.shellShadow;
+ c.shadowBlur=22;
+ traceSuper(bx,by,scW,scH,rad*scale,nCorner);
+ c.fillStyle=PAL.shell;
+ c.fill();
+ c.restore();
+
+ // Rotating blue-dominant Gemini rim border
+ c.save();
+ traceSuper(bx,by,scW,scH,rad*scale,nCorner);
+ const rimAng=t*1.45;
+ const rg=c.createLinearGradient(
+  cx+Math.cos(rimAng)*scW*0.52,by+scH/2+Math.sin(rimAng)*scH*0.52,
+  cx-Math.cos(rimAng)*scW*0.52,by+scH/2-Math.sin(rimAng)*scH*0.52
+ );
+ rg.addColorStop(0,PAL.geminiBlue);
+ rg.addColorStop(0.45,PAL.deepBlue);
+ rg.addColorStop(0.68,PAL.cyan);
+ rg.addColorStop(0.80,PAL.green);
+ rg.addColorStop(0.89,PAL.yellow);
+ rg.addColorStop(0.95,PAL.red);
+ rg.addColorStop(1,PAL.geminiBlue);
+ c.strokeStyle=rg;
+ c.lineWidth=2;
+ c.stroke();
+ c.restore();
+
+ // Clip inner contents to shell
+ c.save();
+ traceSuper(bx,by,scW,scH,rad*scale,nCorner);
+ c.clip();
+
+ // Orb sparkle
+ const orbOp=clamp(1-sp(local-0.50)*1.8)+clamp(sp(local-3.30)*1.2);
+ if(orbOp>0.01){
+  c.save();
+  c.globalAlpha*=clamp(orbOp);
+  c.shadowColor=PAL.orbShadow;
+  c.shadowBlur=14;
+  drawSpark(cx,by+scH/2,16*scale*mix(1,0.72,clamp(sp(local-0.50))));
+  c.restore();
+ }
+
+ // Inner composer content (rock-solid bottom-anchored)
+ const inIn=sp(local-0.72);
+ const sendLift=sp(local-2.98);
+ const inOp=clamp(inIn*1.2)*clamp(1-sendLift*1.4);
+ if(inOp>0.01){
+  const liftY=mix(0,-14,sendLift);
+  const padL=28,padR=24;
+  const innerW=width;
+  const lx=cx-innerW/2+padL;
+  const rx=cx+innerW/2-padR;
+  const footY=bottomY-30+liftY;
+  const lineY=footY-44;
+  c.save();
+  c.globalAlpha*=inOp;
+
+  // Optional reference chip
+  if(showRef){
+   const chipP=sp(local-1.12);
+   if(chipP>0.02){
+    const cyChip=lineY-50+mix(10,0,chipP);
+    const chipW=138,chipH=42;
+    c.save();
+    c.globalAlpha*=clamp(chipP*1.2);
+    traceSuper(lx,cyChip,chipW,chipH,18,3.2);
+    c.fillStyle=PAL.chip;
+    c.fill();
+    c.strokeStyle=PAL.hairline;
+    c.lineWidth=1;
+    c.stroke();
+    drawDirtThumb(lx+4,cyChip+4,34);
+    c.fillStyle=PAL.letter;
+    c.font='500 19px "PingFang SC","Microsoft YaHei",sans-serif';
+    c.textBaseline='middle';
+    c.textAlign='left';
+    c.fillText(refLabel.replace(/\.png$/i,''),lx+46,cyChip+chipH/2+1);
+    c.restore();
+   }
+  }
+
+  // Typed prompt text (typography gate >= 19px)
+  const typeP=inv(local,1.42,2.48);
+  const count=Math.floor(typeP*prompt.length+0.0001);
+  const shown=prompt.slice(0,count);
+  c.fillStyle=PAL.letter;
+  c.font='500 20px "PingFang SC","Microsoft YaHei",sans-serif';
+  c.textBaseline='middle';
+  c.textAlign='left';
+  c.fillText(shown,lx,lineY);
+  const tw=c.measureText(shown).width;
+
+  // Blinking cyan-blue caret with subtle bloom
+  const isTyping=local>=1.42&&local<=2.48;
+  const caretOp=isTyping?1:(Math.sin(local*7)>0?0.95:0.15);
+  if(caretOp>0.1){
+   c.save();
+   c.globalAlpha*=caretOp;
+   c.shadowColor=PAL.caretShadow;
+   c.shadowBlur=10;
+   c.fillStyle=PAL.cyan;
+   c.fillRect(lx+tw+4,lineY-10,2.5,20);
+   c.restore();
+  }
+
+  // Model pill (charcoal chip + replicated Gemini icon)
+  const pillW=172,pillH=32;
+  traceSuper(lx,footY-pillH/2,pillW,pillH,16,2.6);
+  c.fillStyle=PAL.chip;
+  c.fill();
+  c.strokeStyle=PAL.hairline;
+  c.lineWidth=1;
+  c.stroke();
+  drawSpark(lx+18,footY,9);
+  c.fillStyle=PAL.letter;
+  c.font='500 19px "JetBrains Mono","Microsoft YaHei",monospace';
+  c.textAlign='left';
+  c.textBaseline='middle';
+  c.fillText(model.length>11?'Banana 3':model,lx+34,footY+1);
+
+  // Send button + single crisp cool-blue ripple
+  const ready=local>=2.48;
+  const pressP=sp(local-2.86);
+  const relP=sp(local-2.98);
+  const bScale=1-mix(0,0.16,pressP)+mix(0,0.16,relP);
+  const sxBtn=rx-18;
+  const rP=sp(local-2.96);
+  if(local>2.96&&rP<1.2){
+   c.save();
+   c.globalAlpha*=Math.max(0,1-rP)*0.9;
+   c.beginPath();
+   c.arc(sxBtn,footY,18*mix(0.92,2.1,rP),0,Math.PI*2);
+   c.strokeStyle=PAL.cyan;
+   c.lineWidth=2;
+   c.stroke();
+   c.restore();
+  }
+  c.save();
+  c.translate(sxBtn,footY);
+  c.scale(bScale,bScale);
+  if(ready){
+   c.shadowColor=PAL.sendShadow;
+   c.shadowBlur=18;
+   const sg=c.createLinearGradient(-16,-16,16,16);
+   sg.addColorStop(0,PAL.cyan);sg.addColorStop(0.55,PAL.geminiBlue);sg.addColorStop(1,PAL.deepBlue);
+   c.fillStyle=sg;
+  }else{
+   c.fillStyle=PAL.idleFill;
+  }
+  c.beginPath();c.arc(0,0,18,0,Math.PI*2);c.fill();
+  c.strokeStyle=ready?PAL.arrow:PAL.idleStroke;
+  c.lineWidth=2.4;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();c.moveTo(0,6);c.lineTo(0,-6);c.moveTo(-5,-1);c.lineTo(0,-6);c.lineTo(5,-1);c.stroke();
+  c.restore();
+
+  c.restore();
+ }
+
+ c.restore();
+ c.restore();
+}

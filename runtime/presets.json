@@ -15,7 +15,7 @@
       "scene": "DECK",
       "density": "192×104",
       "cycle": 12,
-      "phases": 9
+      "phases": 10
     },
     {
       "id": "ocean",

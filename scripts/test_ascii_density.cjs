@@ -9,7 +9,13 @@ const ASCII_ART = vm.runInNewContext(source + '\n;ASCII_ART', sandbox);
 const report = auditRuntime();
 assert.equal(ASCII_ART.cols, 192, 'canonical ASCII grid is 192x104');
 assert.equal(ASCII_ART.rows, 104);
-assert.equal(ASCII_ART.SCENE.phases.length, 9, 'scene has 9 named phases');
+assert.equal(ASCII_ART.SCENE.phases.length, 10, 'scene has 10 named phases');
+for (let i = 0; i < ASCII_ART.SCENE.phases.length; i++) {
+  const ph = ASCII_ART.SCENE.phases[i];
+  assert(ph.b > ph.a && ph.id && ph.name, 'phase ' + i + ' has a span, id and name');
+  assert.equal(ph.a, i ? ASCII_ART.SCENE.phases[i - 1].b : 0, 'phases tile the loop without gaps');
+  if (i === ASCII_ART.SCENE.phases.length - 1) assert.equal(ph.b, ASCII_ART.SCENE.loop, 'phases close the loop');
+}
 assert.equal(report.status, 'PASS', JSON.stringify(report.issues));
 assert.equal(report.scene.status, 'PASS', JSON.stringify(report.scene.issues));
 assert.equal(report.frames.length, 9);
@@ -56,6 +62,8 @@ const gateTokens = tokens.motion.ascii3d.gate;
 for (const [key, value] of Object.entries(LIMITS)) assert.equal(gateTokens[key], value, 'tokens.motion.ascii3d.gate.' + key + ' drifted from LIMITS');
 for (const [key, value] of Object.entries(SCENE_LIMITS)) assert.equal(gateTokens[key], value, 'tokens.motion.ascii3d.gate.' + key + ' drifted from SCENE_LIMITS');
 assert.deepEqual(tokens.motion.ascii3d.grid, [ASCII_ART.cols, ASCII_ART.rows]);
+assert.equal(tokens.motion.ascii3d.phases, ASCII_ART.SCENE.phases.length, 'tokens.motion.ascii3d.phases drifted from SCENE.phases');
+assert.equal(tokens.motion.ascii3d.windUp, ASCII_ART.SCENE.windUp, 'tokens.motion.ascii3d.windUp drifted from SCENE.windUp');
 assert.deepEqual(tokens.motion.ascii3d.spring, JSON.parse(JSON.stringify(ASCII_ART.SCENE.spring)), 'tokens.motion.ascii3d.spring drifted from SCENE.spring');
 assert.deepEqual(tokens.motion.ascii3d.stagger, JSON.parse(JSON.stringify(ASCII_ART.SCENE.stagger)), 'tokens.motion.ascii3d.stagger drifted from SCENE.stagger');
 assert.deepEqual(tokens.motion.ascii3d.staging, JSON.parse(JSON.stringify(ASCII_ART.SCENE.staging)), 'tokens.motion.ascii3d.staging drifted from SCENE.staging');
