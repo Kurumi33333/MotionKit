@@ -144,7 +144,7 @@ h1{margin:0;padding:34px 0 26px;font-size:var(--text-card);line-height:var(--lea
       <span>PRESET PICKER</span>
       <a href="index.html">组件仓库</a>
       <span class="live" id="livePill"></span>
-      <span>v1.31.0</span>
+      <span>v1.32.0</span>
     </div>
   </header>
   <h1>选一个背景预设。</h1>
@@ -161,7 +161,7 @@ h1{margin:0;padding:34px 0 26px;font-size:var(--text-card);line-height:var(--lea
   </main>
 </div>
 <script>
-const TOKENS={"version":"1.31.0","brand":{"schemaVersion":"1.0.0","brand":"theoryu.","source":{"repository":"Kurumi33333/theoryu-status","revision":"750c73bea7238a683b2548a2fbfffbc98be6af240897f491056c7fed388b2f65","files":["src/theme/palette.json","src/design-tokens.css","src/lib/timing.ts","src/lib/motion-language.tsx","src/lib/motion.ts","src/index.css","src/styles/levers.css","src/styles/lever-frames.css"]},"pigments":{"cyan":"#42E8FF","cobalt":"#245BCF","ultramarine":"#2409A8","frost":"#EAF7FF"},"roles":{"surface":"color-mix(in srgb,var(--brand-cyan) 85%,var(--brand-cobalt))","pale":"color-mix(in srgb,var(--brand-cyan) 64%,var(--brand-cobalt))","ink":"var(--brand-ultramarine)","quiet":"color-mix(in srgb,var(--brand-ultramarine) 89%,var(--brand-cobalt))","cobalt":"var(--brand-cobalt)","cobalt-strong":"color-mix(in srgb,var(--brand-cobalt) 40%,var(--brand-ultramarine))","depth":"var(--brand-ultramarine)","abyss":"var(--depth)","water":"var(--brand-cyan)","ocean-mid":"color-mix(in srgb,var(--brand-cyan) 26%,var(--brand-cobalt))","ice":"var(--brand-cyan)","on-depth":"var(--brand-frost)","on-depth-quiet":"color-mix(in srgb,var(--brand-frost) 91%,var(--brand-cobalt))","line":"color-mix(in srgb,var(--brand-ultramarine) 64%,transparent)","line-depth":"color-mix(in srgb,var(--brand-cyan) 53%,transparent)","focus-on-depth":"var(--brand-frost)","hover-on-depth":"color-mix(in srgb,var(--brand-cobalt) 67%,var(--brand-ultramarine))","plate-stock":"var(--cobalt-strong)","plate-face":"color-mix(in srgb,var(--brand-cobalt) 26%,var(--brand-ultramarine))","plate-cut":"color-mix(in srgb,var(--brand-cyan) 53%,var(--brand-cobalt))","plate-signal":"var(--brand-cyan)","plate-paper":"var(--surface)","edge-ice":"var(--brand-frost)","edge-blue":"color-mix(in srgb,var(--brand-cyan) 73%,var(--brand-cobalt))","ink-shadow":"color-mix(in srgb,var(--brand-ultramarine) 63%,transparent)","heat-surface":"color-mix(in srgb,var(--brand-cyan) 92%,var(--brand-cobalt))","heat-foreground":"var(--ink)","heat-muted":"var(--quiet)","heat-border":"var(--line)","dive":"linear-gradient(169deg,var(--water),var(--cobalt) 46%,var(--depth))","work-water":"linear-gradient(153deg,var(--cobalt-strong),var(--cobalt) 43%,var(--depth) 94%)","contact-water":"linear-gradient(146deg,var(--cobalt),var(--depth) 75%)","shape-cut":"polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)","shape-tab":"polygon(0 12%,100% 0,calc(100% - 22px) 93%,0 100%)","focus-width":"2px","hit":"max(44px, 2.75rem)","text-meta":".875rem","text-control":"1rem","text-body":"1.0625rem","text-emphasis":"1.1875rem","text-wordmark":"clamp(1.43rem,2.2vw,1.8rem)","text-card":"clamp(1.5rem,3.5vw,3.25rem)","text-dialog":"clamp(1.8rem,5vw,4.125rem)","text-title":"clamp(2.56rem,5.7vw,5.56rem)","text-hero":"clamp(3.68rem,min(8.15vw,13.3vh),7.69rem)","leading-compact":"1.26","leading-body":"1.63","type":"\"Fusion Pixel 12px Mono zh-Hans\",\"Cascadia Mono\",monospace","motion-feedback":"140ms","motion-wash":".42s","motion-refraction":".56s","motion-float":".88s","ease-feedback":"cubic-bezier(.2,.72,.18,1)","display":"var(--type)"},"colorSemantics":{"principle":"Area follows role: ultramarine depth owns the canvas; cyan-family light blues are highlights. Never use an accent role as a page, section or card background.","evidence":"theoryu-status CSS: depth is the ocean/page base (40 uses); surface, pale, water, ice and plate-signal appear only as badges, rules, selections, hovers and small fills.","coverage":{"canvas":">= 60% viewport","plate":"\u003c= 25% viewport","accent":"\u003c= 10% viewport; block \u003c= 4%","text":"text / strokes only"},"tiers":{"canvas":{"job":"Page and full-bleed base; may own the viewport.","roles":["depth","abyss","dive","work-water","contact-water"]},"plate":{"job":"Bounded panels, wells, media frames and structure on canvas.","roles":["cobalt","cobalt-strong","plate-stock","plate-face","ocean-mid"]},"accent":{"job":"Highlights: selected state, key numbers, badges, rules and hover fills.","roles":["surface","pale","water","ice","plate-signal","plate-cut","plate-paper","edge-blue","edge-ice","hover-on-depth","heat-surface"]},"text":{"job":"Text, rules and quiet marks. On canvas use on-depth roles; ink and quiet sit on light plates.","roles":["ink","quiet","on-depth","on-depth-quiet","line","line-depth","focus-on-depth","ink-shadow","heat-foreground","heat-muted","heat-border"]}},"aliases":{"canvas":"var(--depth)","canvas-work":"var(--work-water)","canvas-contact":"var(--contact-water)","on-canvas":"var(--on-depth)","on-canvas-quiet":"var(--on-depth-quiet)","line-canvas":"var(--line-depth)","accent":"var(--brand-cyan)","accent-soft":"var(--pale)","accent-fill":"var(--surface)"}},"typography":{"family":"Fusion Pixel 12px Mono zh-Hans","fallback":["Fusion Pixel 12px Mono zh-Hans","monospace"],"sizes":{"text-meta":".875rem","text-control":"1rem","text-body":"1.0625rem","text-emphasis":"1.1875rem","text-wordmark":"clamp(1.43rem,2.2vw,1.8rem)","text-card":"clamp(1.5rem,3.5vw,3.25rem)","text-dialog":"clamp(1.8rem,5vw,4.125rem)","text-title":"clamp(2.56rem,5.7vw,5.56rem)","text-hero":"clamp(3.68rem,min(8.15vw,13.3vh),7.69rem)"},"leading":{"compact":"1.26","body":"1.63"},"gate":{"minFontPx":19,"maxCharsPerLine":16,"maxCharsPerFrame":72,"maxTextRunsPerFrame":10},"fontAssets":{"regular":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"},"bold":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"}}},"layout":{"page":"min(100% - 100px, 1320px)"},"motion":{"rhythm":{"feedback":0.14,"quick":0.19,"presence":0.29,"content":0.25,"dialog":0.32,"scene":0.72,"archive":0.41,"optics":0.32,"rest":0.41},"spring":{"type":"spring","stiffness":425,"damping":33,"mass":0.58},"gsapEase":"expo.out","cssDurations":{"motion-feedback":"140ms","motion-wash":".42s","motion-refraction":".56s","motion-float":".88s"}},"geometry":{"topology":"independent-quadrilateral","titlePlate":{"maxChars":5,"maxWidthRatio":3},"rule":"Every independently moving solid layer is its own four-vertex quadrilateral; no translated clone stacks. Title plates stay within 3:1 width-to-height and carry at most 5 characters."},"background":{"principle":"One shared brand base; scene-specific composition fields. Ambient glyph texture is subordinate to content.","states":["ascii-deconstruct","ocean","armillary","reel","headphone"]},"icons":{"style":"solid semantic glyph","construction":"deconstructed filled glyph silhouette, no backing plate","microMotion":"140ms feedback, 420ms wash, 560ms refraction"}},"canvas":{"logicalWidth":960,"logicalHeight":720,"width":1920,"height":1440,"fps":60},"colors":{"ink":"#2409A8","paper":"#EAF7FF","blue":"#245BCF","aqua":"#42E8FF","dim":"#D8E9FB","white":"#EAF7FF","stage":"#2409A8","surface":"#3ED3F8","pale":"#37B5EE","depth":"#2409A8","quiet":"#2412AC","cobaltStrong":"#242AB8","oceanMid":"#2C80DB","onDepthQuiet":"#D8E9FB","hoverOnDepth":"#2440C2","plateStock":"#242AB8","plateFace":"#241EB2","plateCut":"#34A6E8","plateSignal":"#42E8FF","edgeIce":"#EAF7FF","edgeBlue":"#3AC2F2","line":"rgba(36,9,168,0.64)","lineDepth":"rgba(66,232,255,0.53)","inkShadow":"rgba(36,9,168,0.63)","heatSurface":"#40DDFB","heatForeground":"#2409A8","heatMuted":"#2412AC","heatBorder":"rgba(36,9,168,0.64)","waves":["#2409A8","#242AB8","#245BCF","#2C80DB","#3ED3F8"],"waveLines":["#3AC2F2","#EAF7FF"],"footerLine":"rgba(36,9,168,0.64)"},"fonts":{"display":"Fusion Pixel 12px Mono zh-Hans","cnSerif":"Fusion Pixel 12px Mono zh-Hans","mode":"vector-outlines","weights":[400,700],"source":{"regular":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"},"bold":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"}}},"motion":{"typeFPS":12,"waveLead":1.05,"waveDuration":1.95,"typeEnterPoses":[[-31,12,-0.19,0.8],[20,-7,-0.1,1.04],[-10,4,-0.16,0.97],[3,-2,-0.14,1.01],[0,0,-0.13,1]],"typeExitPoses":[[0,0,-0.13,1],[7,-3,-0.19,1.02],[28,-11,-0.23,0.96],[67,-19,-0.26,0.88]],"rhythm":{"feedback":0.14,"quick":0.19,"presence":0.29,"content":0.25,"dialog":0.32,"scene":0.72,"archive":0.41,"optics":0.32,"rest":0.41},"spring":{"type":"spring","stiffness":425,"damping":33,"mass":0.58},"gsapEase":"expo.out","ascii3d":{"scene":"deck","grid":[192,104],"loop":12,"phases":9,"fontScale":[1.14,1.6],"windUp":0.085,"stagger":{"gather":0.07,"scatter":0.075,"regather":0.06,"open":0.065},"spring":{"pose":[5.6,0.6],"body":[4.4,0.72],"roll":[4.6,0.68],"zoom":[7,0.56],"cam":[4.2,0.72]},"stops":{"roll":{"fan":-1.66,"stack":-0.02},"zoom":{"fan":1,"compress":0.94,"stack":1.5,"showcase":1.57,"scatter":1.16},"slideX":{"fan":-1.05,"stack":-0.28,"scatter":-0.82},"camZ":{"fan":6,"stack":5.02,"showcase":4.72,"scatter":6.3}},"gate":{"coverage":0.16,"focalCoverage":0.25,"maxWindowCoverage":0.56,"largestCluster":0.035,"uniqueGlyphs":3,"motionDifference":0.055,"deconstructionMaskChange":0.025,"reassemblyMaskChange":0.025,"centroidXMax":0.45,"fanHeightMin":0.6,"zoomMinMax":0.96,"zoomMaxMin":1.52,"rollFan":-1.66,"rollFanTol":0.08,"rollStackAbsMax":0.3,"slideXMin":0.5,"camZRangeMin":1,"zetaMin":0.45,"zetaMax":0.8,"windUpMin":0.05,"windUpMax":0.12,"frameDeltaMax":0.12}}}};
+const TOKENS={"version":"1.32.0","brand":{"schemaVersion":"1.0.0","brand":"theoryu.","source":{"repository":"Kurumi33333/theoryu-status","revision":"750c73bea7238a683b2548a2fbfffbc98be6af240897f491056c7fed388b2f65","files":["src/theme/palette.json","src/design-tokens.css","src/lib/timing.ts","src/lib/motion-language.tsx","src/lib/motion.ts","src/index.css","src/styles/levers.css","src/styles/lever-frames.css"]},"pigments":{"cyan":"#42E8FF","cobalt":"#245BCF","ultramarine":"#2409A8","frost":"#EAF7FF"},"roles":{"surface":"color-mix(in srgb,var(--brand-cyan) 85%,var(--brand-cobalt))","pale":"color-mix(in srgb,var(--brand-cyan) 64%,var(--brand-cobalt))","ink":"var(--brand-ultramarine)","quiet":"color-mix(in srgb,var(--brand-ultramarine) 89%,var(--brand-cobalt))","cobalt":"var(--brand-cobalt)","cobalt-strong":"color-mix(in srgb,var(--brand-cobalt) 40%,var(--brand-ultramarine))","depth":"var(--brand-ultramarine)","abyss":"var(--depth)","water":"var(--brand-cyan)","ocean-mid":"color-mix(in srgb,var(--brand-cyan) 26%,var(--brand-cobalt))","ice":"var(--brand-cyan)","on-depth":"var(--brand-frost)","on-depth-quiet":"color-mix(in srgb,var(--brand-frost) 91%,var(--brand-cobalt))","line":"color-mix(in srgb,var(--brand-ultramarine) 64%,transparent)","line-depth":"color-mix(in srgb,var(--brand-cyan) 53%,transparent)","focus-on-depth":"var(--brand-frost)","hover-on-depth":"color-mix(in srgb,var(--brand-cobalt) 67%,var(--brand-ultramarine))","plate-stock":"var(--cobalt-strong)","plate-face":"color-mix(in srgb,var(--brand-cobalt) 26%,var(--brand-ultramarine))","plate-cut":"color-mix(in srgb,var(--brand-cyan) 53%,var(--brand-cobalt))","plate-signal":"var(--brand-cyan)","plate-paper":"var(--surface)","edge-ice":"var(--brand-frost)","edge-blue":"color-mix(in srgb,var(--brand-cyan) 73%,var(--brand-cobalt))","ink-shadow":"color-mix(in srgb,var(--brand-ultramarine) 63%,transparent)","heat-surface":"color-mix(in srgb,var(--brand-cyan) 92%,var(--brand-cobalt))","heat-foreground":"var(--ink)","heat-muted":"var(--quiet)","heat-border":"var(--line)","dive":"linear-gradient(169deg,var(--water),var(--cobalt) 46%,var(--depth))","work-water":"linear-gradient(153deg,var(--cobalt-strong),var(--cobalt) 43%,var(--depth) 94%)","contact-water":"linear-gradient(146deg,var(--cobalt),var(--depth) 75%)","shape-cut":"polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)","shape-tab":"polygon(0 12%,100% 0,calc(100% - 22px) 93%,0 100%)","focus-width":"2px","hit":"max(44px, 2.75rem)","text-meta":".875rem","text-control":"1rem","text-body":"1.0625rem","text-emphasis":"1.1875rem","text-wordmark":"clamp(1.43rem,2.2vw,1.8rem)","text-card":"clamp(1.5rem,3.5vw,3.25rem)","text-dialog":"clamp(1.8rem,5vw,4.125rem)","text-title":"clamp(2.56rem,5.7vw,5.56rem)","text-hero":"clamp(3.68rem,min(8.15vw,13.3vh),7.69rem)","leading-compact":"1.26","leading-body":"1.63","type":"\"Fusion Pixel 12px Mono zh-Hans\",\"Cascadia Mono\",monospace","motion-feedback":"140ms","motion-wash":".42s","motion-refraction":".56s","motion-float":".88s","ease-feedback":"cubic-bezier(.2,.72,.18,1)","display":"var(--type)"},"colorSemantics":{"principle":"Area follows role: ultramarine depth owns the canvas; cyan-family light blues are highlights. Never use an accent role as a page, section or card background.","evidence":"theoryu-status CSS: depth is the ocean/page base (40 uses); surface, pale, water, ice and plate-signal appear only as badges, rules, selections, hovers and small fills.","coverage":{"canvas":">= 60% viewport","plate":"\u003c= 25% viewport","accent":"\u003c= 10% viewport; block \u003c= 4%","text":"text / strokes only"},"tiers":{"canvas":{"job":"Page and full-bleed base; may own the viewport.","roles":["depth","abyss","dive","work-water","contact-water"]},"plate":{"job":"Bounded panels, wells, media frames and structure on canvas.","roles":["cobalt","cobalt-strong","plate-stock","plate-face","ocean-mid"]},"accent":{"job":"Highlights: selected state, key numbers, badges, rules and hover fills.","roles":["surface","pale","water","ice","plate-signal","plate-cut","plate-paper","edge-blue","edge-ice","hover-on-depth","heat-surface"]},"text":{"job":"Text, rules and quiet marks. On canvas use on-depth roles; ink and quiet sit on light plates.","roles":["ink","quiet","on-depth","on-depth-quiet","line","line-depth","focus-on-depth","ink-shadow","heat-foreground","heat-muted","heat-border"]}},"aliases":{"canvas":"var(--depth)","canvas-work":"var(--work-water)","canvas-contact":"var(--contact-water)","on-canvas":"var(--on-depth)","on-canvas-quiet":"var(--on-depth-quiet)","line-canvas":"var(--line-depth)","accent":"var(--brand-cyan)","accent-soft":"var(--pale)","accent-fill":"var(--surface)"}},"typography":{"family":"Fusion Pixel 12px Mono zh-Hans","fallback":["Fusion Pixel 12px Mono zh-Hans","monospace"],"sizes":{"text-meta":".875rem","text-control":"1rem","text-body":"1.0625rem","text-emphasis":"1.1875rem","text-wordmark":"clamp(1.43rem,2.2vw,1.8rem)","text-card":"clamp(1.5rem,3.5vw,3.25rem)","text-dialog":"clamp(1.8rem,5vw,4.125rem)","text-title":"clamp(2.56rem,5.7vw,5.56rem)","text-hero":"clamp(3.68rem,min(8.15vw,13.3vh),7.69rem)"},"leading":{"compact":"1.26","body":"1.63"},"gate":{"minFontPx":19,"maxCharsPerLine":16,"maxCharsPerFrame":72,"maxTextRunsPerFrame":10},"fontAssets":{"regular":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"},"bold":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"}}},"layout":{"page":"min(100% - 100px, 1320px)"},"motion":{"rhythm":{"feedback":0.14,"quick":0.19,"presence":0.29,"content":0.25,"dialog":0.32,"scene":0.72,"archive":0.41,"optics":0.32,"rest":0.41},"spring":{"type":"spring","stiffness":425,"damping":33,"mass":0.58},"gsapEase":"expo.out","cssDurations":{"motion-feedback":"140ms","motion-wash":".42s","motion-refraction":".56s","motion-float":".88s"}},"geometry":{"topology":"independent-quadrilateral","titlePlate":{"maxChars":5,"maxWidthRatio":3},"rule":"Every independently moving solid layer is its own four-vertex quadrilateral; no translated clone stacks. Title plates stay within 3:1 width-to-height and carry at most 5 characters."},"background":{"principle":"One shared brand base; scene-specific composition fields. Ambient glyph texture is subordinate to content.","states":["ascii-deconstruct","ocean","armillary","reel","headphone"]},"icons":{"style":"solid semantic glyph","construction":"deconstructed filled glyph silhouette, no backing plate","microMotion":"140ms feedback, 420ms wash, 560ms refraction"}},"canvas":{"logicalWidth":960,"logicalHeight":720,"width":1920,"height":1440,"fps":60},"colors":{"ink":"#2409A8","paper":"#EAF7FF","blue":"#245BCF","aqua":"#42E8FF","dim":"#D8E9FB","white":"#EAF7FF","stage":"#2409A8","surface":"#3ED3F8","pale":"#37B5EE","depth":"#2409A8","quiet":"#2412AC","cobaltStrong":"#242AB8","oceanMid":"#2C80DB","onDepthQuiet":"#D8E9FB","hoverOnDepth":"#2440C2","plateStock":"#242AB8","plateFace":"#241EB2","plateCut":"#34A6E8","plateSignal":"#42E8FF","edgeIce":"#EAF7FF","edgeBlue":"#3AC2F2","line":"rgba(36,9,168,0.64)","lineDepth":"rgba(66,232,255,0.53)","inkShadow":"rgba(36,9,168,0.63)","heatSurface":"#40DDFB","heatForeground":"#2409A8","heatMuted":"#2412AC","heatBorder":"rgba(36,9,168,0.64)","waves":["#2409A8","#242AB8","#245BCF","#2C80DB","#3ED3F8"],"waveLines":["#3AC2F2","#EAF7FF"],"footerLine":"rgba(36,9,168,0.64)"},"fonts":{"display":"Fusion Pixel 12px Mono zh-Hans","cnSerif":"Fusion Pixel 12px Mono zh-Hans","mode":"vector-outlines","weights":[400,700],"source":{"regular":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"},"bold":{"url":"/brand/fonts/fusion-pixel-12px-monospaced-zh_hans.ttf","sha256":"31fc0fc4c7dd0250934e9e000d0c3d64958153d0308737adaf4bae09ac493537"}}},"motion":{"typeFPS":12,"waveLead":1.05,"waveDuration":1.95,"typeEnterPoses":[[-31,12,-0.19,0.8],[20,-7,-0.1,1.04],[-10,4,-0.16,0.97],[3,-2,-0.14,1.01],[0,0,-0.13,1]],"typeExitPoses":[[0,0,-0.13,1],[7,-3,-0.19,1.02],[28,-11,-0.23,0.96],[67,-19,-0.26,0.88]],"rhythm":{"feedback":0.14,"quick":0.19,"presence":0.29,"content":0.25,"dialog":0.32,"scene":0.72,"archive":0.41,"optics":0.32,"rest":0.41},"spring":{"type":"spring","stiffness":425,"damping":33,"mass":0.58},"gsapEase":"expo.out","ascii3d":{"scene":"deck","grid":[192,104],"loop":12,"phases":9,"fontScale":[1.14,1.6],"windUp":0.085,"stagger":{"gather":0.07,"scatter":0.075,"regather":0.06,"open":0.065},"spring":{"pose":[5.6,0.6],"body":[4.4,0.72],"roll":[4.6,0.68],"zoom":[7,0.56],"cam":[4.2,0.72],"flip":[8.5,0.74]},"stops":{"roll":{"fan":-1.66,"stack":-0.02},"zoom":{"fan":1,"compress":0.94,"stack":1.5,"showcase":1.57,"scatter":1.16},"slideX":{"fan":-1.05,"stack":-0.28,"scatter":-0.64},"camZ":{"fan":6,"stack":5.02,"showcase":4.72,"scatter":6.3}},"gate":{"coverage":0.16,"focalCoverage":0.25,"maxWindowCoverage":0.56,"largestCluster":0.035,"uniqueGlyphs":3,"motionDifference":0.055,"deconstructionMaskChange":0.025,"reassemblyMaskChange":0.025,"centroidXMax":0.45,"fanHeightMin":0.6,"zoomMinMax":0.96,"zoomMaxMin":1.52,"rollFan":-1.66,"rollFanTol":0.08,"rollStackAbsMax":0.3,"slideXMin":0.5,"camZRangeMin":1,"zetaMin":0.45,"zetaMax":0.8,"windUpMin":0.05,"windUpMax":0.12,"frameDeltaMax":0.12,"penetrationMax":0,"clearanceMin":0.004},"staging":{"scatterOut":0.55,"unflipLead":0.42,"slideLead":0.45}}}};
 const W=960,H=720,D=30,T=[0,4,8,12,16,20,24,28,30];let c=null;
 const {ink,paper,blue,aqua,dim,white}=TOKENS.colors;
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,sm=x=>{x=clamp(x);return x*x*(3-2*x)},ease=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))},out=x=>1-(1-clamp(x))**4,P=(t,a,b)=>ease((t-a)/(b-a));
@@ -2041,27 +2041,32 @@ const ASCII3D = (() => {
   // A fan   : an upright hand of cards radiating from a pivot below the frame
   // B stack : gathered into one deck, each card nicked sideways/forward
   // C scatter: dealt into a staggered floating cloud, odd cards flipped
+  // Every pose keeps each card in its own depth lane (z step > card thickness),
+  // so cards that overlap on screen never share a plane and never clip.
   const PIV_Y = -1.50;
   const FAN_R = 1.60, FAN_A = 0.345;
+  const Z_LANE = 0.026;               // fan & stack share one depth-lane step
   const SCAT_POSE = [
-    { x: -0.90, y: -0.30, z: -0.16, roll: -0.28, yaw: 0.18, pitch: 0 },
-    { x: -0.42, y: 0.50, z: 0.28, roll: -0.10, yaw: 0.08, pitch: PI },
-    { x: 0.02, y: -0.06, z: -0.22, roll: 0.03, yaw: -0.02, pitch: 0 },
-    { x: 0.46, y: 0.46, z: 0.26, roll: 0.12, yaw: -0.08, pitch: PI },
-    { x: 0.92, y: -0.34, z: -0.14, roll: 0.28, yaw: -0.16, pitch: 0 }
+    { x: -1.13, y: -0.74, z: -0.30, roll: -0.24, yaw: 0.14, pitch: 0 },
+    { x: -0.55, y: 0.86, z: 0.34, roll: -0.04, yaw: 0.04, pitch: PI },
+    { x: 0.02, y: -0.72, z: -0.42, roll: 0.03, yaw: -0.02, pitch: 0 },
+    { x: 0.55, y: 0.84, z: 0.30, roll: 0.04, yaw: -0.04, pitch: PI },
+    { x: 1.13, y: -0.72, z: -0.26, roll: 0.24, yaw: -0.14, pitch: 0 }
   ];
   const FAN = [], STACK = [], SCAT = [];
   for (let i = 0; i < NC; i++) {
     const fi = i - MID;
-    // A · fan: cards radiate from a pivot below the frame
+    // A · fan: cards radiate from a pivot below the frame, flat in their lanes
     const a = fi * FAN_A;
     FAN.push({
-      x: FAN_R * sin(a), y: PIV_Y + FAN_R * cos(a), z: fi * 0.010,
-      roll: -a, yaw: fi * 0.055, pitch: 0
+      x: FAN_R * sin(a), y: PIV_Y + FAN_R * cos(a), z: fi * Z_LANE,
+      roll: -a, yaw: 0, pitch: 0
     });
-    // B · stack: squared up into one deck, each card nicked sideways/forward
+    // B · stack: squared up into one deck, each card nicked sideways and
+    // lifted into its own z lane (same lane step as the fan, so cards never
+    // change depth order while they slide)
     STACK.push({
-      x: fi * 0.052, y: fi * 0.018, z: fi * 0.017,
+      x: fi * 0.052, y: fi * 0.018, z: fi * Z_LANE,
       roll: fi * 0.030, yaw: 0, pitch: 0
     });
     // C · scatter
@@ -2074,6 +2079,7 @@ const ASCII3D = (() => {
 
   // ---------- timeline of the 12s loop (shared with the demo UI) ----------
   const T_ANT = 0.85, T_G = 1.45, T_SW = 3.00, T_S = 4.10, T_H = 7.00, T_O = 8.15;
+  const T_R = T_H + 0.55; // regather body: waits for the slide-in so the camera never pushes onto a still-spread cloud
   const PHASES = [
     { a: 0.00, b: T_ANT, id: "hold", name: "静置" },
     { a: T_ANT, b: T_G, id: "antic", name: "蓄力" },
@@ -2087,7 +2093,8 @@ const ASCII3D = (() => {
   ];
 
   // spring constants: zeta sets the overshoot, omega sets the weight/pace
-  const POSE_W = 5.6, POSE_Z = 0.60;    // per-card gather / scatter / flip
+  const POSE_W = 5.6, POSE_Z = 0.60;    // per-card slide / roll
+  const FLIP_W = 8.5, FLIP_Z = 0.74;    // face flip + depth-lane change (quick, tight)
   const BODY_W = 4.4, BODY_Z = 0.72;    // deck yaw / pitch / slide
   const ROLL_W = 4.6, ROLL_Z = 0.68;    // deck roll (upright ↔ vertical fan)
   const ZOOM_W = 7.0, ZOOM_Z = 0.56;    // group zoom (stack up ↔ scatter down)
@@ -2103,8 +2110,8 @@ const ASCII3D = (() => {
     [T_ANT, -1.10],            // wind-up: drift a touch further left
     [T_G, -0.28],              // gather: slide toward centre-left
     [T_SW + 0.15, -0.40],      // showcase: drift left under the orbit
-    [T_S, -0.82],              // scatter: settle back into the left half
-    [T_H, -0.28],              // regather: back to the stack spot
+    [T_S, -0.64],              // scatter: settle back into the left half
+    [T_R, -0.28],              // regather: back to the stack spot
     [T_O, GX0]                 // fan opens: slide left
   ]);
   const GY_STEPS = seqScalar(GY0, [
@@ -2113,7 +2120,7 @@ const ASCII3D = (() => {
     [T_SW + 0.15, 0.18],
     [T_SW + 0.62, 0.13],
     [T_S, 0.07],
-    [T_H, 0.15],
+    [T_R, 0.15],
     [T_O, GY0]
   ]);
   const ZOOM_STEPS = seqScalar(ZOOM0, [
@@ -2122,7 +2129,7 @@ const ASCII3D = (() => {
     [T_SW + 0.15, 1.57],       // showcase: push a touch closer
     [T_SW + 0.70, 1.52],
     [T_S, 1.16],               // scatter: cards shrink as they spread
-    [T_H, 1.50],               // regather: grow back into the stack
+    [T_R, 1.50],               // regather: grow back into the stack
     [T_O, ZOOM0]               // fan: back to base size
   ]);
   const GROLL_STEPS = seqScalar(ROLL0, [
@@ -2130,7 +2137,7 @@ const ASCII3D = (() => {
     [T_G, -0.02],              // stack stands upright
     [T_SW + 0.15, 0.02],
     [T_S, -0.16],              // scatter tilts slightly
-    [T_H, 0.00],
+    [T_R, 0.00],
     [T_O, ROLL0]               // fan opens: roll back ~95°
   ]);
   const YAW_STEPS = seqScalar(YAW0, [
@@ -2139,7 +2146,7 @@ const ASCII3D = (() => {
     [T_SW + 0.05, 0.68],       // showcase: swing across to show the stack edges
     [T_SW + 0.72, 0.02],
     [T_S, 0.10],
-    [T_H, -0.08],
+    [T_R, -0.08],
     [T_O, YAW0]
   ]);
   const PITCH_STEPS = seqScalar(PITCH0, [
@@ -2148,7 +2155,7 @@ const ASCII3D = (() => {
     [T_SW + 0.05, -0.10],
     [T_SW + 0.72, 0.10],
     [T_S, 0.14],
-    [T_H, 0.08],
+    [T_R, 0.08],
     [T_O, PITCH0]
   ]);
 
@@ -2162,31 +2169,59 @@ const ASCII3D = (() => {
     [T_SW + 0.72, -0.16, 0.28, 4.95],   // showcase: drift back
     [T_S, 0.44, 0.22, 6.30],            // scatter: pull back and swing right
     [6.45, 0.24, 0.30, 5.80],           // hold: slow push in
-    [T_H, 0.14, 0.26, 5.02],            // regather: push in on the stack
+    [T_R, 0.14, 0.26, 5.02],            // regather: push in on the stack
     [T_O, CAM0[0], CAM0[1], CAM0[2]]    // fan opens: pull back to rest
   ]);
 
   // per-card pose steps: FAN → STACK → SCAT → STACK → FAN, staggered so cards
   // follow each other (close: top→bottom, deal: left→right, regather: left→
   // right, fan open: top→bottom). Each move winds up, overshoots and rings.
+  //
+  // Collision-safe staging (see docs/ascii-art.md):
+  //   · gather / fan-open slide every card flat in its own depth lane, so
+  //     parallel cards may overlap on screen without ever touching;
+  //   · scatter first slides the cards out on those lanes, then moves depth,
+  //     yaw and the face flip once the cards are clear of the deck;
+  //   · regather flips the cards upright and returns them to their lanes at
+  //     the scattered spot, then slides them back into the stack.
   const KEYS = ["x", "y", "z", "roll", "yaw", "pitch"];
+  const SCAT_OUT = 0.55;   // scatter: slide-out lead before depth / yaw / flip
+  const UNFLIP_LEAD = 0.42; // regather: unflip starts this long before T_H
+  const SLIDE_LEAD = 0.45;  // regather: slide-in starts this long after T_H
   const STEPS = [];
   for (let i = 0; i < NC; i++) {
     const tG = T_G + i * 0.070;
     const tS = T_S + i * 0.075;
-    const tH = T_H + i * 0.060;
+    const tS2 = tS + SCAT_OUT;
+    const tU = T_H - UNFLIP_LEAD + i * 0.030;
+    const tH = T_H + SLIDE_LEAD + i * 0.060;
     const tO = T_O + i * 0.065;
     const st = {};
     for (const k of KEYS) {
       const A = FAN[i][k], B = STACK[i][k], C = SCAT[i][k];
-      const seq = [[tG, B], [tS, C], [tH, B], [tO, A]];
+      const flipKey = k === "yaw" || k === "pitch";
+      const depthKey = k === "z";
+      const seq = [
+        [tG, B],
+        flipKey || depthKey ? [tS2, C] : [tS, C],
+        flipKey || depthKey ? [tU, B] : [tH, B],
+        [tO, A]
+      ];
       const steps = []; let prev = A;
+      // face flips and depth changes carry no reverse wind-up: a pre-tilt or
+      // pre-lift would push the card into its neighbour's lane before it has
+      // cleared the deck
+      const wind = flipKey || depthKey ? 0 : WIND;
       for (let s = 0; s < seq.length; s++) {
         const d = seq[s][1] - prev;
-        if (abs(d) > 1e-9) steps.push([seq[s][0] - WIND_T, -WIND * d], [seq[s][0], (1 + WIND) * d]);
+        if (abs(d) > 1e-9) {
+          if (wind) steps.push([seq[s][0] - WIND_T, -wind * d]);
+          steps.push([seq[s][0], (1 + wind) * d]);
+        }
         prev = seq[s][1];
       }
-      st[k] = steps;
+      const quick = flipKey || depthKey;
+      st[k] = { list: steps, w: quick ? FLIP_W : POSE_W, damp: quick ? FLIP_Z : POSE_Z };
     }
     STEPS.push(st);
   }
@@ -2302,16 +2337,39 @@ const ASCII3D = (() => {
   const WC = Array.from({ length: 8 }, () => [0, 0, 0]); // world, after group move
   const Q4 = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
 
+  // Card pose in the deck's local frame (before the rigid group move): the
+  // single evaluator behind addDeck, probe and the self-check gate.
+  function poseOf(t, i) {
+    const S = STEPS[i];
+    return [
+      FAN[i].x + springSeq(t, S.x.list, S.x.w, S.x.damp),
+      FAN[i].y + springSeq(t, S.y.list, S.y.w, S.y.damp),
+      FAN[i].z + springSeq(t, S.z.list, S.z.w, S.z.damp),
+      FAN[i].roll + springSeq(t, S.roll.list, S.roll.w, S.roll.damp),
+      FAN[i].yaw + springSeq(t, S.yaw.list, S.yaw.w, S.yaw.damp),
+      FAN[i].pitch + springSeq(t, S.pitch.list, S.pitch.w, S.pitch.damp)
+    ];
+  }
+  // Local-frame OBB corners of every card at t. The group move is a rigid
+  // rotation plus a uniform positive scale, which preserves intersection, so
+  // the clipping gate can check these boxes directly.
+  function boxesAt(t) {
+    const lt = ((t % LOOP) + LOOP) % LOOP;
+    const boxes = [];
+    for (let i = 0; i < NC; i++) {
+      const p = poseOf(lt, i);
+      boxes.push(CORN.map(c => {
+        const r = rotEuler(c[0], c[1], c[2], p[4], p[5], p[3]);
+        return [p[0] + r[0], p[1] + r[1], p[2] + r[2]];
+      }));
+    }
+    return boxes;
+  }
+
   function addDeck(t, sc, yaw, pitch, roll, gx, gy) {
     probePose.length = 0;
     for (let i = 0; i < NC; i++) {
-      const S = STEPS[i];
-      const px = FAN[i].x + springSeq(t, S.x, POSE_W, POSE_Z);
-      const py = FAN[i].y + springSeq(t, S.y, POSE_W, POSE_Z);
-      const pz = FAN[i].z + springSeq(t, S.z, POSE_W, POSE_Z);
-      const cr = FAN[i].roll + springSeq(t, S.roll, POSE_W, POSE_Z);
-      const cy = FAN[i].yaw + springSeq(t, S.yaw, POSE_W, POSE_Z);
-      const cp = FAN[i].pitch + springSeq(t, S.pitch, POSE_W, POSE_Z);
+      const [px, py, pz, cr, cy, cp] = poseOf(t, i);
       probePose.push([px, py, pz, cr, cy, cp]);
 
       for (let k = 0; k < 8; k++) {
@@ -2542,7 +2600,8 @@ const ASCII3D = (() => {
     return {
       time: lt, cam: last.cam.slice(), gx: last.gx, gy: last.gy, zoom: last.zoom,
       roll: last.roll, yaw: last.yaw, pitch: last.pitch,
-      cards: probePose.map(p => p.slice())
+      cards: probePose.map(p => p.slice()),
+      boxes: boxesAt(lt)
     };
   }
   // Scene spec: the numbers the design contract and the self-check gate refer to.
@@ -2550,20 +2609,22 @@ const ASCII3D = (() => {
     id: "deck",
     name: "3D ASCII / DECK",
     cards: NC,
+    cardSize: { width: CW, height: CH, thickness: CT },
     grid: [COLS, ROWS],
     loop: LOOP,
     verbs: ["gather", "scatter", "dolly", "fan"],
     windUp: WIND,
     stagger: { gather: 0.070, scatter: 0.075, regather: 0.060, open: 0.065 },
+    staging: { scatterOut: SCAT_OUT, unflipLead: UNFLIP_LEAD, slideLead: SLIDE_LEAD },
     stops: {
       roll: { fan: ROLL0, stack: -0.02 },
       zoom: { fan: ZOOM0, compress: 0.94, stack: 1.50, showcase: 1.57, scatter: 1.16 },
-      slideX: { fan: GX0, stack: -0.28, scatter: -0.82 },
+      slideX: { fan: GX0, stack: -0.28, scatter: -0.64 },
       camZ: { fan: CAM0[2], stack: 5.02, showcase: 4.72, scatter: 6.30 }
     },
     spring: {
-      pose: [POSE_W, POSE_Z], body: [BODY_W, BODY_Z], roll: [ROLL_W, ROLL_Z],
-      zoom: [ZOOM_W, ZOOM_Z], cam: [CAM_W, CAM_Z]
+      pose: [POSE_W, POSE_Z], flip: [FLIP_W, FLIP_Z], body: [BODY_W, BODY_Z],
+      roll: [ROLL_W, ROLL_Z], zoom: [ZOOM_W, ZOOM_Z], cam: [CAM_W, CAM_Z]
     },
     phases: PHASES
   });
@@ -2576,7 +2637,7 @@ const ASCII3D = (() => {
       detail: "3D ASCII · " + stats.tris + " TRIS · " + Math.round(stats.coverage * 100) + "% FIELD · " + stats.glyphs + " GLYPHS"
     };
   }
-  return { render, draw, grid, probe, COLS, ROWS, LOOP, PHASES, SCENE, stats: () => stats };
+  return { render, draw, grid, probe, boxesAt, COLS, ROWS, LOOP, PHASES, SCENE, stats: () => stats };
 })();
 
 // ============================================================================
@@ -2603,7 +2664,8 @@ const ASCII_ART = (() => {
     rollFan: -1.66, rollFanTol: 0.08, rollStackAbsMax: 0.30,
     slideXMin: 0.50, camZRangeMin: 1.00,
     zetaMin: 0.45, zetaMax: 0.80, windUpMin: 0.05, windUpMax: 0.12,
-    frameDeltaMax: 0.12
+    frameDeltaMax: 0.12,
+    penetrationMax: 0, clearanceMin: 0.004
   });
   function grid(t) { return ASCII3D.grid(t); }
   function measure(frame) {
@@ -2668,7 +2730,7 @@ const ASCII_ART = (() => {
     return { status: issues.length ? "BLOCK" : "PASS", issues, frames, deconstructionMaskChange: deconstruct, reassemblyMaskChange: reassemble, motion };
   }
   function draw(t) { ASCII3D.draw(t); }
-  return { cols: COLS, rows: ROWS, grid, measure, difference, maskDifference, audit, draw, probe: ASCII3D.probe, SCENE: ASCII3D.SCENE, LIMITS, SCENE_LIMITS };
+  return { cols: COLS, rows: ROWS, grid, measure, difference, maskDifference, audit, draw, probe: ASCII3D.probe, boxesAt: ASCII3D.boxesAt, SCENE: ASCII3D.SCENE, LIMITS, SCENE_LIMITS };
 })();
 
 // Rule: a work uses exactly ONE background state for its whole duration.
@@ -2716,8 +2778,8 @@ function brandBackground(t, mode = "ascii-deconstruct", chapterIndex = 0, wavePo
 <script>
 (function(){
   const $ = s => document.querySelector(s);
-  const DATA = {"default":"ascii-deconstruct","presets":[{"id":"ascii-deconstruct","family":"ascii","name":"ASCII 3D / DECK","zh":"塔罗牌组","short":"五张牌在字符场聚散，扇面开合。","weight":"default","tagline":"五张悬浮塔罗牌在 192×104 字符场里聚拢散开、推近拉远、扇面收束展开；全通道 spring。","bestFor":["秩序与聚散","选择 / 牌面 / 策略","抽象概念的结构化演示"],"avoid":["流体、波浪、连续渐变类主题"],"engine":"runtime/ascii-art.js","scene":"DECK","density":"192×104","cycle":12,"phases":9,"gate":{"status":"PASS","issues":0,"coverage":0.2153,"focalCoverage":0.3542,"uniqueGlyphs":3}},{"id":"ocean","family":"ocean","name":"OCEAN / FLOW","zh":"ASCII 波场","short":"192×104 字符层叠波场，随章节转向流动。","weight":"alternate","tagline":"以 192×104 高密度字符与 4×4 抖动渲染的层叠波场，随章节改变重心与方向。","bestFor":["流体 / 波浪 / 节奏","渐变、过程、生成与传播"],"avoid":["需要清晰物体轮廓、牌面或机械结构的主题"],"engine":"runtime/ocean.js","scene":"oceanRibbon","density":"192×104","cycle":null,"phases":null},{"id":"armillary","family":"ascii","name":"ASCII 3D / ARMILLARY","zh":"星盘浑天仪","short":"实心星盘局部裁切，分层炸开翻转。","weight":"alternate","tagline":"四层真光栅实心星盘与八面体菱晶核心在 192×104 字符场里以大幅局部裁切构图分层炸开、翻转露背，配一次广角喘息闭环。","bestFor":["精密机制 / 天文 / 结构拆解","空间纵深与层级切换","需要强烈巨构压迫感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/armillary.js","scene":"ARMILLARY","density":"192×104","cycle":12,"phases":9,"gate":{"status":"PASS","issues":0,"coverage":0.2153,"focalCoverage":0.3542,"uniqueGlyphs":3}},{"id":"reel","family":"ascii","name":"ASCII 3D / REEL","zh":"开卷磁带机","short":"双盘带壳局部裁切，斜轴拆解走带。","weight":"alternate","tagline":"粗野主义机身与双三窗开卷磁带盘在 192×104 字符场里以大幅局部裁切构图斜轴拆解、翻转露背走带，配一次广角喘息闭环。","bestFor":["模拟信号 / 音频 / 录制与回放","工业机电结构拆解","需要厚重机身压迫感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/reel.js","scene":"REEL","density":"192×104","cycle":12,"phases":8,"gate":{"status":"PASS","issues":0,"coverage":0.2153,"focalCoverage":0.3542,"uniqueGlyphs":3}},{"id":"headphone","family":"ascii","name":"ASCII 3D / HEADPHONE","zh":"极简有线耳机","short":"一体式椭圆耳机特写环绕，横向拆解。","weight":"alternate","tagline":"一体式弧形头梁、内收椭圆厚耳垫与外嵌穹顶金属盘在 192×104 字符场里以多段局部特写和大角度环绕旋转横向拆解，配一次广角喘息闭环。","bestFor":["音频 / 音乐 / 声学与聆听","极简消费电子产品拆解","需要大角度特写环绕感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/headphone.js","scene":"HEADPHONE","density":"192×104","cycle":12,"phases":8,"gate":{"status":"PASS","issues":0,"coverage":0.2153,"focalCoverage":0.3542,"uniqueGlyphs":3}}]};
-  const REVISION = "302f16324f58";
+  const DATA = {"default":"ascii-deconstruct","presets":[{"id":"ascii-deconstruct","family":"ascii","name":"ASCII 3D / DECK","zh":"塔罗牌组","short":"五张牌在字符场聚散，扇面开合。","weight":"default","tagline":"五张悬浮塔罗牌在 192×104 字符场里聚拢散开、推近拉远、扇面收束展开；全通道 spring。","bestFor":["秩序与聚散","选择 / 牌面 / 策略","抽象概念的结构化演示"],"avoid":["流体、波浪、连续渐变类主题"],"engine":"runtime/ascii-art.js","scene":"DECK","density":"192×104","cycle":12,"phases":9,"gate":{"status":"PASS","issues":0,"coverage":0.2475,"focalCoverage":0.3882,"uniqueGlyphs":3}},{"id":"ocean","family":"ocean","name":"OCEAN / FLOW","zh":"ASCII 波场","short":"192×104 字符层叠波场，随章节转向流动。","weight":"alternate","tagline":"以 192×104 高密度字符与 4×4 抖动渲染的层叠波场，随章节改变重心与方向。","bestFor":["流体 / 波浪 / 节奏","渐变、过程、生成与传播"],"avoid":["需要清晰物体轮廓、牌面或机械结构的主题"],"engine":"runtime/ocean.js","scene":"oceanRibbon","density":"192×104","cycle":null,"phases":null},{"id":"armillary","family":"ascii","name":"ASCII 3D / ARMILLARY","zh":"星盘浑天仪","short":"实心星盘局部裁切，分层炸开翻转。","weight":"alternate","tagline":"四层真光栅实心星盘与八面体菱晶核心在 192×104 字符场里以大幅局部裁切构图分层炸开、翻转露背，配一次广角喘息闭环。","bestFor":["精密机制 / 天文 / 结构拆解","空间纵深与层级切换","需要强烈巨构压迫感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/armillary.js","scene":"ARMILLARY","density":"192×104","cycle":12,"phases":9,"gate":{"status":"PASS","issues":0,"coverage":0.2475,"focalCoverage":0.3882,"uniqueGlyphs":3}},{"id":"reel","family":"ascii","name":"ASCII 3D / REEL","zh":"开卷磁带机","short":"双盘带壳局部裁切，斜轴拆解走带。","weight":"alternate","tagline":"粗野主义机身与双三窗开卷磁带盘在 192×104 字符场里以大幅局部裁切构图斜轴拆解、翻转露背走带，配一次广角喘息闭环。","bestFor":["模拟信号 / 音频 / 录制与回放","工业机电结构拆解","需要厚重机身压迫感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/reel.js","scene":"REEL","density":"192×104","cycle":12,"phases":8,"gate":{"status":"PASS","issues":0,"coverage":0.2475,"focalCoverage":0.3882,"uniqueGlyphs":3}},{"id":"headphone","family":"ascii","name":"ASCII 3D / HEADPHONE","zh":"极简有线耳机","short":"一体式椭圆耳机特写环绕，横向拆解。","weight":"alternate","tagline":"一体式弧形头梁、内收椭圆厚耳垫与外嵌穹顶金属盘在 192×104 字符场里以多段局部特写和大角度环绕旋转横向拆解，配一次广角喘息闭环。","bestFor":["音频 / 音乐 / 声学与聆听","极简消费电子产品拆解","需要大角度特写环绕感的开场"],"avoid":["需要全程完整居中展示物体的说明镜头","流体、波浪类主题"],"engine":"runtime/headphone.js","scene":"HEADPHONE","density":"192×104","cycle":12,"phases":8,"gate":{"status":"PASS","issues":0,"coverage":0.2475,"focalCoverage":0.3882,"uniqueGlyphs":3}}]};
+  const REVISION = "00c5bec6aec2";
   const SERVE = false;
   let active = DATA.default || DATA.presets[0].id;
 

@@ -11,7 +11,7 @@
 | Geometry | IQD convex quadrilaterals, distinct shapes, no clone stacks |
 | Title plate | Width ≤ height × 3 (`geometry.titlePlate.maxWidthRatio`) and title text ≤ 5 characters (`maxChars`); overwide literal plates and overlong chapter titles BLOCK |
 | Background | Exactly one of ascii-deconstruct or ocean per work, constant across all chapters and cuts; no mixing, no retired blueprint/radial/split/spectrum/converge/rebuild |
-| ASCII density | ≥16% overall, ≥25% focal, ≥56% densest local window, ≥3.5% connected structure, ≥3 glyphs; sampled motion and gather/fan silhouette change must pass; plus scene self-check (loop closure, left-biased composition, zoom/dolly/roll/slide, spring ζ, wind-up, 60Hz frame delta) or BLOCK |
+| ASCII density | ≥16% overall, ≥25% focal, ≥56% densest local window, ≥3.5% connected structure, ≥3 glyphs; sampled motion and gather/fan silhouette change must pass; plus scene self-check (loop closure, left-biased composition, zoom/dolly/roll/slide, spring ζ, wind-up, 60Hz frame delta, 240Hz card OBB-SAT: zero interpenetration and clearance ≥ 0.004) or BLOCK |
 | Semantics | Solid glyphs are recognizable and relevant |
 | Motion | Website timing/easing; shared objects cross cuts; no needless spring |
 | Determinism | Frame A → B → A matches PNG hash; no browser errors |

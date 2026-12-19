@@ -9,10 +9,10 @@ ASCII 是构图材料，不是终端贴图，也不是稀疏字符噪声。它�
 - Runtime：`runtime/ascii-art.js`（ENGINE + SCENE 同文件；换场景只改 SCENE 段）
 - Adapter：`asciiDeconstructField(t)` / `brandBackground(t, "ascii-deconstruct")`
 - Canonical field：`192 × 104` 字符格，`12 s` 无缝循环，`9` 个命名阶段，5 张塔罗牌
-- API：`ASCII_ART.grid(t)` · `measure(frame)` · `difference(a,b)` · `maskDifference(a,b)` · `audit()` · `draw(t)` · `probe(t)` · `SCENE` · `LIMITS` · `SCENE_LIMITS`
-- Tokens：`tokens.json → motion.ascii3d`（`grid / spring / stops / stagger / gate`；与 `LIMITS`、`SCENE_LIMITS` 逐项一致，由测试兜底）
+- API：`ASCII_ART.grid(t)` · `measure(frame)` · `difference(a,b)` · `maskDifference(a,b)` · `audit()` · `draw(t)` · `probe(t)` · `boxesAt(t)` · `SCENE` · `LIMITS` · `SCENE_LIMITS`
+- Tokens：`tokens.json → motion.ascii3d`（`grid / spring / stops / stagger / staging / gate`；与 `SCENE`、`LIMITS`、`SCENE_LIMITS` 逐项一致，由测试兜底）
 
-## 七条设计规则（做到这几条就得到目标效果）
+## 八条设计规则（做到这几条就得到目标效果）
 
 | # | 规则 | 数值锚点 | 验收 |
 |---|---|---|---|
@@ -23,6 +23,7 @@ ASCII 是构图材料，不是终端贴图，也不是稀疏字符噪声。它�
 | 5 | **空间联动**：位置+旋转+缩放+相机一起动 | 收束 `zoom 1.50`、散开 `1.16`、扇面滚转 `-1.66 rad`（≈95°）、滑移 `gx -1.05↔-0.28`、相机 `z 6.30↔4.72` | 每个动词至少同时驱动 3 个通道 |
 | 6 | **曲线**：全通道欠阻尼 spring 阶跃叠加 | ζ 0.56–0.72（Gate 允许区间 [0.45, 0.80]）；每段 8.5% 反向预备（`windUp`）；错峰 0.06–0.08 s；起止速度为零 | 60 Hz 帧间位移峰值 ≤ 0.12；预回/过冲存在 |
 | 7 | **闭环**：12 s 精确无缝 | 每段位移和为零 | `difference(grid(0), grid(12)) === 0` |
+| 8 | **不穿模**：同框重叠只发生在投影，不在 3D 相交 | 扇面/牌叠共用一条深度车道步长 `Z_LANE 0.026`（牌厚 `0.016`）；平行牌面滑行时重叠也不相交。散开为上下两排：上排 2 张翻面牌、下排 3 张正面牌，5 张牌投影互不交叠；翻面与深度变化在滑出 0.55 s 后单独进行（`flip` 弹簧 8.5 / 0.74，无反向预备角）；回聚先翻正并回车道，0.45 s 后再滑入 | 240 Hz 逐帧 OBB-SAT：穿插 = 0、最小间隙 ≥ 0.004（`ASCII_CARD_CLIPPING` / `ASCII_CARD_NEAR_MISS`） |
 
 ## 12 s 编排（9 阶段）
 
@@ -32,9 +33,9 @@ ASCII 是构图材料，不是终端贴图，也不是稀疏字符噪声。它�
 | 0.85–1.45 | `antic` 蓄力 | 整体压缩 0.94、反向转、相机微推 |
 | 1.45–3.00 | `gather` 收束成叠 | 逐张错峰合拢；滑向中左、放大到 1.50×、相机推到 z≈5.0 |
 | 3.00–4.10 | `sweep` 牌叠展示 | 整叠摆转 yaw 0.68、相机左绕贴近 z≈4.72 |
-| 4.10–5.75 | `scatter` 散开成阵 | 逐张散开（奇数张翻面）；整组缩到 1.16×、相机拉远右移 z≈6.30 |
-| 5.75–7.00 | `hold2` 散开停留 | 相机缓推 |
-| 7.00–8.15 | `regather` 聚拢成叠 | 收拢、放大回 1.50×、推近 |
+| 4.10–5.75 | `scatter` 散开成阵 | 先逐张沿各自深度车道滑出（保持平行牌面），滑出 0.55 s 后牌 1 / 3 翻面、全员 yaw 与深度到位；整组缩到 1.16×、相机拉远右移 z≈6.30 |
+| 5.75–7.00 | `hold2` 散开停留 | 相机缓推；6.58 s 起翻面牌在原地翻正并回深度车道（`regather` 预备） |
+| 7.00–8.15 | `regather` 聚拢成叠 | 7.45 s 起逐张滑回牌叠；整组 7.55 s 起收拢、放大回 1.50×、镜头推近 |
 | 8.15–10.00 | `fan` 扇面展开 | 整组转回 −95° 垂直扇面、左移、缩回 1.0×、相机拉远 |
 | 10.00–12.00 | `settle` 落定 | 阻尼收尾 |
 
@@ -42,13 +43,14 @@ ASCII 是构图材料，不是终端贴图，也不是稀疏字符噪声。它�
 
 | 通道 | ω | ζ |
 |---|---:|---:|
-| `pose` 单张牌位移/翻转/角度 | 5.6 | 0.60 |
+| `pose` 单张牌滑行 / 滚转 | 5.6 | 0.60 |
+| `flip` 翻面 / yaw / 深度车道切换 | 8.5 | 0.74 |
 | `body` 整组 yaw/pitch/位移 | 4.4 | 0.72 |
 | `roll` 整组滚转 | 4.6 | 0.68 |
 | `zoom` 整组缩放 | 7.0 | 0.56 |
 | `cam` 相机推拉摇移 | 4.2 | 0.72 |
 
-`windUp = 0.085`（每段先反向 8.5% 再出发）；错峰：收束 0.070 s / 散开 0.075 s / 聚拢 0.060 s / 展开 0.065 s。
+`windUp = 0.085`（每段先反向 8.5% 再出发）；错峰：收束 0.070 s / 散开 0.075 s / 聚拢 0.060 s / 展开 0.065 s。翻面与深度通道不带反向预备角（预备角会让牌边先扫过邻牌，直接破坏不穿模）；分段时序 `staging = { scatterOut: 0.55, unflipLead: 0.42, slideLead: 0.45 }`。
 
 ## Gate 门禁（`scripts/ascii-density-gate.cjs`）
 
@@ -78,6 +80,7 @@ Gate 是硬性 BLOCK，分两层，全部由 `node scripts/ascii-density-gate.cj
 | 位移 | 扇面→牌叠 `|Δgx| ≥ 0.50` | `ASCII_NO_SLIDE` |
 | 弹簧 | 所有 ζ ∈ [0.45, 0.80]；`windUp ∈ [0.05, 0.12]` | `ASCII_OFF_SPEC_SPRING` / `ASCII_NO_ANTICIPATION` |
 | 连续性 | 60 Hz 相机/单牌位移峰值 `≤ 0.12` | `ASCII_HARD_CUT` |
+| 不穿模 | 240 Hz 扫描 `boxesAt(t)`（牌局部 OBB，整组变换为刚体+等比缩放，不影响相交）：两两 OBB-SAT 穿插为 0、最小间隙 `≥ 0.004` | `ASCII_CARD_CLIPPING` / `ASCII_CARD_NEAR_MISS` |
 
 ## 否决清单（出现即 BLOCK 或退回）
 

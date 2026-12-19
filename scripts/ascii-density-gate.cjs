@@ -22,6 +22,36 @@ function auditGrid(rows) {
   }
   return { status: issues.length ? 'BLOCK' : 'PASS', issues, metrics };
 }
+// separating-axis gap between two card OBBs (8 corners each, local frame):
+// positive = air between the cards, negative = penetration depth
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+function boxSeparation(ca, cb) {
+  const frameOf = c => {
+    const centre = [0, 1, 2].map(k => c.reduce((s, p) => s + p[k], 0) / 8);
+    const ex = sub3(c[1], c[0]), ey = sub3(c[3], c[0]), ez = sub3(c[4], c[0]);
+    return { c: centre, e: [unit3(ex), unit3(ey), unit3(ez)], h: [Math.hypot(...ex) / 2, Math.hypot(...ey) / 2, Math.hypot(...ez) / 2] };
+  };
+  const A = frameOf(ca), B = frameOf(cb);
+  const d = sub3(B.c, A.c);
+  const axes = [...A.e, ...B.e];
+  for (const a of A.e) for (const b of B.e) {
+    const cr = cross3(a, b);
+    if (Math.hypot(cr[0], cr[1], cr[2]) > 1e-6) axes.push(unit3(cr));
+  }
+  let best = -Infinity;
+  for (const ax of axes) {
+    let rA = 0, rB = 0;
+    for (let i = 0; i < 3; i++) {
+      rA += A.h[i] * Math.abs(dot3(A.e[i], ax));
+      rB += B.h[i] * Math.abs(dot3(B.e[i], ax));
+    }
+    best = Math.max(best, Math.abs(dot3(d, ax)) - rA - rB);
+  }
+  return best;
+}
 function bbox(frame) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (let r = 0; r < frame.rows; r++) for (let q = 0; q < frame.cols; q++) if (frame.chars[r][q] !== ' ') { if (q < x0) x0 = q; if (q > x1) x1 = q; if (r < y0) y0 = r; if (r > y1) y1 = r; }
@@ -53,6 +83,20 @@ function auditScene() {
     prev = p;
   }
   values.zoomMin = zoomMin; values.zoomMax = zoomMax; values.camZMin = camZMin; values.camZMax = camZMax;
+
+  // card clipping: sweep at 240 Hz, no two cards may touch and all keep a small air gap
+  let penetration = 0, clearance = Infinity, clearAt = 0, clearPair = '', penAt = 0, penPair = '';
+  for (let k = 0; k < 240 * ASCII_ART.SCENE.loop; k++) {
+    const t = k / 240, boxes = ASCII_ART.boxesAt(t);
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const gap = boxSeparation(boxes[i], boxes[j]);
+      if (gap < 0 && -gap > penetration) { penetration = -gap; penAt = t; penPair = i + '-' + j; }
+      if (gap < clearance) { clearance = gap; clearAt = t; clearPair = i + '-' + j; }
+    }
+  }
+  values.cardPenetration = penetration; values.cardClearance = clearance;
+  if (penetration > SCENE_LIMITS.penetrationMax) issues.push({ code: 'ASCII_CARD_CLIPPING', metric: 'penetration', value: penetration, max: SCENE_LIMITS.penetrationMax, at: penAt, pair: penPair });
+  if (clearance < SCENE_LIMITS.clearanceMin) issues.push({ code: 'ASCII_CARD_NEAR_MISS', metric: 'clearance', value: clearance, min: SCENE_LIMITS.clearanceMin, at: clearAt, pair: clearPair });
   values.maxCamDelta = maxCamDelta; values.maxCardDelta = maxCardDelta;
   if (zoomMin > SCENE_LIMITS.zoomMinMax || zoomMax < SCENE_LIMITS.zoomMaxMin) issues.push({ code: 'ASCII_NO_ZOOM_RANGE', min: zoomMin, max: zoomMax, needMinAtMost: SCENE_LIMITS.zoomMinMax, needMaxAtLeast: SCENE_LIMITS.zoomMaxMin });
   if (camZMax - camZMin < SCENE_LIMITS.camZRangeMin) issues.push({ code: 'ASCII_NO_DOLLY', range: camZMax - camZMin, min: SCENE_LIMITS.camZRangeMin });
@@ -75,11 +119,15 @@ function auditScene() {
 function auditRuntime() {
   const base = ASCII_ART.audit();
   const scene = auditScene();
-  const fmt = issue => ({ ...issue, message: issue.code + ' at t=' + (issue.time ?? (issue.from !== undefined ? issue.from + '→' + issue.to : 'scene')) + ': ' + (issue.metric || 'change') + '=' + (issue.value ?? issue.deconstructionMaskChange) + ', required ' + issue.min });
+  const fmt = issue => {
+    const where = issue.pair ? 't=' + issue.at.toFixed(2) + 's (' + issue.pair + ')' : 't=' + (issue.time ?? (issue.from !== undefined ? issue.from + '→' + issue.to : 'scene'));
+    const need = issue.min !== undefined ? 'required >= ' + issue.min : issue.max !== undefined ? 'required <= ' + issue.max : '';
+    return { ...issue, message: issue.code + ' at ' + where + ': ' + (issue.metric || 'change') + '=' + (issue.value ?? issue.deconstructionMaskChange) + (need ? ', ' + need : '') };
+  };
   const issues = [...base.issues, ...scene.issues].map(fmt);
   return { ...base, scene, limits: LIMITS, status: issues.length ? 'BLOCK' : 'PASS', issues };
 }
-module.exports = { LIMITS, SCENE_LIMITS, auditGrid, auditRuntime, auditScene };
+module.exports = { LIMITS, SCENE_LIMITS, auditGrid, auditRuntime, auditScene, boxSeparation };
 if (require.main === module) {
   const result = auditRuntime();
   console.log(JSON.stringify({ status: result.status, issues: result.issues, scene: result.scene, limits: result.limits }, null, 2));

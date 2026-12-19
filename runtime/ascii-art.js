@@ -110,27 +110,32 @@ const ASCII3D = (() => {
   // A fan   : an upright hand of cards radiating from a pivot below the frame
   // B stack : gathered into one deck, each card nicked sideways/forward
   // C scatter: dealt into a staggered floating cloud, odd cards flipped
+  // Every pose keeps each card in its own depth lane (z step > card thickness),
+  // so cards that overlap on screen never share a plane and never clip.
   const PIV_Y = -1.50;
   const FAN_R = 1.60, FAN_A = 0.345;
+  const Z_LANE = 0.026;               // fan & stack share one depth-lane step
   const SCAT_POSE = [
-    { x: -0.90, y: -0.30, z: -0.16, roll: -0.28, yaw: 0.18, pitch: 0 },
-    { x: -0.42, y: 0.50, z: 0.28, roll: -0.10, yaw: 0.08, pitch: PI },
-    { x: 0.02, y: -0.06, z: -0.22, roll: 0.03, yaw: -0.02, pitch: 0 },
-    { x: 0.46, y: 0.46, z: 0.26, roll: 0.12, yaw: -0.08, pitch: PI },
-    { x: 0.92, y: -0.34, z: -0.14, roll: 0.28, yaw: -0.16, pitch: 0 }
+    { x: -1.13, y: -0.74, z: -0.30, roll: -0.24, yaw: 0.14, pitch: 0 },
+    { x: -0.55, y: 0.86, z: 0.34, roll: -0.04, yaw: 0.04, pitch: PI },
+    { x: 0.02, y: -0.72, z: -0.42, roll: 0.03, yaw: -0.02, pitch: 0 },
+    { x: 0.55, y: 0.84, z: 0.30, roll: 0.04, yaw: -0.04, pitch: PI },
+    { x: 1.13, y: -0.72, z: -0.26, roll: 0.24, yaw: -0.14, pitch: 0 }
   ];
   const FAN = [], STACK = [], SCAT = [];
   for (let i = 0; i < NC; i++) {
     const fi = i - MID;
-    // A · fan: cards radiate from a pivot below the frame
+    // A · fan: cards radiate from a pivot below the frame, flat in their lanes
     const a = fi * FAN_A;
     FAN.push({
-      x: FAN_R * sin(a), y: PIV_Y + FAN_R * cos(a), z: fi * 0.010,
-      roll: -a, yaw: fi * 0.055, pitch: 0
+      x: FAN_R * sin(a), y: PIV_Y + FAN_R * cos(a), z: fi * Z_LANE,
+      roll: -a, yaw: 0, pitch: 0
     });
-    // B · stack: squared up into one deck, each card nicked sideways/forward
+    // B · stack: squared up into one deck, each card nicked sideways and
+    // lifted into its own z lane (same lane step as the fan, so cards never
+    // change depth order while they slide)
     STACK.push({
-      x: fi * 0.052, y: fi * 0.018, z: fi * 0.017,
+      x: fi * 0.052, y: fi * 0.018, z: fi * Z_LANE,
       roll: fi * 0.030, yaw: 0, pitch: 0
     });
     // C · scatter
@@ -143,6 +148,7 @@ const ASCII3D = (() => {
 
   // ---------- timeline of the 12s loop (shared with the demo UI) ----------
   const T_ANT = 0.85, T_G = 1.45, T_SW = 3.00, T_S = 4.10, T_H = 7.00, T_O = 8.15;
+  const T_R = T_H + 0.55; // regather body: waits for the slide-in so the camera never pushes onto a still-spread cloud
   const PHASES = [
     { a: 0.00, b: T_ANT, id: "hold", name: "静置" },
     { a: T_ANT, b: T_G, id: "antic", name: "蓄力" },
@@ -156,7 +162,8 @@ const ASCII3D = (() => {
   ];
 
   // spring constants: zeta sets the overshoot, omega sets the weight/pace
-  const POSE_W = 5.6, POSE_Z = 0.60;    // per-card gather / scatter / flip
+  const POSE_W = 5.6, POSE_Z = 0.60;    // per-card slide / roll
+  const FLIP_W = 8.5, FLIP_Z = 0.74;    // face flip + depth-lane change (quick, tight)
   const BODY_W = 4.4, BODY_Z = 0.72;    // deck yaw / pitch / slide
   const ROLL_W = 4.6, ROLL_Z = 0.68;    // deck roll (upright ↔ vertical fan)
   const ZOOM_W = 7.0, ZOOM_Z = 0.56;    // group zoom (stack up ↔ scatter down)
@@ -172,8 +179,8 @@ const ASCII3D = (() => {
     [T_ANT, -1.10],            // wind-up: drift a touch further left
     [T_G, -0.28],              // gather: slide toward centre-left
     [T_SW + 0.15, -0.40],      // showcase: drift left under the orbit
-    [T_S, -0.82],              // scatter: settle back into the left half
-    [T_H, -0.28],              // regather: back to the stack spot
+    [T_S, -0.64],              // scatter: settle back into the left half
+    [T_R, -0.28],              // regather: back to the stack spot
     [T_O, GX0]                 // fan opens: slide left
   ]);
   const GY_STEPS = seqScalar(GY0, [
@@ -182,7 +189,7 @@ const ASCII3D = (() => {
     [T_SW + 0.15, 0.18],
     [T_SW + 0.62, 0.13],
     [T_S, 0.07],
-    [T_H, 0.15],
+    [T_R, 0.15],
     [T_O, GY0]
   ]);
   const ZOOM_STEPS = seqScalar(ZOOM0, [
@@ -191,7 +198,7 @@ const ASCII3D = (() => {
     [T_SW + 0.15, 1.57],       // showcase: push a touch closer
     [T_SW + 0.70, 1.52],
     [T_S, 1.16],               // scatter: cards shrink as they spread
-    [T_H, 1.50],               // regather: grow back into the stack
+    [T_R, 1.50],               // regather: grow back into the stack
     [T_O, ZOOM0]               // fan: back to base size
   ]);
   const GROLL_STEPS = seqScalar(ROLL0, [
@@ -199,7 +206,7 @@ const ASCII3D = (() => {
     [T_G, -0.02],              // stack stands upright
     [T_SW + 0.15, 0.02],
     [T_S, -0.16],              // scatter tilts slightly
-    [T_H, 0.00],
+    [T_R, 0.00],
     [T_O, ROLL0]               // fan opens: roll back ~95°
   ]);
   const YAW_STEPS = seqScalar(YAW0, [
@@ -208,7 +215,7 @@ const ASCII3D = (() => {
     [T_SW + 0.05, 0.68],       // showcase: swing across to show the stack edges
     [T_SW + 0.72, 0.02],
     [T_S, 0.10],
-    [T_H, -0.08],
+    [T_R, -0.08],
     [T_O, YAW0]
   ]);
   const PITCH_STEPS = seqScalar(PITCH0, [
@@ -217,7 +224,7 @@ const ASCII3D = (() => {
     [T_SW + 0.05, -0.10],
     [T_SW + 0.72, 0.10],
     [T_S, 0.14],
-    [T_H, 0.08],
+    [T_R, 0.08],
     [T_O, PITCH0]
   ]);
 
@@ -231,31 +238,59 @@ const ASCII3D = (() => {
     [T_SW + 0.72, -0.16, 0.28, 4.95],   // showcase: drift back
     [T_S, 0.44, 0.22, 6.30],            // scatter: pull back and swing right
     [6.45, 0.24, 0.30, 5.80],           // hold: slow push in
-    [T_H, 0.14, 0.26, 5.02],            // regather: push in on the stack
+    [T_R, 0.14, 0.26, 5.02],            // regather: push in on the stack
     [T_O, CAM0[0], CAM0[1], CAM0[2]]    // fan opens: pull back to rest
   ]);
 
   // per-card pose steps: FAN → STACK → SCAT → STACK → FAN, staggered so cards
   // follow each other (close: top→bottom, deal: left→right, regather: left→
   // right, fan open: top→bottom). Each move winds up, overshoots and rings.
+  //
+  // Collision-safe staging (see docs/ascii-art.md):
+  //   · gather / fan-open slide every card flat in its own depth lane, so
+  //     parallel cards may overlap on screen without ever touching;
+  //   · scatter first slides the cards out on those lanes, then moves depth,
+  //     yaw and the face flip once the cards are clear of the deck;
+  //   · regather flips the cards upright and returns them to their lanes at
+  //     the scattered spot, then slides them back into the stack.
   const KEYS = ["x", "y", "z", "roll", "yaw", "pitch"];
+  const SCAT_OUT = 0.55;   // scatter: slide-out lead before depth / yaw / flip
+  const UNFLIP_LEAD = 0.42; // regather: unflip starts this long before T_H
+  const SLIDE_LEAD = 0.45;  // regather: slide-in starts this long after T_H
   const STEPS = [];
   for (let i = 0; i < NC; i++) {
     const tG = T_G + i * 0.070;
     const tS = T_S + i * 0.075;
-    const tH = T_H + i * 0.060;
+    const tS2 = tS + SCAT_OUT;
+    const tU = T_H - UNFLIP_LEAD + i * 0.030;
+    const tH = T_H + SLIDE_LEAD + i * 0.060;
     const tO = T_O + i * 0.065;
     const st = {};
     for (const k of KEYS) {
       const A = FAN[i][k], B = STACK[i][k], C = SCAT[i][k];
-      const seq = [[tG, B], [tS, C], [tH, B], [tO, A]];
+      const flipKey = k === "yaw" || k === "pitch";
+      const depthKey = k === "z";
+      const seq = [
+        [tG, B],
+        flipKey || depthKey ? [tS2, C] : [tS, C],
+        flipKey || depthKey ? [tU, B] : [tH, B],
+        [tO, A]
+      ];
       const steps = []; let prev = A;
+      // face flips and depth changes carry no reverse wind-up: a pre-tilt or
+      // pre-lift would push the card into its neighbour's lane before it has
+      // cleared the deck
+      const wind = flipKey || depthKey ? 0 : WIND;
       for (let s = 0; s < seq.length; s++) {
         const d = seq[s][1] - prev;
-        if (abs(d) > 1e-9) steps.push([seq[s][0] - WIND_T, -WIND * d], [seq[s][0], (1 + WIND) * d]);
+        if (abs(d) > 1e-9) {
+          if (wind) steps.push([seq[s][0] - WIND_T, -wind * d]);
+          steps.push([seq[s][0], (1 + wind) * d]);
+        }
         prev = seq[s][1];
       }
-      st[k] = steps;
+      const quick = flipKey || depthKey;
+      st[k] = { list: steps, w: quick ? FLIP_W : POSE_W, damp: quick ? FLIP_Z : POSE_Z };
     }
     STEPS.push(st);
   }
@@ -371,16 +406,39 @@ const ASCII3D = (() => {
   const WC = Array.from({ length: 8 }, () => [0, 0, 0]); // world, after group move
   const Q4 = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
 
+  // Card pose in the deck's local frame (before the rigid group move): the
+  // single evaluator behind addDeck, probe and the self-check gate.
+  function poseOf(t, i) {
+    const S = STEPS[i];
+    return [
+      FAN[i].x + springSeq(t, S.x.list, S.x.w, S.x.damp),
+      FAN[i].y + springSeq(t, S.y.list, S.y.w, S.y.damp),
+      FAN[i].z + springSeq(t, S.z.list, S.z.w, S.z.damp),
+      FAN[i].roll + springSeq(t, S.roll.list, S.roll.w, S.roll.damp),
+      FAN[i].yaw + springSeq(t, S.yaw.list, S.yaw.w, S.yaw.damp),
+      FAN[i].pitch + springSeq(t, S.pitch.list, S.pitch.w, S.pitch.damp)
+    ];
+  }
+  // Local-frame OBB corners of every card at t. The group move is a rigid
+  // rotation plus a uniform positive scale, which preserves intersection, so
+  // the clipping gate can check these boxes directly.
+  function boxesAt(t) {
+    const lt = ((t % LOOP) + LOOP) % LOOP;
+    const boxes = [];
+    for (let i = 0; i < NC; i++) {
+      const p = poseOf(lt, i);
+      boxes.push(CORN.map(c => {
+        const r = rotEuler(c[0], c[1], c[2], p[4], p[5], p[3]);
+        return [p[0] + r[0], p[1] + r[1], p[2] + r[2]];
+      }));
+    }
+    return boxes;
+  }
+
   function addDeck(t, sc, yaw, pitch, roll, gx, gy) {
     probePose.length = 0;
     for (let i = 0; i < NC; i++) {
-      const S = STEPS[i];
-      const px = FAN[i].x + springSeq(t, S.x, POSE_W, POSE_Z);
-      const py = FAN[i].y + springSeq(t, S.y, POSE_W, POSE_Z);
-      const pz = FAN[i].z + springSeq(t, S.z, POSE_W, POSE_Z);
-      const cr = FAN[i].roll + springSeq(t, S.roll, POSE_W, POSE_Z);
-      const cy = FAN[i].yaw + springSeq(t, S.yaw, POSE_W, POSE_Z);
-      const cp = FAN[i].pitch + springSeq(t, S.pitch, POSE_W, POSE_Z);
+      const [px, py, pz, cr, cy, cp] = poseOf(t, i);
       probePose.push([px, py, pz, cr, cy, cp]);
 
       for (let k = 0; k < 8; k++) {
@@ -611,7 +669,8 @@ const ASCII3D = (() => {
     return {
       time: lt, cam: last.cam.slice(), gx: last.gx, gy: last.gy, zoom: last.zoom,
       roll: last.roll, yaw: last.yaw, pitch: last.pitch,
-      cards: probePose.map(p => p.slice())
+      cards: probePose.map(p => p.slice()),
+      boxes: boxesAt(lt)
     };
   }
   // Scene spec: the numbers the design contract and the self-check gate refer to.
@@ -619,20 +678,22 @@ const ASCII3D = (() => {
     id: "deck",
     name: "3D ASCII / DECK",
     cards: NC,
+    cardSize: { width: CW, height: CH, thickness: CT },
     grid: [COLS, ROWS],
     loop: LOOP,
     verbs: ["gather", "scatter", "dolly", "fan"],
     windUp: WIND,
     stagger: { gather: 0.070, scatter: 0.075, regather: 0.060, open: 0.065 },
+    staging: { scatterOut: SCAT_OUT, unflipLead: UNFLIP_LEAD, slideLead: SLIDE_LEAD },
     stops: {
       roll: { fan: ROLL0, stack: -0.02 },
       zoom: { fan: ZOOM0, compress: 0.94, stack: 1.50, showcase: 1.57, scatter: 1.16 },
-      slideX: { fan: GX0, stack: -0.28, scatter: -0.82 },
+      slideX: { fan: GX0, stack: -0.28, scatter: -0.64 },
       camZ: { fan: CAM0[2], stack: 5.02, showcase: 4.72, scatter: 6.30 }
     },
     spring: {
-      pose: [POSE_W, POSE_Z], body: [BODY_W, BODY_Z], roll: [ROLL_W, ROLL_Z],
-      zoom: [ZOOM_W, ZOOM_Z], cam: [CAM_W, CAM_Z]
+      pose: [POSE_W, POSE_Z], flip: [FLIP_W, FLIP_Z], body: [BODY_W, BODY_Z],
+      roll: [ROLL_W, ROLL_Z], zoom: [ZOOM_W, ZOOM_Z], cam: [CAM_W, CAM_Z]
     },
     phases: PHASES
   });
@@ -645,7 +706,7 @@ const ASCII3D = (() => {
       detail: "3D ASCII · " + stats.tris + " TRIS · " + Math.round(stats.coverage * 100) + "% FIELD · " + stats.glyphs + " GLYPHS"
     };
   }
-  return { render, draw, grid, probe, COLS, ROWS, LOOP, PHASES, SCENE, stats: () => stats };
+  return { render, draw, grid, probe, boxesAt, COLS, ROWS, LOOP, PHASES, SCENE, stats: () => stats };
 })();
 
 // ============================================================================
@@ -672,7 +733,8 @@ const ASCII_ART = (() => {
     rollFan: -1.66, rollFanTol: 0.08, rollStackAbsMax: 0.30,
     slideXMin: 0.50, camZRangeMin: 1.00,
     zetaMin: 0.45, zetaMax: 0.80, windUpMin: 0.05, windUpMax: 0.12,
-    frameDeltaMax: 0.12
+    frameDeltaMax: 0.12,
+    penetrationMax: 0, clearanceMin: 0.004
   });
   function grid(t) { return ASCII3D.grid(t); }
   function measure(frame) {
@@ -737,5 +799,5 @@ const ASCII_ART = (() => {
     return { status: issues.length ? "BLOCK" : "PASS", issues, frames, deconstructionMaskChange: deconstruct, reassemblyMaskChange: reassemble, motion };
   }
   function draw(t) { ASCII3D.draw(t); }
-  return { cols: COLS, rows: ROWS, grid, measure, difference, maskDifference, audit, draw, probe: ASCII3D.probe, SCENE: ASCII3D.SCENE, LIMITS, SCENE_LIMITS };
+  return { cols: COLS, rows: ROWS, grid, measure, difference, maskDifference, audit, draw, probe: ASCII3D.probe, boxesAt: ASCII3D.boxesAt, SCENE: ASCII3D.SCENE, LIMITS, SCENE_LIMITS };
 })();

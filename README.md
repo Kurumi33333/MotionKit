@@ -4,7 +4,7 @@
 
 # Theo-Motion
 
-**Agent-native Motion Design System (`v1.31.0`)**
+**Agent-native Motion Design System (`v1.32.0`)**
 
 **theoryu. motion — One visual identity. Any concept.**
 
